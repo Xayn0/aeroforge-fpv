@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import PlainTextResponse, Response
 
 from app import db
-from app.catalog_data import get_drone, get_firmware, list_drones
+from app.catalog import get_drone, get_firmware, list_drones
 from app.environments_data import ENVIRONMENTS
 from app.models import DroneSpec, EnvironmentMeta, FirmwarePayload
 

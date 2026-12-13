@@ -21,7 +21,7 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 
 from app import db
-from app.catalog_data import get_drone
+from app.catalog import get_drone
 from app.environments_data import ENVIRONMENTS
 from app.models import (
     BlackboxSessionCreate,

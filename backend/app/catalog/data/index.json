@@ -1,0 +1,10 @@
+{
+  "drone_order": [
+    "nanobuzz_arduino",
+    "tinywhoop_65",
+    "cinewhoop_3",
+    "toothpick_35",
+    "freestyle_5",
+    "longrange_7"
+  ]
+}

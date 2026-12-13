@@ -1,0 +1,788 @@
+{
+  "id": "toothpick_35",
+  "name": "Crux 3.5\" Toothpick",
+  "tagline": "Crux35-class sub-250 g 4S freestyle",
+  "category": "toothpick",
+  "difficulty": "intermediate",
+  "price_usd": 185.0,
+  "auw_g": 178.0,
+  "wheelbase_mm": 150.0,
+  "prop_size_label": "3.5\" tri-blade",
+  "description": "A 178 g sub-250 freestyle toothpick: thin unibody arms, F411 20 A AIO with onboard ExpressLRS, 1404 3500KV motors on 4S and a Ratel 2 analog camera. Ridiculous power-to-weight in a package light enough to fly almost anywhere.",
+  "flight_feel_summary": "Featherweight and explosive: 7.5:1 TWR, ~27 % hover and instant direction changes. Floats in wind, loses speed quickly after a dive.",
+  "visual_accent": "#7bd389",
+  "radar_scores": {
+    "speed": 70.0,
+    "agility": 90.0,
+    "stability": 52.0,
+    "efficiency": 72.0,
+    "cost_value": 80.0,
+    "simplicity": 72.0
+  },
+  "default_pid": {
+    "roll": {
+      "p": 45.0,
+      "i": 80.0,
+      "d": 38.0,
+      "ff": 110.0
+    },
+    "pitch": {
+      "p": 48.0,
+      "i": 84.0,
+      "d": 42.0,
+      "ff": 115.0
+    },
+    "yaw": {
+      "p": 45.0,
+      "i": 80.0,
+      "d": 0.0,
+      "ff": 110.0
+    },
+    "angle_gain": 5.0,
+    "angle_limit_deg": 55.0,
+    "d_lpf_hz": 110.0,
+    "tpa_rate": 0.4,
+    "tpa_breakpoint": 0.6
+  },
+  "default_rates": {
+    "center_dps": [
+      200.0,
+      200.0,
+      180.0
+    ],
+    "max_dps": [
+      720.0,
+      720.0,
+      560.0
+    ],
+    "expo": [
+      0.5,
+      0.5,
+      0.4
+    ]
+  },
+  "bom": [
+    {
+      "id": "frame",
+      "category": "frame",
+      "name": "Crux35-class 3.5\" toothpick frame",
+      "spec": "150 mm, 2.5 mm unibody arms, canopy, hardware",
+      "qty": 1,
+      "unit_price_usd": 24.99,
+      "unit_weight_g": 30.0,
+      "purpose": "Ultralight unibody: the low mass is where the 7.5:1 thrust-to-weight comes from.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=crux35+frame"
+    },
+    {
+      "id": "aio",
+      "category": "fc",
+      "name": "F411 AIO 20A (SPI ELRS)",
+      "spec": "STM32F411, ICM-42688-P, SX1280 ELRS, 4x 20 A BlueJay, 25.5 mm",
+      "qty": 1,
+      "unit_price_usd": 44.99,
+      "unit_weight_g": 5.8,
+      "purpose": "FC + ESC + receiver on a 5.8 g board — the toothpick recipe.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=f411+aio+20a+elrs"
+    },
+    {
+      "id": "motor",
+      "category": "motor",
+      "name": "1404 3500KV brushless",
+      "spec": "14x4 mm stator, 1.5 mm shaft, 4S, 9.6 g",
+      "qty": 4,
+      "unit_price_usd": 13.99,
+      "unit_weight_g": 9.6,
+      "purpose": "High-KV 1404s rev a 3.5\" prop past 38k RPM.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=1404+3500kv"
+    },
+    {
+      "id": "prop",
+      "category": "prop",
+      "name": "3.5\" tri-blade prop",
+      "spec": "3.5x2.0x3, 1.5 mm T-mount",
+      "qty": 4,
+      "unit_price_usd": 0.7,
+      "unit_weight_g": 1.9,
+      "purpose": "Light tri-blades for crisp throttle response.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=3.5+inch+tri+blade+prop"
+    },
+    {
+      "id": "cam",
+      "category": "vtx_cam",
+      "name": "Caddx Ratel 2 Lite",
+      "spec": "1200TVL, 1/1.8\" Starlight, 19x19 mm, 5.9 g",
+      "qty": 1,
+      "unit_price_usd": 25.99,
+      "unit_weight_g": 5.9,
+      "purpose": "Excellent low-light analog camera at micro weight.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=caddx+ratel+2+lite"
+    },
+    {
+      "id": "vtx",
+      "category": "vtx_cam",
+      "name": "400 mW analog VTX",
+      "spec": "OpenVTX-class, 5.8 GHz, SmartAudio, 20x20",
+      "qty": 1,
+      "unit_price_usd": 19.99,
+      "unit_weight_g": 3.1,
+      "purpose": "Analog video transmitter with power switching from the radio.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=400mw+vtx"
+    },
+    {
+      "id": "battery",
+      "category": "battery",
+      "name": "4S 650 mAh 95C LiPo",
+      "spec": "14.8 V, XT30, 82 g",
+      "qty": 1,
+      "unit_price_usd": 19.99,
+      "unit_weight_g": 82.0,
+      "purpose": "Keeps the build under 250 g ready-to-fly.",
+      "url": "https://pyrodrone.com/search?q=4s+650mah"
+    },
+    {
+      "id": "misc",
+      "category": "misc",
+      "name": "Antennas, cap & hardware",
+      "spec": "Lollipop antenna, 330 uF cap, XT30, strap, screws",
+      "qty": 1,
+      "unit_price_usd": 6.0,
+      "unit_weight_g": 5.2,
+      "purpose": "Small parts with a big weight sum on a sub-250 build.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=xt30+pigtail"
+    }
+  ],
+  "wiring_nodes": [
+    {
+      "id": "bat",
+      "label": "4S 650 mAh",
+      "subtitle": "14.8 V · XT30",
+      "category": "power",
+      "x": 20.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "13.2-16.8 V",
+      "pins": [
+        "BAT+",
+        "BAT-"
+      ],
+      "plain_explanation": "Battery — 46 % of the quad's weight.",
+      "engineer_detail": "~75 mOhm IR, ~60 A peak punch; sag limits sustained full throttle."
+    },
+    {
+      "id": "cap",
+      "label": "330 uF 35 V",
+      "subtitle": "Low-ESR cap",
+      "category": "misc",
+      "x": 200.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "35 V",
+      "pins": [
+        "+",
+        "-"
+      ],
+      "plain_explanation": "Smooths electrical noise.",
+      "engineer_detail": "Reduces gyro noise floor by damping ESC switching ripple."
+    },
+    {
+      "id": "rx",
+      "label": "ELRS 2.4 GHz",
+      "subtitle": "SX1280 on SPI",
+      "category": "rx",
+      "x": 200.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "3.3 V",
+      "pins": [
+        "SPI",
+        "ANT"
+      ],
+      "plain_explanation": "Receiver built into the AIO.",
+      "engineer_detail": "SPI ExpressLRS up to 500 Hz; no UART needed."
+    },
+    {
+      "id": "vtx",
+      "label": "400 mW VTX",
+      "subtitle": "5.8 GHz analog",
+      "category": "vtx",
+      "x": 390.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "VID IN",
+        "SA",
+        "5V"
+      ],
+      "plain_explanation": "Sends video to the goggles.",
+      "engineer_detail": "SmartAudio on UART TX; 400 mW for outdoor freestyle."
+    },
+    {
+      "id": "cam",
+      "label": "Ratel 2 Lite",
+      "subtitle": "1200TVL analog",
+      "category": "vtx",
+      "x": 390.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "VID",
+        "5V",
+        "GND"
+      ],
+      "plain_explanation": "The pilot's eye.",
+      "engineer_detail": "25 deg uptilt for ~30 km/h cruise."
+    },
+    {
+      "id": "fc",
+      "label": "F411 AIO — FC",
+      "subtitle": "STM32F411 · ICM-42688-P",
+      "category": "mcu",
+      "x": 390.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "3.3 V",
+      "pins": [
+        "DSHOT x4",
+        "SPI RX",
+        "VID",
+        "UART2"
+      ],
+      "plain_explanation": "The flight controller part of the AIO.",
+      "engineer_detail": "8 kHz gyro / 4 kHz PID on the F411's 100 MHz core — at its limit with RPM filters."
+    },
+    {
+      "id": "esc",
+      "label": "AIO — 4x 20A ESC",
+      "subtitle": "BlueJay EFM8BB21",
+      "category": "esc",
+      "x": 580.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "4S",
+      "pins": [
+        "M1-M4 A/B/C",
+        "VBAT"
+      ],
+      "plain_explanation": "Motor drivers on the same board.",
+      "engineer_detail": "BlueJay 48 kHz, bidirectional DShot300."
+    },
+    {
+      "id": "m3",
+      "label": "M4 FL",
+      "subtitle": "1404 3500KV · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "4S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The front-left motor spins CW.",
+      "engineer_detail": "M3 Front-Left CW: ~14 A peak, tau ~22 ms."
+    },
+    {
+      "id": "m1",
+      "label": "M2 FR",
+      "subtitle": "1404 3500KV · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 150.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "4S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The front-right motor spins CCW.",
+      "engineer_detail": "M1 Front-Right CCW: ~14 A peak, tau ~22 ms."
+    },
+    {
+      "id": "m2",
+      "label": "M3 RL",
+      "subtitle": "1404 3500KV · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 270.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "4S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The rear-left motor spins CCW.",
+      "engineer_detail": "M2 Rear-Left CCW: ~14 A peak, tau ~22 ms."
+    },
+    {
+      "id": "m0",
+      "label": "M1 RR",
+      "subtitle": "1404 3500KV · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "4S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The rear-right motor spins CW.",
+      "engineer_detail": "M0 Rear-Right CW: ~14 A peak, tau ~22 ms."
+    }
+  ],
+  "wiring_edges": [
+    {
+      "id": "e_bat_esc",
+      "source": "bat",
+      "target": "esc",
+      "source_pin": "BAT+",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "XT30 main power",
+      "max_current_a": 60.0,
+      "notes": "18 AWG is enough at this weight."
+    },
+    {
+      "id": "e_bat_cap",
+      "source": "bat",
+      "target": "cap",
+      "source_pin": "BAT+",
+      "target_pin": "+",
+      "bus_type": "power_vbat",
+      "label": "Spike filter",
+      "max_current_a": null,
+      "notes": "Solder at the AIO pads."
+    },
+    {
+      "id": "e_esc_fc",
+      "source": "esc",
+      "target": "fc",
+      "source_pin": "VBAT",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "On-board VBAT + 5 V BEC",
+      "max_current_a": 1.0,
+      "notes": "AIO internal."
+    },
+    {
+      "id": "e_fc_esc",
+      "source": "fc",
+      "target": "esc",
+      "source_pin": "DSHOT x4",
+      "target_pin": "M1-M4",
+      "bus_type": "signal_dshot",
+      "label": "Bidir DShot300",
+      "max_current_a": null,
+      "notes": "eRPM telemetry for RPM filtering."
+    },
+    {
+      "id": "e_rx_fc",
+      "source": "rx",
+      "target": "fc",
+      "source_pin": "SPI",
+      "target_pin": "SPI RX",
+      "bus_type": "bus_uart",
+      "label": "SPI ELRS (onboard)",
+      "max_current_a": null,
+      "notes": "No UART consumed."
+    },
+    {
+      "id": "e_cam_fc",
+      "source": "cam",
+      "target": "fc",
+      "source_pin": "VID",
+      "target_pin": "VID",
+      "bus_type": "video_analog",
+      "label": "Camera video",
+      "max_current_a": null,
+      "notes": "OSD overlay on the AIO."
+    },
+    {
+      "id": "e_fc_vtx",
+      "source": "fc",
+      "target": "vtx",
+      "source_pin": "VID",
+      "target_pin": "VID IN",
+      "bus_type": "video_analog",
+      "label": "Video + OSD",
+      "max_current_a": null,
+      "notes": "Keep video wires away from motor wires."
+    },
+    {
+      "id": "e_fc_vtx_sa",
+      "source": "fc",
+      "target": "vtx",
+      "source_pin": "UART2 TX",
+      "target_pin": "SA",
+      "bus_type": "bus_uart",
+      "label": "SmartAudio",
+      "max_current_a": null,
+      "notes": "Change VTX channel/power from the radio."
+    },
+    {
+      "id": "e_fc_cam_pwr",
+      "source": "fc",
+      "target": "cam",
+      "source_pin": "5V",
+      "target_pin": "5V",
+      "bus_type": "power_5v",
+      "label": "Camera 5 V",
+      "max_current_a": 0.2,
+      "notes": "From the 5 V BEC."
+    },
+    {
+      "id": "e_esc_m0",
+      "source": "esc",
+      "target": "m0",
+      "source_pin": "M1 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M1 (Rear-Right CW)",
+      "max_current_a": 20.0,
+      "notes": "Short motor leads; secure along the thin arms with heat-shrink."
+    },
+    {
+      "id": "e_esc_m1",
+      "source": "esc",
+      "target": "m1",
+      "source_pin": "M2 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M2 (Front-Right CCW)",
+      "max_current_a": 20.0,
+      "notes": "Short motor leads; secure along the thin arms with heat-shrink."
+    },
+    {
+      "id": "e_esc_m2",
+      "source": "esc",
+      "target": "m2",
+      "source_pin": "M3 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M3 (Rear-Left CCW)",
+      "max_current_a": 20.0,
+      "notes": "Short motor leads; secure along the thin arms with heat-shrink."
+    },
+    {
+      "id": "e_esc_m3",
+      "source": "esc",
+      "target": "m3",
+      "source_pin": "M4 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M4 (Front-Left CW)",
+      "max_current_a": 20.0,
+      "notes": "Short motor leads; secure along the thin arms with heat-shrink."
+    }
+  ],
+  "assembly_steps": [
+    {
+      "step": 1,
+      "title": "Weigh everything first",
+      "summary": "Sub-250 g is a design constraint — weigh each part as you build.",
+      "details": [
+        "Weigh frame, AIO, motors, props, camera, VTX and battery.",
+        "Target ~96 g dry weight + 82 g battery.",
+        "Swap to lighter screws/antenna if over budget."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "0.1 g scale"
+      ],
+      "verify_check": "Scale reads <= 178 g ready to fly."
+    },
+    {
+      "step": 2,
+      "title": "Motors on the unibody",
+      "summary": "Mount 1404s with correct screw length.",
+      "details": [
+        "Use M2x5 screws on 2.5 mm arms (max 1.5 mm into the stator).",
+        "Route wires along the arm, heat-shrink in place."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "1.5 mm hex",
+        "Heat-shrink"
+      ],
+      "verify_check": "Motors spin freely, screws clear the windings."
+    },
+    {
+      "step": 3,
+      "title": "AIO, cap & XT30",
+      "summary": "Soft-mount the AIO and solder power.",
+      "details": [
+        "Arrow forward; 25.5 mm whoop pattern grommets.",
+        "Solder XT30 + 330 uF cap on the BAT pads.",
+        "Smoke stopper on first plug-in."
+      ],
+      "safety_warning": "4S packs can deliver >60 A — a solder bridge across BAT pads will burn the board and the pack.",
+      "tools_needed": [
+        "Soldering iron",
+        "Smoke stopper"
+      ],
+      "verify_check": "Configurator shows correct voltage and arrow-forward orientation."
+    },
+    {
+      "step": 4,
+      "title": "Camera & VTX",
+      "summary": "Wire video, SmartAudio and mount the camera.",
+      "details": [
+        "Camera VID -> AIO VID IN, VTX VID -> AIO VID OUT.",
+        "VTX SmartAudio -> TX2.",
+        "Set 25 deg camera uptilt."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Goggles"
+      ],
+      "verify_check": "Goggles show OSD; VTX power changes from the radio."
+    },
+    {
+      "step": 5,
+      "title": "Configure & tune",
+      "summary": "Paste the AeroForge diff, bind ELRS, check motor direction.",
+      "details": [
+        "Paste toothpick_35_bf45.txt into CLI.",
+        "Bind ELRS (SPI) with your binding phrase.",
+        "Props-off motor direction check (props-in)."
+      ],
+      "safety_warning": "Always remove props on the bench.",
+      "tools_needed": [
+        "Betaflight Configurator",
+        "ELRS radio"
+      ],
+      "verify_check": "All sticks map correctly; motors spin the right way."
+    },
+    {
+      "step": 6,
+      "title": "First pack",
+      "summary": "Hover, then line-of-sight-free freestyle.",
+      "details": [
+        "Expect ~27 % hover throttle — the quad will jump on arm-up if you punch.",
+        "Land at 3.5 V/cell to protect the small pack."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Spare props"
+      ],
+      "verify_check": "Motors warm, not hot; no oscillations on punch-outs."
+    }
+  ],
+  "patterns": [
+    {
+      "title": "Sub-250 g changes the rules",
+      "takeaway": "Below 250 g many countries relax registration — but you only get there by counting every 0.5 g.",
+      "why_it_matters": "Battery is ~46 % of AUW: pack choice dominates both legality and flight time."
+    },
+    {
+      "title": "TWR 7.5 = throttle resolution matters",
+      "takeaway": "Hover sits near 27 % throttle, so small stick movements make big altitude changes.",
+      "why_it_matters": "Use throttle expo or a mid-curve for smooth hovers; the sim reproduces this sensitivity."
+    },
+    {
+      "title": "F411 is at its limit",
+      "takeaway": "Two-core-less 100 MHz F411 runs 4 kHz PID + RPM filters at ~70 % CPU load.",
+      "why_it_matters": "That's why serious 5\" builds use F722/H743 — headroom for 8 kHz and more features."
+    }
+  ],
+  "resources": [
+    {
+      "title": "Betaflight 4.5 docs",
+      "kind": "docs",
+      "url": "https://betaflight.com/docs/wiki",
+      "description": "CLI, filters, RPM filtering."
+    },
+    {
+      "title": "Oscar Liang — toothpick builds",
+      "kind": "guide",
+      "url": "https://oscarliang.com/?s=toothpick",
+      "description": "Toothpick drone guides and part picks."
+    },
+    {
+      "title": "BlueJay ESC firmware",
+      "kind": "firmware",
+      "url": "https://github.com/bird-sanctuary/bluejay",
+      "description": "Open-source BLHeli_S successor with bidirectional DShot."
+    },
+    {
+      "title": "ExpressLRS SPI receivers",
+      "kind": "guide",
+      "url": "https://www.expresslrs.org/quick-start/getting-started/",
+      "description": "Binding and configuring SPI ELRS."
+    },
+    {
+      "title": "Betaflight Blackbox Explorer",
+      "kind": "firmware",
+      "url": "https://github.com/betaflight/blackbox-log-viewer",
+      "description": "Analyse logs from the onboard flash."
+    }
+  ],
+  "firmware_filename": "toothpick_35_bf45.txt",
+  "firmware_language": "cli",
+  "design": {
+    "mass_kg": 0.178,
+    "twr": 7.5,
+    "wheelbase_mm": 150.0,
+    "prop_diam_in": 3.5,
+    "prop_pitch_in": 2.0,
+    "motor_kv": 3500.0,
+    "cells": 4,
+    "capacity_mah": 650.0,
+    "internal_r_ohm": 0.075,
+    "load_factor": 0.66,
+    "idle_frac": 0.1,
+    "motor_tau_s": 0.022,
+    "motor_mass_frac": 0.25,
+    "max_speed_ms": 33.0,
+    "flight_time_min": 5.5,
+    "cq_ct": 0.1,
+    "ducted": false,
+    "ground_effect_strength": 1.0,
+    "propwash_sensitivity": 0.4,
+    "camera_tilt_deg": 25.0,
+    "gyro_noise_dps": 1.3,
+    "motor_efficiency": 0.74,
+    "angular_drag_coeffs": [
+      0.0005,
+      0.0004,
+      0.0005
+    ]
+  },
+  "pcb": {
+    "generator": "betaflight_fc",
+    "board_name": "F411 AIO 20A ELRS v1.1",
+    "size_mm": 29.0,
+    "hole_spacing_mm": 25.5,
+    "hole_d_mm": 1.6,
+    "mounting_label": "25.5x25.5mm whoop",
+    "layers": 6,
+    "copper_oz": 2.0,
+    "summary": "Six-layer 2 oz toothpick AIO: STM32F411, ICM-42688-P, onboard SX1280 ExpressLRS, AT7456E OSD and four 20 A BlueJay ESCs.",
+    "notes": [
+      "Onboard SX1280 uses a u.FL antenna connector — keep the antenna clear of carbon arms.",
+      "20 A per channel via dual-N FET half-bridges; 2 oz copper keeps the board under 70 C at 4S punch-outs.",
+      "5 V 2 A BEC powers camera and VTX.",
+      "SmartAudio on UART2 TX controls the VTX."
+    ],
+    "mcu": "STM32F411CEU6 (100 MHz Cortex-M4F)",
+    "gyro": "ICM-42688-P",
+    "esc_amps": 20.0,
+    "esc_mcu": "EFM8BB21",
+    "uart_pads": [
+      [
+        "5V",
+        "5V_BEC",
+        "5 V camera/VTX supply"
+      ],
+      [
+        "VID",
+        "CAM_VID",
+        "Camera video in"
+      ],
+      [
+        "TX2",
+        "UART2_TX",
+        "SmartAudio -> VTX"
+      ],
+      [
+        "VTX",
+        "VTX_VID",
+        "Video out to VTX"
+      ]
+    ],
+    "extra_ics": [
+      [
+        "U3",
+        "SX1280",
+        "SPI_RX",
+        0.3,
+        0.5,
+        3.0,
+        "SX1280 onboard ExpressLRS 2.4 GHz"
+      ],
+      [
+        "U4",
+        "AT7456E",
+        "OSD_SPI",
+        0.7,
+        0.5,
+        3.0,
+        "Analog OSD chip"
+      ],
+      [
+        "U5",
+        "Flash",
+        "SPI_FLASH",
+        0.5,
+        0.76,
+        2.2,
+        "8 MB blackbox flash"
+      ]
+    ],
+    "open_source_url": "https://github.com/betaflight/config"
+  },
+  "firmware": {
+    "kind": "betaflight_cli",
+    "title": "Crux 3.5\" Toothpick — Betaflight 4.5 CLI diff",
+    "cli": {
+      "mcu_line": "STM32F411 (S411)",
+      "board_name": "CRAZYBEEF4SX1280",
+      "manufacturer_id": "HAMO",
+      "features": [
+        "RX_SPI",
+        "TELEMETRY",
+        "OSD",
+        "AIRMODE"
+      ],
+      "serial": [
+        "serial 20 1 115200 57600 0 115200",
+        "serial 1 2048 115200 57600 0 115200"
+      ],
+      "aux": [
+        "aux 0 0 0 1700 2100 0 0",
+        "aux 1 1 1 1300 1700 0 0",
+        "aux 2 2 1 1700 2100 0 0",
+        "aux 3 13 2 1700 2100 0 0",
+        "aux 4 35 3 1700 2100 0 0"
+      ],
+      "master": [
+        "set rx_spi_protocol = EXPRESSLRS",
+        "set expresslrs_domain = ISM2400",
+        "set expresslrs_rate_index = 1",
+        "set motor_pwm_protocol = DSHOT300",
+        "set motor_poles = 12",
+        "set motor_idle = 500",
+        "set small_angle = 180",
+        "set vcd_video_system = NTSC",
+        "set vtx_power = 3"
+      ],
+      "profile_extra": [
+        "set dyn_idle_min_rpm = 35",
+        "set iterm_relax_cutoff = 15",
+        "set simplified_pids_mode = OFF"
+      ],
+      "rate_extra": [
+        "set throttle_limit_type = OFF",
+        "set thr_expo = 25"
+      ]
+    }
+  }
+}

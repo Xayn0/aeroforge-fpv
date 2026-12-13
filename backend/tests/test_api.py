@@ -19,10 +19,12 @@ import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app import db  # noqa: E402
-from app.catalog_data import CANVAS_H, CANVAS_W, DRONES, FIRMWARE  # noqa: E402
+from app.catalog import CANVAS_H, CANVAS_W, catalog  # noqa: E402
 from app.main import app  # noqa: E402
 
 G = 9.80665
+DRONES = catalog().drones
+FIRMWARE = catalog().firmware
 DRONE_IDS = ["nanobuzz_arduino", "tinywhoop_65", "cinewhoop_3", "toothpick_35", "freestyle_5", "longrange_7"]
 ENV_IDS = ["bando_park", "maker_loft", "alpine_ridge"]
 
