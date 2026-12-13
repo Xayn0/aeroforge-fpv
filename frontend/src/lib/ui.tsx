@@ -84,6 +84,20 @@ export function useLocalStorage<T>(key: string, initial: T): [T, (v: T | ((prev:
   return [value, set];
 }
 
+/** True while the media query matches (e.g. a phone-width viewport). */
+export function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia?.(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia?.(query);
+    if (!mq) return;
+    const onChange = () => setMatches(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [query]);
+  return Boolean(matches);
+}
+
 export function Panel({
   title,
   right,

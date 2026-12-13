@@ -1,11 +1,14 @@
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { useApp } from '../state/AppContext';
-import { useLocalStorage } from '../lib/ui';
+import { useLocalStorage, useMediaQuery } from '../lib/ui';
 import { WORKSPACES } from './workspaces';
 
 export default function Sidebar() {
   const { view, setView, backend, effectiveSolver } = useApp();
-  const [collapsed, setCollapsed] = useLocalStorage<boolean>('aeroforge.sidebar.collapsed', false);
+  const [collapsedPref, setCollapsed] = useLocalStorage<boolean>('aeroforge.sidebar.collapsed', false);
+  // Phones always get the icon rail; the full sidebar would take most of the screen.
+  const narrow = useMediaQuery('(max-width: 767px)');
+  const collapsed = collapsedPref || narrow;
 
   return (
     <nav
@@ -112,8 +115,8 @@ export default function Sidebar() {
         </div>
         <button
           type="button"
-          className="btn btn-ghost btn-sm mt-1 w-full"
-          onClick={() => setCollapsed(!collapsed)}
+          className="btn btn-ghost btn-sm mt-1 hidden w-full md:inline-flex"
+          onClick={() => setCollapsed(!collapsedPref)}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {collapsed ? (

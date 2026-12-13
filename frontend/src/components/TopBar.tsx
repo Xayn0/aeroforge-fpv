@@ -66,20 +66,20 @@ export default function TopBar() {
 
   return (
     <header
-      className="flex h-[52px] shrink-0 items-center gap-3 border-b px-4"
+      className="flex h-[52px] shrink-0 items-center gap-2 border-b px-2 sm:gap-3 sm:px-4"
       style={{ background: '#0b101a', borderColor: 'rgba(148,163,184,0.14)' }}
     >
-      <div className="min-w-0 pr-2">
+      <div className="hidden min-w-0 pr-2 sm:block">
         <div className="truncate text-[14px] font-semibold tracking-tight">{current?.label}</div>
       </div>
 
-      <div className="flex items-center gap-2">
-        <label className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
-          Drone
+      <div className="flex min-w-0 items-center gap-2">
+        <label className="flex min-w-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+          <span className="hidden sm:inline">Drone</span>
           <select
             value={droneId}
             onChange={(e) => setDroneId(e.target.value)}
-            className="max-w-[200px] normal-case tracking-normal"
+            className="max-w-[140px] normal-case tracking-normal sm:max-w-[200px]"
             aria-label="Active drone"
           >
             {drones.map((d) => (
@@ -106,7 +106,7 @@ export default function TopBar() {
         </label>
       </div>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
         {catalogSource === 'fallback' && (
           <Pill tone="amber" title="Backend has never answered — showing built-in physics profiles only">
             OFFLINE CATALOG
@@ -114,7 +114,9 @@ export default function TopBar() {
         )}
         {shownSolver === 'python' ? (
           <Pill tone="cyan" dot="#22d3ee" title="Python NumPy rigid-body solver over WebSocket">
-            PYTHON NUMPY {hz}Hz · {lat != null ? `${lat}ms` : '—'}
+            <span className="hidden sm:inline">PYTHON NUMPY {hz}Hz · </span>
+            <span className="sm:hidden">PY </span>
+            {lat != null ? `${lat}ms` : '—'}
           </Pill>
         ) : (
           <Pill
@@ -126,7 +128,7 @@ export default function TopBar() {
                 : 'In-browser RK4 solver'
             }
           >
-            LOCAL RK4{fellBack ? ' · backend offline' : ''}
+            LOCAL<span className="hidden sm:inline"> RK4{fellBack ? ' · backend offline' : ''}</span>
           </Pill>
         )}
         <span className="hidden md:inline-flex">
@@ -141,9 +143,11 @@ export default function TopBar() {
                   : 'KEYBOARD'}
           </Pill>
         </span>
-        <Pill tone={armed ? 'emerald' : 'rose'} dot={armed ? '#10b981' : '#f43f5e'}>
-          {armed ? 'ARMED' : 'DISARMED'}
-        </Pill>
+        <span className="hidden sm:inline-flex">
+          <Pill tone={armed ? 'emerald' : 'rose'} dot={armed ? '#10b981' : '#f43f5e'}>
+            {armed ? 'ARMED' : 'DISARMED'}
+          </Pill>
+        </span>
         <button
           type="button"
           className="btn btn-sm"
@@ -154,9 +158,9 @@ export default function TopBar() {
         >
           {muted ? <VolumeX size={14} className="text-[#f43f5e]" /> : <Volume2 size={14} />}
         </button>
-        <button type="button" className="btn btn-primary" onClick={() => setView('flight')}>
+        <button type="button" className="btn btn-primary" onClick={() => setView('flight')} aria-label="Fly now">
           <Rocket size={14} />
-          Fly Now
+          <span className="hidden sm:inline">Fly Now</span>
         </button>
       </div>
     </header>
