@@ -1,6 +1,6 @@
 import { Gamepad2, Keyboard, Rocket, Volume2, VolumeX } from 'lucide-react';
 import { useApp } from '../state/AppContext';
-import { WORKSPACES } from './Sidebar';
+import { WORKSPACES } from './workspaces';
 
 function Pill({
   dot,
