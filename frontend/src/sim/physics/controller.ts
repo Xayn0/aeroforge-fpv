@@ -4,7 +4,16 @@
  */
 import type { ControlInput, PhysicsParams, PIDConfig, RatesConfig } from '../../types/drone';
 import { DTERM_SCALE, FFTERM_SCALE, ITERM_SCALE, PTERM_SCALE, YAW_SCALE_MULT } from './constants';
-import { clamp, eulerPilotDegFromRot, quatToRotMatrix, RAD2DEG, SeededRandom, type Quat, type Vec3, type Vec4 } from './math';
+import {
+  clamp,
+  eulerPilotDegFromRot,
+  quatToRotMatrix,
+  RAD2DEG,
+  SeededRandom,
+  type Quat,
+  type Vec3,
+  type Vec4,
+} from './math';
 
 /** Betaflight "Actual" rates: centre sensitivity, max rate and expo, symmetric in the stick. */
 export function actualRate(stick: number, centerDps: number, maxDps: number, expo: number): number {
@@ -52,7 +61,14 @@ export interface ControllerOutput {
 }
 
 function zeroOutput(): ControllerOutput {
-  return { motorCmd: [0, 0, 0, 0], setpointDps: [0, 0, 0], gyroDps: [0, 0, 0], pidP: [0, 0, 0], pidI: [0, 0, 0], pidD: [0, 0, 0] };
+  return {
+    motorCmd: [0, 0, 0, 0],
+    setpointDps: [0, 0, 0],
+    gyroDps: [0, 0, 0],
+    pidP: [0, 0, 0],
+    pidI: [0, 0, 0],
+    pidD: [0, 0, 0],
+  };
 }
 
 export class FlightController {
@@ -154,7 +170,10 @@ export class FlightController {
       const sigma = 0.65 * Math.sqrt(effDt);
       this.gyroBiasWalk = this.gyroBiasWalk.map((b) => clamp(b + this.rng.normal(0, sigma), -4.5, 4.5)) as Vec3;
       const sigmaAngle = 0.25 * Math.sqrt(effDt);
-      this.angleEstBias = this.angleEstBias.map((b) => clamp(b + this.rng.normal(0, sigmaAngle), -2.5, 2.5)) as [number, number];
+      this.angleEstBias = this.angleEstBias.map((b) => clamp(b + this.rng.normal(0, sigmaAngle), -2.5, 2.5)) as [
+        number,
+        number,
+      ];
       bias = bias.map((b, i) => b + this.gyroBiasWalk[i]) as Vec3;
     }
     const gyro = trueGyro.map((g, i) => g + bias[i] + this.rng.normal(0, noiseStd)) as Vec3;

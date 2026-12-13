@@ -1,18 +1,8 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import {
-  ControllerEngine,
-  DEFAULT_CONTROLLER_SETTINGS,
-  detectGamepadType,
-} from '../../input/controllerEngine';
+import { ControllerEngine, DEFAULT_CONTROLLER_SETTINGS, detectGamepadType } from '../../input/controllerEngine';
 import { LocalDroneSimulator } from '../localPhysics';
 
-function makeMockGamepad(opts: {
-  id: string;
-  axes?: number[];
-  pressed?: number[];
-  l2?: number;
-  r2?: number;
-}): Gamepad {
+function makeMockGamepad(opts: { id: string; axes?: number[]; pressed?: number[]; l2?: number; r2?: number }): Gamepad {
   const buttons: GamepadButton[] = Array.from({ length: 16 }, (_, idx) => ({
     pressed: opts.pressed?.includes(idx) ?? false,
     touched: opts.pressed?.includes(idx) ?? false,
@@ -213,7 +203,14 @@ describe('LocalDroneSimulator', () => {
     // Fly an aggressive-ish manoeuvre so every state component is non-trivial.
     let st = src.getState();
     for (let i = 0; i < 90; i++) {
-      st = src.step(1 / 60, { throttle: hover + 0.12, roll: 0.45, pitch: 0.3, yaw: 0.2, arm: true, flight_mode: 'acro' });
+      st = src.step(1 / 60, {
+        throttle: hover + 0.12,
+        roll: 0.45,
+        pitch: 0.3,
+        yaw: 0.2,
+        arm: true,
+        flight_mode: 'acro',
+      });
     }
     expect(Math.hypot(...st.velocity)).toBeGreaterThan(1);
     expect(Math.hypot(...st.angular_velocity)).toBeGreaterThan(0.1);

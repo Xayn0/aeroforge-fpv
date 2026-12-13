@@ -100,7 +100,10 @@ export function Panel({
   return (
     <section className={`card ${className}`}>
       {(title || right) && (
-        <header className="flex items-center justify-between gap-3 border-b px-4 py-2.5" style={{ borderColor: COLORS.line }}>
+        <header
+          className="flex items-center justify-between gap-3 border-b px-4 py-2.5"
+          style={{ borderColor: COLORS.line }}
+        >
           <h3 className="panel-title">{title}</h3>
           <div className="flex items-center gap-2">{right}</div>
         </header>

@@ -221,7 +221,11 @@ function buildGateVisual(gate: GateSpec, groundYAtGate: number, indoor: boolean)
   };
 }
 
-function buildWindsock(x: number, y: number, z: number): {
+function buildWindsock(
+  x: number,
+  y: number,
+  z: number,
+): {
   group: THREE.Group;
   sockPivot: THREE.Group;
 } {
@@ -528,9 +532,20 @@ export function buildEnvironmentScene(env: EnvironmentMeta, scene: THREE.Scene):
     const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.9 });
     const leafMat = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.85 });
     const treeCoords: [number, number][] = [
-      [-14, 38], [-22, 26], [-32, 10], [-36, -15], [-28, -42],
-      [18, 36], [28, 20], [45, 8], [58, -10], [22, -25],
-      [-12, -32], [14, -42], [-42, 30], [36, 36],
+      [-14, 38],
+      [-22, 26],
+      [-32, 10],
+      [-36, -15],
+      [-28, -42],
+      [18, 36],
+      [28, 20],
+      [45, 8],
+      [58, -10],
+      [22, -25],
+      [-12, -32],
+      [14, -42],
+      [-42, 30],
+      [36, 36],
     ];
     for (const [tx, tz] of treeCoords) {
       const ty = alpineTerrainY(tx, tz);

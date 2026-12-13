@@ -158,25 +158,11 @@ export class DroneSceneEngine {
 
     // Engineering Vector Arrows (visible in 'vectors' camera mode)
     for (let i = 0; i < 4; i++) {
-      const arrow = new THREE.ArrowHelper(
-        new THREE.Vector3(0, 1, 0),
-        new THREE.Vector3(),
-        0.2,
-        0x22d3ee,
-        0.06,
-        0.035,
-      );
+      const arrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 0.2, 0x22d3ee, 0.06, 0.035);
       this.thrustArrows.push(arrow);
       this.vectorGroup.add(arrow);
     }
-    this.dragArrow = new THREE.ArrowHelper(
-      new THREE.Vector3(1, 0, 0),
-      new THREE.Vector3(),
-      0.2,
-      0xfb923c,
-      0.07,
-      0.04,
-    );
+    this.dragArrow = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 0.2, 0xfb923c, 0.07, 0.04);
     this.velocityArrow = new THREE.ArrowHelper(
       new THREE.Vector3(0, 0, -1),
       new THREE.Vector3(),
@@ -185,14 +171,7 @@ export class DroneSceneEngine {
       0.07,
       0.04,
     );
-    this.omegaArrow = new THREE.ArrowHelper(
-      new THREE.Vector3(0, 1, 0),
-      new THREE.Vector3(),
-      0.2,
-      0xe879f9,
-      0.07,
-      0.04,
-    );
+    this.omegaArrow = new THREE.ArrowHelper(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 0.2, 0xe879f9, 0.07, 0.04);
     this.vectorGroup.add(this.dragArrow, this.velocityArrow, this.omegaArrow);
     this.vectorGroup.visible = this.cameraMode === 'vectors';
     this.scene.add(this.vectorGroup);
@@ -369,12 +348,7 @@ export class DroneSceneEngine {
     this.elapsedS += safeDt;
 
     this.tmpPos.set(state.position[0], state.position[1], state.position[2]);
-    this.tmpQuat.set(
-      state.quaternion[0],
-      state.quaternion[1],
-      state.quaternion[2],
-      state.quaternion[3],
-    );
+    this.tmpQuat.set(state.quaternion[0], state.quaternion[1], state.quaternion[2], state.quaternion[3]);
 
     this.droneRig.root.position.copy(this.tmpPos);
     this.droneRig.root.quaternion.copy(this.tmpQuat);

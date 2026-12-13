@@ -21,7 +21,15 @@ import { avionicsPowerW, ocvPerCell, solveBatteryLoad } from './physics/battery'
 import { collisionRadii, resolveCollisions } from './physics/collisions';
 import { GRAVITY, PHYSICS_SUBSTEP_HZ } from './physics/constants';
 import { FlightController, type ControllerOutput } from './physics/controller';
-import { clamp, eulerPilotDegFromRot, normalizeQuat, quatFromYaw, quatToRotMatrix, type Vec3, type Vec4 } from './physics/math';
+import {
+  clamp,
+  eulerPilotDegFromRot,
+  normalizeQuat,
+  quatFromYaw,
+  quatToRotMatrix,
+  type Vec3,
+  type Vec4,
+} from './physics/math';
 import { PropulsionSystem, type PropulsionOutput } from './physics/propulsion';
 import { restingBody, rk4Step, type RigidBodyState } from './physics/rigidBody';
 import { groundHeightAt } from './physics/terrain';
@@ -38,7 +46,10 @@ export interface DronePhysicsBundle {
 }
 
 export const FALLBACK_DRONE_CONFIGS: Record<string, DronePhysicsBundle> = Object.fromEntries(
-  OFFLINE_DRONES.map((d) => [d.id, { id: d.id, physics: d.physics, default_pid: d.default_pid, default_rates: d.default_rates }]),
+  OFFLINE_DRONES.map((d) => [
+    d.id,
+    { id: d.id, physics: d.physics, default_pid: d.default_pid, default_rates: d.default_rates },
+  ]),
 );
 export const FALLBACK_ENVIRONMENTS: Record<string, EnvironmentMeta> = { ...OFFLINE_ENVIRONMENTS };
 
@@ -52,7 +63,12 @@ export interface LocalSimConfigUpdate {
   camera_tilt_deg?: number;
 }
 
-const clonePid = (pid: PIDConfig): PIDConfig => ({ ...pid, roll: { ...pid.roll }, pitch: { ...pid.pitch }, yaw: { ...pid.yaw } });
+const clonePid = (pid: PIDConfig): PIDConfig => ({
+  ...pid,
+  roll: { ...pid.roll },
+  pitch: { ...pid.pitch },
+  yaw: { ...pid.yaw },
+});
 const cloneRates = (r: RatesConfig): RatesConfig => ({
   center_dps: [...r.center_dps],
   max_dps: [...r.max_dps],
@@ -249,7 +265,10 @@ export class LocalDroneSimulator {
     for (let s = 0; s < nSub; s++) {
       const wind = this.wind.step(h);
       const fcOut = this.fc.step(ctrl, this.body.quaternion, this.body.angularVelocity, h, this.onGround);
-      const zAgl = Math.max(0, this.body.position[1] - groundHeightAt(this.env.id, this.body.position[0], this.body.position[2]));
+      const zAgl = Math.max(
+        0,
+        this.body.position[1] - groundHeightAt(this.env.id, this.body.position[0], this.body.position[2]),
+      );
       const prop = this.propulsion.step(fcOut.motorCmd, armed, h, zAgl, this.body.velocity, mass);
       const torque = prop.bodyTorque.map((t, i) => t + prop.propwashTorque[i]) as Vec3;
 

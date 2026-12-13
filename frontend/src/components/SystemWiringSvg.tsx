@@ -33,7 +33,7 @@ function pickSides(a: WiringNode, b: WiringNode): [Side, Side] {
   const dx = bx - ax;
   const dy = by - ay;
   // Prefer horizontal routing when the nodes are clearly side by side.
-  if (Math.abs(dx) * 0.7 >= Math.abs(dy) || (a.x + a.width < b.x - 8) || (b.x + b.width < a.x - 8)) {
+  if (Math.abs(dx) * 0.7 >= Math.abs(dy) || a.x + a.width < b.x - 8 || b.x + b.width < a.x - 8) {
     return dx >= 0 ? ['r', 'l'] : ['l', 'r'];
   }
   return dy >= 0 ? ['b', 't'] : ['t', 'b'];
@@ -121,7 +121,8 @@ function Inspector({
     return (
       <div className="p-4 text-[12.5px] text-[#94a3b8]">
         <div className="mb-1 text-[13px] font-semibold text-[#f1f5f9]">Inspector</div>
-        Click any block or wire to see exact pins, voltage and current limits — with a plain-English explanation and the engineering detail behind it.
+        Click any block or wire to see exact pins, voltage and current limits — with a plain-English explanation and the
+        engineering detail behind it.
         <div className="mt-3 text-[11.5px] text-[#64748b]">Drag to pan · scroll to zoom</div>
       </div>
     );
@@ -148,7 +149,11 @@ function Inspector({
           <div className="panel-title mb-1">Pins</div>
           <div className="flex flex-wrap gap-1">
             {n.pins.map((p) => (
-              <span key={p} className="mono rounded border px-1.5 py-0.5 text-[11px] text-[#cbd5e1]" style={{ borderColor: COLORS.line }}>
+              <span
+                key={p}
+                className="mono rounded border px-1.5 py-0.5 text-[11px] text-[#cbd5e1]"
+                style={{ borderColor: COLORS.line }}
+              >
                 {p}
               </span>
             ))}
@@ -201,12 +206,22 @@ function Inspector({
         <div className="text-[12px] text-[#94a3b8]">{BUS_LABELS[e.bus_type]}</div>
       </div>
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-[12px]">
-        <button type="button" className="rounded-md border p-2 text-left hover:bg-[rgba(148,163,184,0.08)]" style={{ borderColor: COLORS.line }} onClick={() => onSelect({ kind: 'node', id: e.source })}>
+        <button
+          type="button"
+          className="rounded-md border p-2 text-left hover:bg-[rgba(148,163,184,0.08)]"
+          style={{ borderColor: COLORS.line }}
+          onClick={() => onSelect({ kind: 'node', id: e.source })}
+        >
           <div className="truncate font-semibold text-[#f1f5f9]">{a?.label}</div>
           <div className="mono text-[11px] text-[#22d3ee]">{e.source_pin}</div>
         </button>
         <span className="text-[#64748b]">→</span>
-        <button type="button" className="rounded-md border p-2 text-left hover:bg-[rgba(148,163,184,0.08)]" style={{ borderColor: COLORS.line }} onClick={() => onSelect({ kind: 'node', id: e.target })}>
+        <button
+          type="button"
+          className="rounded-md border p-2 text-left hover:bg-[rgba(148,163,184,0.08)]"
+          style={{ borderColor: COLORS.line }}
+          onClick={() => onSelect({ kind: 'node', id: e.target })}
+        >
           <div className="truncate font-semibold text-[#f1f5f9]">{b?.label}</div>
           <div className="mono text-[11px] text-[#22d3ee]">{e.target_pin}</div>
         </button>
@@ -353,7 +368,13 @@ export default function SystemWiringSvg({ drone }: { drone: DroneSpec }) {
               <path d="M24 0H0V24" fill="none" stroke="rgba(148,163,184,0.05)" strokeWidth="1" />
             </pattern>
           </defs>
-          <rect x={bbox.x - 2000} y={bbox.y - 2000} width={bbox.w + 4000} height={bbox.h + 4000} fill="url(#wire-grid)" />
+          <rect
+            x={bbox.x - 2000}
+            y={bbox.y - 2000}
+            width={bbox.w + 4000}
+            height={bbox.h + 4000}
+            fill="url(#wire-grid)"
+          />
           <g transform={`translate(${view.tx} ${view.ty}) scale(${view.k})`}>
             {routed.map(({ edge, d }) => {
               const lit = litEdges.has(edge.id);
@@ -427,7 +448,13 @@ export default function SystemWiringSvg({ drone }: { drone: DroneSpec }) {
                     <text x={n.x + 14} y={n.y + n.height * 0.38 + fs + 2} fontSize={Math.max(9, fs - 3)} fill="#94a3b8">
                       {n.subtitle}
                     </text>
-                    <text x={n.x + 14} y={n.y + n.height - 9} fontSize={Math.max(9, fs - 3.5)} fill={color} className="mono">
+                    <text
+                      x={n.x + 14}
+                      y={n.y + n.height - 9}
+                      fontSize={Math.max(9, fs - 3.5)}
+                      fill={color}
+                      className="mono"
+                    >
                       {n.voltage}
                     </text>
                   </g>
@@ -442,7 +469,17 @@ export default function SystemWiringSvg({ drone }: { drone: DroneSpec }) {
                 const w = edge.label.length * 5.4 + 10;
                 return (
                   <g key={`l-${edge.id}`} pointerEvents="none">
-                    <rect x={lx - w / 2} y={ly - 8} width={w} height={15} rx={4} fill="#080b12" fillOpacity={0.9} stroke={BUS_COLORS[edge.bus_type]} strokeOpacity={0.5} />
+                    <rect
+                      x={lx - w / 2}
+                      y={ly - 8}
+                      width={w}
+                      height={15}
+                      rx={4}
+                      fill="#080b12"
+                      fillOpacity={0.9}
+                      stroke={BUS_COLORS[edge.bus_type]}
+                      strokeOpacity={0.5}
+                    />
                     <text x={lx} y={ly + 3} textAnchor="middle" fontSize={9.5} fill="#e2e8f0">
                       {edge.label}
                     </text>

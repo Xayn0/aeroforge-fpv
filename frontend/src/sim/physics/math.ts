@@ -53,9 +53,15 @@ export function quatToRotMatrix(q: Quat): Mat3 {
   const wy = w * y;
   const wz = w * z;
   return [
-    1 - 2 * (yy + zz), 2 * (xy - wz), 2 * (xz + wy),
-    2 * (xy + wz), 1 - 2 * (xx + zz), 2 * (yz - wx),
-    2 * (xz - wy), 2 * (yz + wx), 1 - 2 * (xx + yy),
+    1 - 2 * (yy + zz),
+    2 * (xy - wz),
+    2 * (xz + wy),
+    2 * (xy + wz),
+    1 - 2 * (xx + zz),
+    2 * (yz - wx),
+    2 * (xz - wy),
+    2 * (yz + wx),
+    1 - 2 * (xx + yy),
   ];
 }
 

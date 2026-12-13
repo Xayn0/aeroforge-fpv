@@ -34,7 +34,12 @@ describe('rigid body', () => {
     const theta = (30 * Math.PI) / 180;
     const q: Quat = [Math.sin(-theta / 2), 0, 0, Math.cos(-theta / 2)];
     const m = 0.8;
-    const s = integrate(restingBody([0, 50, 0], q), { ...free, massKg: m, thrustN: (m * GRAVITY) / Math.cos(theta) }, 1e-3, 0.5);
+    const s = integrate(
+      restingBody([0, 50, 0], q),
+      { ...free, massKg: m, thrustN: (m * GRAVITY) / Math.cos(theta) },
+      1e-3,
+      0.5,
+    );
     expect(s.velocity[1] / 0.5).toBeCloseTo(0, 9);
     expect(s.velocity[2] / 0.5).toBeCloseTo(-GRAVITY * Math.tan(theta), 9);
   });

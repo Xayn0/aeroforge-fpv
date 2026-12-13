@@ -1,10 +1,4 @@
-import type {
-  ControlInput,
-  FlightMode,
-  InputDeviceKind,
-  StickMode,
-  ThrottleMode,
-} from '../types/drone';
+import type { ControlInput, FlightMode, InputDeviceKind, StickMode, ThrottleMode } from '../types/drone';
 
 export type ControllerActionEvent =
   | 'toggle_arm'
@@ -97,12 +91,7 @@ export function detectGamepadType(id: string): InputDeviceKind {
   ) {
     return 'dualsense';
   }
-  if (
-    lower.includes('045e') ||
-    lower.includes('xbox') ||
-    lower.includes('xinput') ||
-    lower.includes('microsoft')
-  ) {
+  if (lower.includes('045e') || lower.includes('xbox') || lower.includes('xinput') || lower.includes('microsoft')) {
     return 'xbox';
   }
   return 'gamepad';
@@ -119,12 +108,7 @@ export class ControllerEngine {
    * - Full deflection (|stick| = 1) equals `maxDps` deg/s
    * - Odd-symmetric and strictly monotonic for maxDps >= centerDps >= 0
    */
-  public static applyActualRates(
-    stick: number,
-    centerDps: number,
-    maxDps: number,
-    expo: number,
-  ): number {
+  public static applyActualRates(stick: number, centerDps: number, maxDps: number, expo: number): number {
     const s = clamp(stick, -1, 1);
     const absS = Math.abs(s);
     const e = clamp(expo, 0, 1);

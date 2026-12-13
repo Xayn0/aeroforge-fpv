@@ -517,10 +517,7 @@ export function createDroneModel(drone: DroneSpec): DroneVisualRig {
       [bodyW * 0.38, bodyL * 0.38],
     ];
     for (const [sx, sz] of standoffCoords) {
-      const post = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.0025 * scale, 0.0025 * scale, deckH, 8),
-        accentMat,
-      );
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.0025 * scale, 0.0025 * scale, deckH, 8), accentMat);
       post.position.set(sx, deckH * 0.5, sz);
       root.add(post);
     }
@@ -544,18 +541,12 @@ export function createDroneModel(drone: DroneSpec): DroneVisualRig {
       stator.position.set(mp[0], bellH * 0.4, mp[2]);
       root.add(stator);
 
-      const bell = new THREE.Mesh(
-        new THREE.CylinderGeometry(bellR, bellR * 0.95, bellH, 16),
-        darkMetalMat,
-      );
+      const bell = new THREE.Mesh(new THREE.CylinderGeometry(bellR, bellR * 0.95, bellH, 16), darkMetalMat);
       bell.position.set(mp[0], bellH * 0.65, mp[2]);
       bell.castShadow = true;
       root.add(bell);
 
-      const accentRing = new THREE.Mesh(
-        new THREE.TorusGeometry(bellR * 0.96, 0.0014 * scale, 6, 16),
-        accentMat,
-      );
+      const accentRing = new THREE.Mesh(new THREE.TorusGeometry(bellR * 0.96, 0.0014 * scale, 6, 16), accentMat);
       accentRing.rotation.x = Math.PI / 2;
       accentRing.position.set(mp[0], bellH * 0.95, mp[2]);
       root.add(accentRing);
@@ -576,10 +567,7 @@ export function createDroneModel(drone: DroneSpec): DroneVisualRig {
     root.add(batt);
 
     // Battery strap
-    const strap = new THREE.Mesh(
-      new THREE.BoxGeometry(battW + 0.004, battH + 0.004, 0.016),
-      accentMat,
-    );
+    const strap = new THREE.Mesh(new THREE.BoxGeometry(battW + 0.004, battH + 0.004, 0.016), accentMat);
     strap.position.copy(batt.position);
     root.add(strap);
 
@@ -653,13 +641,7 @@ export function createDroneModel(drone: DroneSpec): DroneVisualRig {
   for (let i = 0; i < 4; i++) {
     const mp = motorPositions[i];
     const spinDir = MOTOR_SPIN_DIR[i];
-    const { bladeGroup, discMesh, discMat } = createPropAssembly(
-      propR,
-      bladeCount,
-      bladeColorHex,
-      discRgba,
-      spinDir,
-    );
+    const { bladeGroup, discMesh, discMat } = createPropAssembly(propR, bladeCount, bladeColorHex, discRgba, spinDir);
     bladeGroup.position.set(mp[0], mp[1], mp[2]);
     discMesh.position.set(mp[0], mp[1] + 0.001, mp[2]);
     root.add(bladeGroup);
@@ -669,11 +651,7 @@ export function createDroneModel(drone: DroneSpec): DroneVisualRig {
     discMats.push(discMat);
   }
 
-  const updateProps = (
-    motorRpm: [number, number, number, number],
-    dt: number,
-    armed: boolean,
-  ): void => {
+  const updateProps = (motorRpm: [number, number, number, number], dt: number, armed: boolean): void => {
     const safeDt = Math.min(0.05, Math.max(0, dt));
     for (let i = 0; i < 4; i++) {
       const rpm = Math.max(0, motorRpm[i] || 0);

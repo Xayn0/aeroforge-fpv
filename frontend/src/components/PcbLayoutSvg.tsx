@@ -23,8 +23,22 @@ function PadShape({ p, dim, active }: { p: PcbPad; dim: boolean; active: boolean
     case 'ic':
       return (
         <g opacity={op}>
-          <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={0.35} fill="#151b27" stroke={active ? '#f1f5f9' : '#64748b'} strokeWidth={active ? 0.25 : 0.12} />
-          <circle cx={x - w / 2 + Math.min(0.7, w * 0.15)} cy={y - h / 2 + Math.min(0.7, h * 0.15)} r={Math.min(0.28, w * 0.07)} fill="#94a3b8" />
+          <rect
+            x={x - w / 2}
+            y={y - h / 2}
+            width={w}
+            height={h}
+            rx={0.35}
+            fill="#151b27"
+            stroke={active ? '#f1f5f9' : '#64748b'}
+            strokeWidth={active ? 0.25 : 0.12}
+          />
+          <circle
+            cx={x - w / 2 + Math.min(0.7, w * 0.15)}
+            cy={y - h / 2 + Math.min(0.7, h * 0.15)}
+            r={Math.min(0.28, w * 0.07)}
+            fill="#94a3b8"
+          />
           {/* gold pin stubs on the long edges */}
           {Array.from({ length: Math.max(2, Math.floor(w / 1.3)) }).map((_, i, arr) => {
             const px = x - w / 2 + ((i + 0.5) / arr.length) * w;
@@ -40,7 +54,16 @@ function PadShape({ p, dim, active }: { p: PcbPad; dim: boolean; active: boolean
     case 'mosfet':
       return (
         <g opacity={op}>
-          <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={0.2} fill="#1b2230" stroke={active ? '#f1f5f9' : '#7c8aa5'} strokeWidth={active ? 0.25 : 0.12} />
+          <rect
+            x={x - w / 2}
+            y={y - h / 2}
+            width={w}
+            height={h}
+            rx={0.2}
+            fill="#1b2230"
+            stroke={active ? '#f1f5f9' : '#7c8aa5'}
+            strokeWidth={active ? 0.25 : 0.12}
+          />
           <rect x={x - w / 2 - 0.35} y={y - h * 0.18} width={0.45} height={h * 0.36} fill={cu} />
           <rect x={x + w / 2 - 0.1} y={y - h * 0.38} width={0.45} height={h * 0.22} fill={cu} />
           <rect x={x + w / 2 - 0.1} y={y + h * 0.16} width={0.45} height={h * 0.22} fill={cu} />
@@ -49,14 +72,38 @@ function PadShape({ p, dim, active }: { p: PcbPad; dim: boolean; active: boolean
     case 'diode':
       return (
         <g opacity={op}>
-          <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={0.15} fill="#2a2030" stroke={active ? '#f1f5f9' : '#a78bfa'} strokeWidth={active ? 0.25 : 0.1} />
-          <rect x={x + w / 2 - Math.min(0.5, w * 0.25)} y={y - h / 2} width={Math.min(0.5, w * 0.25)} height={h} fill="#cbd5e1" />
+          <rect
+            x={x - w / 2}
+            y={y - h / 2}
+            width={w}
+            height={h}
+            rx={0.15}
+            fill="#2a2030"
+            stroke={active ? '#f1f5f9' : '#a78bfa'}
+            strokeWidth={active ? 0.25 : 0.1}
+          />
+          <rect
+            x={x + w / 2 - Math.min(0.5, w * 0.25)}
+            y={y - h / 2}
+            width={Math.min(0.5, w * 0.25)}
+            height={h}
+            fill="#cbd5e1"
+          />
         </g>
       );
     case 'resistor':
       return (
         <g opacity={op}>
-          <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={0.1} fill="#0f1218" stroke={active ? '#f1f5f9' : '#475569'} strokeWidth={active ? 0.22 : 0.08} />
+          <rect
+            x={x - w / 2}
+            y={y - h / 2}
+            width={w}
+            height={h}
+            rx={0.1}
+            fill="#0f1218"
+            stroke={active ? '#f1f5f9' : '#475569'}
+            strokeWidth={active ? 0.22 : 0.08}
+          />
           <rect x={x - w / 2} y={y - h / 2} width={w * 0.2} height={h} fill={cu} />
           <rect x={x + w / 2 - w * 0.2} y={y - h / 2} width={w * 0.2} height={h} fill={cu} />
         </g>
@@ -64,15 +111,47 @@ function PadShape({ p, dim, active }: { p: PcbPad; dim: boolean; active: boolean
     case 'cap':
       return (
         <g opacity={op}>
-          <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={Math.min(w, h) * 0.25} fill="#3a2a17" stroke={active ? '#f1f5f9' : '#b45309'} strokeWidth={active ? 0.22 : 0.1} />
-          <line x1={x - w * 0.12} x2={x - w * 0.12} y1={y - h * 0.3} y2={y + h * 0.3} stroke="#fbbf24" strokeWidth={0.12} />
-          <line x1={x + w * 0.12} x2={x + w * 0.12} y1={y - h * 0.3} y2={y + h * 0.3} stroke="#fbbf24" strokeWidth={0.12} />
+          <rect
+            x={x - w / 2}
+            y={y - h / 2}
+            width={w}
+            height={h}
+            rx={Math.min(w, h) * 0.25}
+            fill="#3a2a17"
+            stroke={active ? '#f1f5f9' : '#b45309'}
+            strokeWidth={active ? 0.22 : 0.1}
+          />
+          <line
+            x1={x - w * 0.12}
+            x2={x - w * 0.12}
+            y1={y - h * 0.3}
+            y2={y + h * 0.3}
+            stroke="#fbbf24"
+            strokeWidth={0.12}
+          />
+          <line
+            x1={x + w * 0.12}
+            x2={x + w * 0.12}
+            y1={y - h * 0.3}
+            y2={y + h * 0.3}
+            stroke="#fbbf24"
+            strokeWidth={0.12}
+          />
         </g>
       );
     case 'header':
       return (
         <g opacity={op}>
-          <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={0.2} fill="#10151e" stroke={active ? '#f1f5f9' : '#64748b'} strokeWidth={active ? 0.22 : 0.1} />
+          <rect
+            x={x - w / 2}
+            y={y - h / 2}
+            width={w}
+            height={h}
+            rx={0.2}
+            fill="#10151e"
+            stroke={active ? '#f1f5f9' : '#64748b'}
+            strokeWidth={active ? 0.22 : 0.1}
+          />
           {Array.from({ length: Math.max(1, Math.round(Math.max(w, h) / 2.54)) }).map((_, i, arr) => {
             const horiz = w >= h;
             const t = (i + 0.5) / arr.length;
@@ -206,7 +285,10 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
   };
 
   const [bw, bh] = pcb.board_dims_mm;
-  const padsByRef = useMemo(() => [...pcb.pads].sort((a, b) => a.ref.localeCompare(b.ref, undefined, { numeric: true })), [pcb.pads]);
+  const padsByRef = useMemo(
+    () => [...pcb.pads].sort((a, b) => a.ref.localeCompare(b.ref, undefined, { numeric: true })),
+    [pcb.pads],
+  );
   const bomRows = padsByRef.filter((p) => p.bom_ref);
 
   const traceOrder = (['bottom', 'top'] as const).filter((l) => (l === 'top' ? showTop : showBottom));
@@ -227,8 +309,27 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
           aria-label={`${pcb.board_name} PCB layout`}
         >
           <g transform={`translate(${view.tx} ${view.ty}) scale(${view.k})`}>
-            <rect x={0} y={0} width={bw} height={bh} rx={Math.min(bw, bh) * 0.04} fill="#0b2b25" stroke="#1f6f5c" strokeWidth={0.35} />
-            <rect x={0.8} y={0.8} width={bw - 1.6} height={bh - 1.6} rx={Math.min(bw, bh) * 0.03} fill="none" stroke="rgba(110,231,183,0.12)" strokeWidth={0.12} strokeDasharray="1 1" />
+            <rect
+              x={0}
+              y={0}
+              width={bw}
+              height={bh}
+              rx={Math.min(bw, bh) * 0.04}
+              fill="#0b2b25"
+              stroke="#1f6f5c"
+              strokeWidth={0.35}
+            />
+            <rect
+              x={0.8}
+              y={0.8}
+              width={bw - 1.6}
+              height={bh - 1.6}
+              rx={Math.min(bw, bh) * 0.03}
+              fill="none"
+              stroke="rgba(110,231,183,0.12)"
+              strokeWidth={0.12}
+              strokeDasharray="1 1"
+            />
 
             {traceOrder.map((layer) => (
               <g key={layer} opacity={layer === 'bottom' && showTop ? 0.55 : 1}>
@@ -274,7 +375,13 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
                       >
                         <PadShape p={p} dim={dim} active={active} />
                         {/* generous invisible hit-area for tiny passives */}
-                        <rect x={p.x_mm - Math.max(p.w_mm, 1.4) / 2} y={p.y_mm - Math.max(p.h_mm, 1.4) / 2} width={Math.max(p.w_mm, 1.4)} height={Math.max(p.h_mm, 1.4)} fill="transparent" />
+                        <rect
+                          x={p.x_mm - Math.max(p.w_mm, 1.4) / 2}
+                          y={p.y_mm - Math.max(p.h_mm, 1.4) / 2}
+                          width={Math.max(p.w_mm, 1.4)}
+                          height={Math.max(p.h_mm, 1.4)}
+                          fill="transparent"
+                        />
                       </g>
                     );
                   })}
@@ -315,16 +422,36 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
               { label: 'Bottom Copper', on: showBottom, set: setShowBottom, c: COPPER.bottom },
               { label: 'Silkscreen', on: showSilk, set: setShowSilk, c: '#e2e8f0' },
             ].map((l) => (
-              <button key={l.label} type="button" className="chip" data-active={l.on} onClick={() => l.set(!l.on)} style={l.on ? { borderColor: l.c, color: l.c } : undefined}>
-                <span className="h-2 w-2 rounded-full" style={{ background: l.on ? l.c : 'transparent', border: `1px solid ${l.c}` }} />
+              <button
+                key={l.label}
+                type="button"
+                className="chip"
+                data-active={l.on}
+                onClick={() => l.set(!l.on)}
+                style={l.on ? { borderColor: l.c, color: l.c } : undefined}
+              >
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ background: l.on ? l.c : 'transparent', border: `1px solid ${l.c}` }}
+                />
                 {l.label}
               </button>
             ))}
           </div>
-          <button type="button" className="btn btn-sm" onClick={() => setView((v) => ({ ...v, k: Math.min(8, v.k * 1.25) }))} aria-label="Zoom in">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setView((v) => ({ ...v, k: Math.min(8, v.k * 1.25) }))}
+            aria-label="Zoom in"
+          >
             <Plus size={13} />
           </button>
-          <button type="button" className="btn btn-sm" onClick={() => setView((v) => ({ ...v, k: Math.max(0.5, v.k / 1.25) }))} aria-label="Zoom out">
+          <button
+            type="button"
+            className="btn btn-sm"
+            onClick={() => setView((v) => ({ ...v, k: Math.max(0.5, v.k / 1.25) }))}
+            aria-label="Zoom out"
+          >
             <Minus size={13} />
           </button>
           <button type="button" className="btn btn-sm" onClick={() => setView({ tx: 0, ty: 0, k: 1 })}>
@@ -355,13 +482,18 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
         )}
       </div>
 
-      <aside className="max-h-[calc(100vh-190px)] overflow-y-auto border-l" style={{ borderColor: COLORS.line, background: COLORS.card }}>
+      <aside
+        className="max-h-[calc(100vh-190px)] overflow-y-auto border-l"
+        style={{ borderColor: COLORS.line, background: COLORS.card }}
+      >
         <div className="space-y-4 p-4">
           <div>
             <h4 className="text-[14px] font-semibold text-[#f1f5f9]">{pcb.board_name}</h4>
             <p className="mt-1 text-[12.5px] leading-relaxed text-[#94a3b8]">{pcb.summary}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="badge num">{bw} × {bh} mm</span>
+              <span className="badge num">
+                {bw} × {bh} mm
+              </span>
               <span className="badge num">{pcb.layers} layer</span>
               <span className="badge num">{pcb.copper_oz} oz Cu</span>
               <span className="badge">{pcb.mounting_pattern_mm}</span>
@@ -373,13 +505,17 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
           </div>
 
           {selected && (
-            <div className="slide-in rounded-lg border p-3" style={{ borderColor: 'rgba(34,211,238,0.35)', background: 'rgba(34,211,238,0.04)' }}>
+            <div
+              className="slide-in rounded-lg border p-3"
+              style={{ borderColor: 'rgba(34,211,238,0.35)', background: 'rgba(34,211,238,0.04)' }}
+            >
               <div className="flex items-center gap-2">
                 <span className="mono font-semibold text-[#22d3ee]">{selected.ref}</span>
                 <span className="text-[13px] font-semibold text-[#f1f5f9]">{selected.label}</span>
               </div>
               <div className="mt-0.5 text-[11.5px] text-[#94a3b8]">
-                net <span className="mono text-[#f59e0b]">{selected.net}</span> · {selected.component_type} · {selected.layer} · {selected.w_mm}×{selected.h_mm} mm
+                net <span className="mono text-[#f59e0b]">{selected.net}</span> · {selected.component_type} ·{' '}
+                {selected.layer} · {selected.w_mm}×{selected.h_mm} mm
               </div>
               <p className="mt-1.5 text-[12.5px] text-[#e2e8f0]">{selected.tooltip}</p>
               {selectedBom && (
@@ -400,7 +536,9 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
             <ol className="space-y-1.5">
               {pcb.schematic_notes.map((n, i) => (
                 <li key={i} className="flex gap-2 text-[12.5px] leading-relaxed text-[#cbd5e1]">
-                  <span className="num mono mt-0.5 shrink-0 text-[11px] text-[#22d3ee]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="num mono mt-0.5 shrink-0 text-[11px] text-[#22d3ee]">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   {n}
                 </li>
               ))}
@@ -420,7 +558,12 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
                   {bomRows.map((p) => {
                     const b = p.bom_ref ? bomById.get(p.bom_ref) : undefined;
                     return (
-                      <tr key={p.id} className="cursor-pointer" onClick={() => setSelected(p)} style={{ background: selected?.id === p.id ? 'rgba(34,211,238,0.07)' : undefined }}>
+                      <tr
+                        key={p.id}
+                        className="cursor-pointer"
+                        onClick={() => setSelected(p)}
+                        style={{ background: selected?.id === p.id ? 'rgba(34,211,238,0.07)' : undefined }}
+                      >
                         <td className="mono w-14 text-[#22d3ee]">{p.ref}</td>
                         <td className="text-[12px] text-[#e2e8f0]">{b?.name ?? p.label}</td>
                       </tr>

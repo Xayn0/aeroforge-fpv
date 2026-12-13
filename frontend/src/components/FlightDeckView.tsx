@@ -134,7 +134,18 @@ export default function FlightDeckView({ active }: { active: boolean }) {
   live.current.recording = recording;
   live.current.drones = drones;
 
-  const { notify, setArmed, setSolverLatencyMs, setLiveSolver, setDroneId, setEnvId, setRatesOverride, setCtrlSettings, setSolver, consumeLaunch } = app;
+  const {
+    notify,
+    setArmed,
+    setSolverLatencyMs,
+    setLiveSolver,
+    setDroneId,
+    setEnvId,
+    setRatesOverride,
+    setCtrlSettings,
+    setSolver,
+    consumeLaunch,
+  } = app;
 
   // Action handlers read the freshest props through a ref (updated every render).
   const actions = useRef<{ run: (e: ControllerActionEvent) => void }>({ run: () => undefined });
@@ -170,7 +181,11 @@ export default function FlightDeckView({ active }: { active: boolean }) {
       (state, rttMs, rec, hoverThrottle) => {
         live.current.wsState = { state, rtt: rttMs, t: performance.now() };
         if (hoverThrottle !== undefined && live.current.solver === 'python') live.current.hover = hoverThrottle;
-        setRecording((prev) => (prev.active === rec.active && prev.samples === rec.sample_count ? prev : { active: rec.active, samples: rec.sample_count }));
+        setRecording((prev) =>
+          prev.active === rec.active && prev.samples === rec.sample_count
+            ? prev
+            : { active: rec.active, samples: rec.sample_count },
+        );
       },
       (connected) => {
         // Every (re)connection starts a fresh server session: the first config must carry drone_id + env_id.
@@ -265,7 +280,14 @@ export default function FlightDeckView({ active }: { active: boolean }) {
     if (sent.envId !== env.id) cfg.env_id = env.id;
     ws.sendConfig(cfg);
     if (ws.isConnected()) lastWsIdsRef.current = { droneId: drone.id, envId: env.id };
-    local.updateConfig({ pid: tune.pid, rates, wind_ms: wind, flight_mode: tune.flightMode, payload_kg: tune.payloadKg, camera_tilt_deg: tune.tilt });
+    local.updateConfig({
+      pid: tune.pid,
+      rates,
+      wind_ms: wind,
+      flight_mode: tune.flightMode,
+      payload_kg: tune.payloadKg,
+      camera_tilt_deg: tune.tilt,
+    });
     engineRef.current?.setWind(wind);
     engineRef.current?.setCameraTilt(tune.tilt);
     live.current.hover = local.getHoverThrottle();
@@ -286,7 +308,11 @@ export default function FlightDeckView({ active }: { active: boolean }) {
     const l: FlightLaunch = launch;
     setTune((prev) => {
       const base = prev && prev.droneId === drone.id ? prev : freshTune(drone, env);
-      return { ...base, pid: l.pid ? structuredClone(l.pid) : base.pid, payloadKg: l.payload_g != null ? l.payload_g / 1000 : base.payloadKg };
+      return {
+        ...base,
+        pid: l.pid ? structuredClone(l.pid) : base.pid,
+        payloadKg: l.payload_g != null ? l.payload_g / 1000 : base.payloadKg,
+      };
     });
     if (l.rates) setRatesOverride(l.rates);
     if (l.physics) {
@@ -304,7 +330,10 @@ export default function FlightDeckView({ active }: { active: boolean }) {
     local.reset({ fresh_battery: true });
     ws.sendReset({ fresh_battery: true });
     scopeRef.current?.clear();
-    notify(`${l.label} loaded — press ${live.current.deviceKind === 'dualsense' ? '✕' : live.current.deviceKind === 'keyboard' ? 'F' : 'A'} to arm`, 'info');
+    notify(
+      `${l.label} loaded — press ${live.current.deviceKind === 'dualsense' ? '✕' : live.current.deviceKind === 'keyboard' ? 'F' : 'A'} to arm`,
+      'info',
+    );
     consumeLaunch();
   }, [launch, drone, env, local, ws, notify, setArmed, setRatesOverride, setSolver, consumeLaunch]);
 
@@ -334,7 +363,9 @@ export default function FlightDeckView({ active }: { active: boolean }) {
         doReset();
         break;
       case 'cycle_mode':
-        setTune((t) => (t ? { ...t, flightMode: MODE_ORDER[(MODE_ORDER.indexOf(t.flightMode) + 1) % MODE_ORDER.length] } : t));
+        setTune((t) =>
+          t ? { ...t, flightMode: MODE_ORDER[(MODE_ORDER.indexOf(t.flightMode) + 1) % MODE_ORDER.length] } : t,
+        );
         break;
       case 'cycle_camera':
         setCameraMode((m) => CAMERA_ORDER[(CAMERA_ORDER.indexOf(m) + 1) % CAMERA_ORDER.length]);
@@ -456,14 +487,21 @@ export default function FlightDeckView({ active }: { active: boolean }) {
         L.lastActiveGate = gh.activeGateIndex;
         engine?.setActiveGate(gh.activeGateIndex);
       }
-      if (tick.gateEvent && L.gameMode !== 'free_flight' && gameAudioCache.gate !== tick.gateEvent.gateIndex + state.sim_time) {
+      if (
+        tick.gateEvent &&
+        L.gameMode !== 'free_flight' &&
+        gameAudioCache.gate !== tick.gateEvent.gateIndex + state.sim_time
+      ) {
         gameAudioCache.gate = tick.gateEvent.gateIndex + state.sim_time;
         audio.playGateChime(tick.gateEvent.gateIndex, tick.gateEvent.lapCompleted);
         pad.triggerRumble(0.15, 0.35, 60, L.ctrl);
         const ge = tick.gateEvent;
         if (ge.lapCompleted && ge.lapTimeS != null) {
           const medal: MedalTier = ge.medal ?? 'none';
-          notify(`Lap ${ge.lapTimeS.toFixed(2)} s · ${medal === 'none' ? 'no medal' : medal.toUpperCase()}`, medal === 'none' ? 'info' : 'ok');
+          notify(
+            `Lap ${ge.lapTimeS.toFixed(2)} s · ${medal === 'none' ? 'no medal' : medal.toUpperCase()}`,
+            medal === 'none' ? 'info' : 'ok',
+          );
           createLap({
             env_id: en.id,
             drone_id: dr.id,
@@ -478,13 +516,18 @@ export default function FlightDeckView({ active }: { active: boolean }) {
         notify(`Mission complete: ${me.mission.title} · ${me.score}/100`, 'ok');
         audio.playGateChime(7, true);
         L.completedMissions = Array.from(new Set([...L.completedMissions, me.mission.id]));
-        completeChallenge({ challenge_id: me.mission.id, drone_id: dr.id, score: me.score, elapsed_s: me.elapsedS }).catch(() => undefined);
+        completeChallenge({
+          challenge_id: me.mission.id,
+          drone_id: dr.id,
+          score: me.score,
+          elapsed_s: me.elapsedS,
+        }).catch(() => undefined);
       }
 
       // 4 ── throttled React HUD (~22 Hz) ──────────────────────────────────
       if (now - hudT > 45) {
         hudT = now;
-        const nextGate = L.gameMode === 'time_trial' ? en.gates[gh.activeGateIndex] ?? null : null;
+        const nextGate = L.gameMode === 'time_trial' ? (en.gates[gh.activeGateIndex] ?? null) : null;
         setHud({
           state,
           game: gh as GameHUDState,
@@ -564,7 +607,9 @@ export default function FlightDeckView({ active }: { active: boolean }) {
   const missionForHud = useMemo(() => (gameMode === 'academy' ? missionId : null), [gameMode, missionId]);
 
   if (!drone || !env) {
-    return <div className="flex h-full items-center justify-center text-[13px] text-[#94a3b8]">Loading flight deck…</div>;
+    return (
+      <div className="flex h-full items-center justify-center text-[13px] text-[#94a3b8]">Loading flight deck…</div>
+    );
   }
 
   return (
@@ -574,7 +619,9 @@ export default function FlightDeckView({ active }: { active: boolean }) {
         <div className="absolute inset-0 flex items-center justify-center p-8 text-center">
           <div className="card max-w-md p-6">
             <div className="text-[15px] font-semibold text-[#fda4af]">3D view unavailable</div>
-            <p className="mt-1 text-[12.5px] text-[#94a3b8]">WebGL2 could not start ({webglError}). Enable hardware acceleration in your browser and reload.</p>
+            <p className="mt-1 text-[12.5px] text-[#94a3b8]">
+              WebGL2 could not start ({webglError}). Enable hardware acceleration in your browser and reload.
+            </p>
           </div>
         </div>
       )}
@@ -583,11 +630,21 @@ export default function FlightDeckView({ active }: { active: boolean }) {
 
       {/* Floating controls */}
       <div className="absolute right-3 top-[132px] z-10 flex flex-col gap-1.5">
-        <button type="button" className="btn btn-sm card-glass" onClick={() => setOsd(OSD_ORDER[(OSD_ORDER.indexOf(osd) + 1) % OSD_ORDER.length])} title="Cycle OSD style">
+        <button
+          type="button"
+          className="btn btn-sm card-glass"
+          onClick={() => setOsd(OSD_ORDER[(OSD_ORDER.indexOf(osd) + 1) % OSD_ORDER.length])}
+          title="Cycle OSD style"
+        >
           <Monitor size={13} />
           OSD · {osd}
         </button>
-        <button type="button" className="btn btn-sm card-glass" onClick={() => setCameraMode(CAMERA_ORDER[(CAMERA_ORDER.indexOf(cameraMode) + 1) % CAMERA_ORDER.length])} title="Cycle camera (C)">
+        <button
+          type="button"
+          className="btn btn-sm card-glass"
+          onClick={() => setCameraMode(CAMERA_ORDER[(CAMERA_ORDER.indexOf(cameraMode) + 1) % CAMERA_ORDER.length])}
+          title="Cycle camera (C)"
+        >
           <Video size={13} />
           {cameraMode.toUpperCase()}
         </button>
@@ -599,13 +656,21 @@ export default function FlightDeckView({ active }: { active: boolean }) {
           <Maximize2 size={13} />
           {fullscreen ? 'Exit' : 'Fullscreen'}
         </button>
-        <button type="button" className="btn btn-sm btn-primary" onClick={() => setDrawerOpen((o) => !o)} aria-expanded={drawerOpen}>
+        <button
+          type="button"
+          className="btn btn-sm btn-primary"
+          onClick={() => setDrawerOpen((o) => !o)}
+          aria-expanded={drawerOpen}
+        >
           <SlidersHorizontal size={13} />
           Quick tune
         </button>
       </div>
 
-      <div className="absolute bottom-[58px] right-3 z-10 w-[260px]" style={{ right: drawerOpen ? 352 : 12, transition: 'right 0.2s' }}>
+      <div
+        className="absolute bottom-[58px] right-3 z-10 w-[260px]"
+        style={{ right: drawerOpen ? 352 : 12, transition: 'right 0.2s' }}
+      >
         <MiniScope ref={scopeRef} />
       </div>
 
