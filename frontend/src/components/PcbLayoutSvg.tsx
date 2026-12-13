@@ -489,6 +489,9 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
         <div className="space-y-4 p-4">
           <div>
             <h4 className="text-[14px] font-semibold text-[#f1f5f9]">{pcb.board_name}</h4>
+            <p className="mt-1 rounded-md border border-[rgba(245,158,11,0.35)] bg-[rgba(245,158,11,0.06)] px-2 py-1 text-[11.5px] text-[#fbbf24]">
+              Generated teaching diagram: part placement and nets are illustrative, not a real or fabricated board.
+            </p>
             <p className="mt-1 text-[12.5px] leading-relaxed text-[#94a3b8]">{pcb.summary}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               <span className="badge num">
@@ -500,7 +503,7 @@ export default function PcbLayoutSvg({ drone }: { drone: DroneSpec }) {
             </div>
             <a className="btn btn-sm mt-3" href={pcb.open_source_url} target="_blank" rel="noopener noreferrer">
               <ExternalLink size={12} />
-              Open-source PCB files
+              Related reference
             </a>
           </div>
 

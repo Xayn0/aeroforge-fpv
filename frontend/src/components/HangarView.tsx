@@ -131,8 +131,11 @@ function DroneCard({
             <h3 className="truncate text-[15px] font-semibold text-[#f1f5f9]">{d.name}</h3>
             <p className="mt-0.5 line-clamp-2 text-[12.5px] text-[#94a3b8]">{d.tagline}</p>
           </div>
-          <div className="num mono shrink-0 text-right text-[18px] font-semibold text-[#f1f5f9]">
-            {usd(d.price_usd)}
+          <div
+            className="num mono shrink-0 text-right text-[18px] font-semibold text-[#f1f5f9]"
+            title="Estimated parts cost"
+          >
+            ≈{usd(d.price_usd)}
           </div>
         </header>
 
@@ -169,7 +172,7 @@ function DroneCard({
           aria-expanded={open}
         >
           <Lightbulb size={13} className="text-[#f59e0b]" />
-          30-second Pattern Insights
+          Design notes
           {open ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </button>
         {open && (
@@ -443,9 +446,8 @@ export default function HangarView() {
         <header>
           <h1 className="text-[20px] font-semibold tracking-tight">Drone Hangar</h1>
           <p className="mt-1 max-w-3xl text-[13px] text-[#94a3b8]">
-            Six real, buildable aircraft — from a ${drones.reduce((m, d) => Math.min(m, d.price_usd), Infinity)} Arduino
-            brushed micro to a 7&Prime; Li-Ion cruiser. Every number here feeds the physics engine, so what you read is
-            what you fly.
+            Six representative builds, from an Arduino brushed micro to a 7&Prime; Li-Ion cruiser. Specs and prices are
+            estimates for each class, not measurements of a specific product; the simulator uses exactly these numbers.
           </p>
         </header>
 

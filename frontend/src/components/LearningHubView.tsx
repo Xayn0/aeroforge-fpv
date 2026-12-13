@@ -49,12 +49,9 @@ export default function LearningHubView() {
               <BookOpen size={13} />
               Learning Hub · ≈ {total} minutes
             </div>
-            <h1 className="mt-1 text-[22px] font-semibold tracking-tight">
-              Learn Multirotor Design & Flight in 15 Minutes
-            </h1>
+            <h1 className="mt-1 text-[22px] font-semibold tracking-tight">Multirotor design basics</h1>
             <p className="mt-1 max-w-3xl text-[13.5px] text-[#94a3b8]">
-              Six short, hands-on chapters — each one interactive and wired straight to the six drones in this
-              simulator. Learn a pattern, then fly it.
+              Six short interactive chapters, each linked to the drones in this simulator.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
               {CHAPTERS.map((c, i) => (

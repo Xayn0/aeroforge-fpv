@@ -33,7 +33,9 @@ export default function PhysicsLabView() {
           <Activity size={18} className="text-[#22d3ee]" />
           <div>
             <h1 className="text-[16px] font-semibold tracking-tight">Physics & Lab</h1>
-            <div className="text-[12px] text-[#94a3b8]">Real equations, real solvers, your drone.</div>
+            <div className="text-[12px] text-[#94a3b8]">
+              The model behind the simulator, evaluated for the selected drone.
+            </div>
           </div>
           <select value={droneId} onChange={(e) => setDroneId(e.target.value)} className="ml-2" aria-label="Lab drone">
             {drones.map((d) => (

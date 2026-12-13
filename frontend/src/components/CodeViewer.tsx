@@ -244,6 +244,11 @@ export default function CodeViewer({ drone }: { drone: DroneSpec }) {
         </div>
       </div>
 
+      <div className="border-b px-4 py-2 text-[11.5px] text-[#fbbf24]" style={{ borderColor: COLORS.line }}>
+        {lang === 'cpp'
+          ? 'Generated from the default tune. It compiles for the Arduino Nano but has not been run on hardware: bench-test with props off.'
+          : 'Generated in Betaflight 4.5 CLI syntax from the default tune, not exported from a real flight controller. Back up your own diff and review every line before pasting.'}
+      </div>
       <div className="relative min-h-0 flex-1 overflow-auto" style={{ background: '#0a0f1a' }}>
         {loading && (
           <div className="p-6">

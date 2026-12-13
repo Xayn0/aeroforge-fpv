@@ -131,7 +131,7 @@ export function BatterySection() {
               <p className="text-[12.5px] text-[#cbd5e1]">
                 {chem === 'lipo'
                   ? 'High current, low internal resistance, punchy — but fragile, swells when abused, and can ignite if punctured or over-discharged.'
-                  : 'About 40 % more energy per gram, perfect for long-range cruising at low current — but high resistance, so it sags hard if you punch.'}
+                  : 'About 40 % more energy per gram, well suited to long-range cruising at low current — but high resistance, so it sags hard if you punch.'}
               </p>
               <div className="mt-2 text-[11.5px] text-[#94a3b8]">
                 Used by: {using.map((d) => d.name).join(' · ') || '—'}

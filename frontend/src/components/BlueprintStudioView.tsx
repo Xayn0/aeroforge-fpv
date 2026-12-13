@@ -156,8 +156,8 @@ function BomTable({ drone }: { drone: DroneSpec }) {
           </div>
         )}
         <div className="ml-auto text-[11.5px] text-[#64748b]">
-          Spec sheet: {drone.auw_g} g AUW · {usd(drone.price_usd)} (prices are estimates; links open the supplier in a
-          new tab)
+          {drone.auw_g} g AUW · ≈ {usd(drone.price_usd)}. Prices are rough estimates; links are supplier search pages,
+          not specific products.
         </div>
       </footer>
     </div>
