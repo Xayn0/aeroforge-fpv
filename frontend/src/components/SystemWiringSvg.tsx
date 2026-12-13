@@ -67,8 +67,8 @@ function route(nodes: WiringNode[], edges: WiringEdge[]): RoutedEdge[] {
     list.sort((p, q) => p.sortKey - q.sortKey);
     list.forEach((item, idx) => {
       const f = (idx + 1) / (list.length + 1);
-      let x = 0;
-      let y = 0;
+      let x: number;
+      let y: number;
       if (side === 'l') [x, y] = [n.x, n.y + n.height * f];
       else if (side === 'r') [x, y] = [n.x + n.width, n.y + n.height * f];
       else if (side === 't') [x, y] = [n.x + n.width * f, n.y];

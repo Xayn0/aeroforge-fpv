@@ -271,7 +271,7 @@ export class ControllerEngine {
     if (settings.invertPitch) pitchVal = -pitchVal;
     if (settings.invertYaw) yawVal = -yawVal;
 
-    let throttle = 0;
+    let throttle: number;
     if (settings.throttleMode === 'smart_hover') {
       // Apply a tighter center deadzone on throttle so resting spring holds exact hoverThrottle
       const thrDz = applyAxisDeadzone(throttleAxisRaw, Math.min(0.08, settings.deadzone));
@@ -288,7 +288,7 @@ export class ControllerEngine {
 
     // Edge-triggered button events (no repeat spam)
     const events: ControllerActionEvent[] = [];
-    const rising = (idx: number): boolean => Boolean(buttons[idx]) && !Boolean(this.prevButtons[idx]);
+    const rising = (idx: number): boolean => Boolean(buttons[idx]) && !this.prevButtons[idx];
 
     if (rising(0)) events.push('toggle_arm'); // Cross / A
     if (rising(1)) events.push('reset_drone'); // Circle / B
