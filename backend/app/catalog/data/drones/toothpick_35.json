@@ -1,14 +1,14 @@
 {
   "id": "toothpick_35",
-  "name": "Crux 3.5\" Toothpick",
-  "tagline": "Crux35-class sub-250 g 4S freestyle",
+  "name": "3.5\" Toothpick",
+  "tagline": "Representative sub-250 g 4S freestyle build (Crux35 class)",
   "category": "toothpick",
   "difficulty": "intermediate",
   "price_usd": 185.0,
   "auw_g": 178.0,
   "wheelbase_mm": 150.0,
   "prop_size_label": "3.5\" tri-blade",
-  "description": "A 178 g sub-250 freestyle toothpick: thin unibody arms, F411 20 A AIO with onboard ExpressLRS, 1404 3500KV motors on 4S and a Ratel 2 analog camera. Ridiculous power-to-weight in a package light enough to fly almost anywhere.",
+  "description": "A 178 g sub-250 freestyle toothpick: thin unibody arms, F411 20 A AIO with onboard ExpressLRS, 1404 3500KV motors on 4S and a Ratel 2 analog camera. High thrust-to-weight at a weight that is unregistered in many countries.",
   "flight_feel_summary": "Featherweight and explosive: 7.5:1 TWR, ~27 % hover and instant direction changes. Floats in wind, loses speed quickly after a dive.",
   "visual_accent": "#7bd389",
   "radar_scores": {
@@ -599,7 +599,7 @@
     },
     {
       "title": "F411 is at its limit",
-      "takeaway": "Two-core-less 100 MHz F411 runs 4 kHz PID + RPM filters at ~70 % CPU load.",
+      "takeaway": "The single-core 100 MHz F411 runs 4 kHz PID + RPM filters at ~70 % CPU load.",
       "why_it_matters": "That's why serious 5\" builds use F722/H743 — headroom for 8 kHz and more features."
     }
   ],
@@ -668,14 +668,14 @@
   },
   "pcb": {
     "generator": "betaflight_fc",
-    "board_name": "F411 AIO 20A ELRS v1.1",
+    "board_name": "Generic F411 20 A ELRS AIO (illustrative)",
     "size_mm": 29.0,
     "hole_spacing_mm": 25.5,
     "hole_d_mm": 1.6,
     "mounting_label": "25.5x25.5mm whoop",
     "layers": 6,
     "copper_oz": 2.0,
-    "summary": "Six-layer 2 oz toothpick AIO: STM32F411, ICM-42688-P, onboard SX1280 ExpressLRS, AT7456E OSD and four 20 A BlueJay ESCs.",
+    "summary": "Illustrative layout, not a real product. Six-layer 2 oz toothpick AIO: STM32F411, ICM-42688-P, onboard SX1280 ExpressLRS, AT7456E OSD and four 20 A BlueJay ESCs.",
     "notes": [
       "Onboard SX1280 uses a u.FL antenna connector — keep the antenna clear of carbon arms.",
       "20 A per channel via dual-N FET half-bridges; 2 oz copper keeps the board under 70 C at 4S punch-outs.",
@@ -741,7 +741,7 @@
   },
   "firmware": {
     "kind": "betaflight_cli",
-    "title": "Crux 3.5\" Toothpick — Betaflight 4.5 CLI diff",
+    "title": "3.5\" Toothpick: generated Betaflight 4.5 CLI diff (review before use)",
     "cli": {
       "mcu_line": "STM32F411 (S411)",
       "board_name": "CRAZYBEEF4SX1280",

@@ -1,14 +1,14 @@
 {
   "id": "longrange_7",
-  "name": "Chimera 7\" Long Range",
-  "tagline": "Chimera7-class 6S Li-Ion mountain cruiser",
+  "name": "7\" Long Range",
+  "tagline": "Representative 6S Li-Ion long-range cruiser (Chimera7 class)",
   "category": "longrange",
   "difficulty": "advanced",
   "price_usd": 525.0,
   "auw_g": 1160.0,
   "wheelbase_mm": 315.0,
   "prop_size_label": "7x3.5x3 tri-blade",
-  "description": "A 1.16 kg 7-inch long-range explorer: 2806.5 1300KV motors on a 6S1P Molicel P42A Li-Ion pack, F722 with M10 GPS and GPS Rescue, ExpressLRS diversity and a DJI O3. 15+ minute flights along ridgelines.",
+  "description": "A 1.16 kg 7-inch long-range build: 2806.5 1300KV motors on a 6S1P Molicel P42A Li-Ion pack, F722 with an M10 GPS and GPS Rescue, ExpressLRS diversity and a DJI O3. Estimated 15+ minute cruise flights.",
   "flight_feel_summary": "Smooth, heavy and efficient: ~37 % hover, slow-spooling motors and gentle rates. Sags on hard punches (Li-Ion), but cruises forever in wind.",
   "visual_accent": "#4f7cff",
   "radar_scores": {
@@ -793,14 +793,14 @@
   },
   "pcb": {
     "generator": "betaflight_fc",
-    "board_name": "F722 LR Stack FC v4",
+    "board_name": "Generic F722 long-range FC (illustrative)",
     "size_mm": 36.0,
     "hole_spacing_mm": 30.5,
     "hole_d_mm": 3.2,
     "mounting_label": "30.5x30.5mm",
     "layers": 6,
     "copper_oz": 1.0,
-    "summary": "Six-layer 30.5x30.5 long-range FC: STM32F722, ICM-42688-P, DPS310 baro, 16 MB flash, dedicated GPS UART + I2C compass bus, 5 V/10 V BECs.",
+    "summary": "Illustrative layout, not a real product. Six-layer 30.5x30.5 long-range FC: STM32F722, ICM-42688-P, DPS310 baro, 16 MB flash, dedicated GPS UART + I2C compass bus, 5 V/10 V BECs.",
     "notes": [
       "UART4 + I2C1 broken out together as a 6-pin GPS/compass connector.",
       "Baro covered with open-cell foam to avoid prop-wash pressure noise in altitude hold.",
@@ -914,7 +914,7 @@
   },
   "firmware": {
     "kind": "betaflight_cli",
-    "title": "Chimera 7\" Long Range — Betaflight 4.5 CLI diff",
+    "title": "7\" Long Range: generated Betaflight 4.5 CLI diff (review before use)",
     "cli": {
       "mcu_line": "STM32F7X2 (S7X2)",
       "board_name": "FOXEERF722V4",

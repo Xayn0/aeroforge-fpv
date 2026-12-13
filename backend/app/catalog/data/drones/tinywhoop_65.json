@@ -1,7 +1,7 @@
 {
   "id": "tinywhoop_65",
-  "name": "TinyWhoop 65",
-  "tagline": "Meteor65-class 1S brushless whoop for indoor flying",
+  "name": "65 mm TinyWhoop",
+  "tagline": "Representative 1S brushless whoop for indoor flying (Meteor65 class)",
   "category": "tinywhoop",
   "difficulty": "beginner",
   "price_usd": 110.0,
@@ -630,14 +630,14 @@
   },
   "pcb": {
     "generator": "betaflight_fc",
-    "board_name": "F4 1S 5A AIO (SX1280 ELRS) v2.1",
+    "board_name": "Generic F4 1S whoop AIO (illustrative)",
     "size_mm": 29.0,
     "hole_spacing_mm": 25.5,
     "hole_d_mm": 1.6,
     "mounting_label": "25.5x25.5mm whoop",
     "layers": 6,
     "copper_oz": 1.0,
-    "summary": "Six-layer whoop AIO: STM32F411 flight controller, BMI270 gyro, SX1280 ExpressLRS radio, analog OSD/VTX and four 5 A BlueJay ESCs on a single 29 mm board.",
+    "summary": "Illustrative layout, not a real product. Six-layer whoop AIO: STM32F411 flight controller, BMI270 gyro, SX1280 ExpressLRS radio, analog OSD/VTX and four 5 A BlueJay ESCs on a single 29 mm board.",
     "notes": [
       "BMI270 sits on SPI1 at the board centre; SX1280 on SPI2 with its own TCXO.",
       "Each motor: EFM8BB21 ESC MCU + three dual-N FET half-bridges along the board edge.",
@@ -703,7 +703,7 @@
   },
   "firmware": {
     "kind": "betaflight_cli",
-    "title": "TinyWhoop 65 — Betaflight 4.5 CLI diff",
+    "title": "65 mm TinyWhoop: generated Betaflight 4.5 CLI diff (review before use)",
     "cli": {
       "mcu_line": "STM32F411 (S411)",
       "board_name": "BETAFPVF4SX1280",

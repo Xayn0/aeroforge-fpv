@@ -1,14 +1,14 @@
 {
   "id": "nanobuzz_arduino",
-  "name": "NanoBuzz DIY",
-  "tagline": "Arduino Nano brushed micro you solder, code and tune yourself",
+  "name": "NanoBuzz DIY (concept)",
+  "tagline": "Design concept for an Arduino Nano brushed micro-quad",
   "category": "diy_arduino",
   "difficulty": "beginner",
   "price_usd": 39.0,
   "auw_g": 68.0,
   "wheelbase_mm": 110.0,
   "prop_size_label": "55 mm 2-blade",
-  "description": "A from-scratch 110 mm brushed micro-quad built around an ATmega328P Arduino Nano, an MPU-6050 IMU and four SI2302 MOSFETs driving 8520 coreless motors. Every line of the flight controller is a readable Arduino sketch — the best way to understand what Betaflight does for you.",
+  "description": "A 110 mm brushed micro-quad design around an ATmega328P Arduino Nano, an MPU-6050 IMU and four SI2302 MOSFETs driving 8520 coreless motors. The flight controller is a single readable Arduino sketch. This build is a paper design: the sketch compiles, but the board and the airframe have not been built or flown.",
   "flight_feel_summary": "Floaty and forgiving but under-powered: ~75 % hover throttle, slow 55 ms motor response and a noisy, slightly drifting gyro. Angle mode is comfortable indoors; acro flips are possible but sink a lot.",
   "visual_accent": "#00a3e0",
   "radar_scores": {
@@ -197,8 +197,8 @@
     {
       "id": "pcb",
       "category": "esc_mosfet",
-      "name": "NanoBuzz 4-Ch MOSFET Shield v1.2 PCB",
-      "spec": "45x45 mm, 2-layer, 2 oz copper, ENIG",
+      "name": "NanoBuzz MOSFET carrier PCB (concept, never fabricated)",
+      "spec": "45x45 mm, 2-layer; estimated cost for a small prototype run",
       "qty": 1,
       "unit_price_usd": 1.2,
       "unit_weight_g": 4.2,
@@ -777,6 +777,6 @@
   },
   "firmware": {
     "kind": "arduino_ino",
-    "title": "NanoBuzz Arduino flight controller (YMFC-style, 250 Hz)"
+    "title": "NanoBuzz Arduino sketch (compiles for arduino:avr:nano, not flight-tested)"
   }
 }

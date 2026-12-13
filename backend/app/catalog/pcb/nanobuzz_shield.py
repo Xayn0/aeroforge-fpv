@@ -441,12 +441,13 @@ def nanobuzz_shield_pcb() -> PcbSpec:
         ),
     ]
     return PcbSpec(
-        board_name="NanoBuzz 4-Ch MOSFET Shield v1.2",
+        board_name="NanoBuzz MOSFET carrier (concept)",
         board_dims_mm=[W, H],
         mounting_pattern_mm="30.5x30.5mm / Nano Headers",
         layers=2,
         copper_oz=2.0,
         summary=(
+            "Concept layout, never fabricated or electrically verified. "
             "Two-layer 2 oz carrier the Arduino Nano plugs straight into. Four low-side SI2302 MOSFET "
             "channels (one per corner) switch the 8520 coreless motors at ~7.8 kHz from Timer1/Timer2 PWM "
             "pins D9/D10 and D3/D11, each with a 1N5819 flyback diode, 100 R gate resistor and 10 k pull-down. "

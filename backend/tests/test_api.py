@@ -135,7 +135,7 @@ def test_content_depth():
 
 def test_nanobuzz_pcb_and_firmware():
     pcb = DRONES["nanobuzz_arduino"].pcb
-    assert pcb.board_name == "NanoBuzz 4-Ch MOSFET Shield v1.2"
+    assert pcb.board_name == "NanoBuzz MOSFET carrier (concept)"
     assert pcb.board_dims_mm == [45.0, 45.0]
     assert pcb.layers == 2
     refs = {p.ref for p in pcb.pads}

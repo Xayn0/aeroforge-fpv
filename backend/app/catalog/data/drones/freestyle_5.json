@@ -1,14 +1,14 @@
 {
   "id": "freestyle_5",
-  "name": "Apex 5\" Freestyle",
-  "tagline": "Apex5 / Nazgul-class 6S freestyle ripper",
+  "name": "5\" Freestyle",
+  "tagline": "Representative 6S 5-inch freestyle quad (Apex / Nazgul class)",
   "category": "freestyle",
   "difficulty": "advanced",
   "price_usd": 385.0,
   "auw_g": 645.0,
   "wheelbase_mm": 225.0,
   "prop_size_label": "5.1x4.3x3 tri-blade",
-  "description": "The reference 5-inch 6S freestyle quad: true-X carbon frame, F722 flight controller on a 55 A BLHeli_32 4-in-1, 2207 1950KV motors, ExpressLRS and a DJI O3 Air Unit. 10.6:1 thrust-to-weight for dives, power loops and gap shots.",
+  "description": "A typical 5-inch 6S freestyle quad: true-X carbon frame, F722 flight controller on a 55 A BLHeli_32 4-in-1, 2207 1950KV motors, ExpressLRS and a DJI O3 Air Unit. Around 10:1 thrust-to-weight.",
   "flight_feel_summary": "Locked-in and violent: ~21 % hover, instant punch, clean propwash recovery thanks to RPM filtering. Carries momentum through dives; demands acro skill.",
   "visual_accent": "#ff3b30",
   "radar_scores": {
@@ -741,14 +741,14 @@
   },
   "pcb": {
     "generator": "betaflight_fc",
-    "board_name": "F722 30.5 Stack FC v3",
+    "board_name": "Generic F722 30.5 mm stack FC (illustrative)",
     "size_mm": 36.0,
     "hole_spacing_mm": 30.5,
     "hole_d_mm": 3.2,
     "mounting_label": "30.5x30.5mm",
     "layers": 4,
     "copper_oz": 1.0,
-    "summary": "Four-layer 30.5x30.5 stack FC: STM32F722 with ICM-42688-P on its own SPI, DPS310 baro, 16 MB flash, 5 V and 10 V BECs and an 8-pin JST-SH harness to the 55 A 4-in-1 ESC below.",
+    "summary": "Illustrative layout, not a real product. Four-layer 30.5x30.5 stack FC: STM32F722 with ICM-42688-P on its own SPI, DPS310 baro, 16 MB flash, 5 V and 10 V BECs and an 8-pin JST-SH harness to the 55 A 4-in-1 ESC below.",
     "notes": [
       "Layer stack: L1 signals, L2 solid GND, L3 power (5V/10V/VBAT sense), L4 signals.",
       "Gyro on SPI1 with an isolated 3.3 V LDO; placed on the board centroid.",
@@ -863,7 +863,7 @@
   },
   "firmware": {
     "kind": "betaflight_cli",
-    "title": "Apex 5\" Freestyle — Betaflight 4.5 CLI diff",
+    "title": "5\" Freestyle: generated Betaflight 4.5 CLI diff (review before use)",
     "cli": {
       "mcu_line": "STM32F7X2 (S7X2)",
       "board_name": "SPEEDYBEEF7V3",

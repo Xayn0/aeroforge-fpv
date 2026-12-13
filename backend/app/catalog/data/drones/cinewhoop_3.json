@@ -1,14 +1,14 @@
 {
   "id": "cinewhoop_3",
-  "name": "CineLog 3\" Cinewhoop",
-  "tagline": "CineLog30-class 4S ducted HD camera platform",
+  "name": "3\" Cinewhoop",
+  "tagline": "Representative 4S ducted HD camera platform (CineLog30 class)",
   "category": "cinewhoop",
   "difficulty": "intermediate",
   "price_usd": 290.0,
   "auw_g": 255.0,
   "wheelbase_mm": 127.0,
   "prop_size_label": "3\" 5-blade (ducted)",
-  "description": "A 255 g, 4S, fully ducted 3-inch cinewhoop with an F722 35 A AIO, 1404 3800KV motors, Walksnail HD video and a naked 4K action camera — built for buttery proximity shots through buildings and crowds.",
+  "description": "A 255 g, 4S, fully ducted 3-inch cinewhoop with an F722 35 A AIO, 1404 3800KV motors, Walksnail HD video and a naked 4K action camera, built for smooth proximity shots.",
   "flight_feel_summary": "Heavy, planted and smooth with moderate ~37 % hover. Strong propwash when descending through its own wake; rewards gentle, cinematic stick work.",
   "visual_accent": "#f6a609",
   "radar_scores": {
@@ -686,14 +686,14 @@
   },
   "pcb": {
     "generator": "betaflight_fc",
-    "board_name": "F722 AIO 35A HD v1.3",
+    "board_name": "Generic F722 35 A HD AIO (illustrative)",
     "size_mm": 26.0,
     "hole_spacing_mm": 20.0,
     "hole_d_mm": 2.2,
     "mounting_label": "20x20mm",
     "layers": 8,
     "copper_oz": 2.0,
-    "summary": "Eight-layer 2 oz AIO: STM32F722 + ICM-42688-P with four 35 A AM32 ESCs (AT32F421 + dual-N FET half-bridges), 5 V/10 V BECs for HD video and action cam.",
+    "summary": "Illustrative layout, not a real product. Eight-layer 2 oz AIO: STM32F722 + ICM-42688-P with four 35 A AM32 ESCs (AT32F421 + dual-N FET half-bridges), 5 V/10 V BECs for HD video and action cam.",
     "notes": [
       "Gyro is isolated from the FET thermal mass by a slotted ground pour.",
       "10 V BEC (2 A) for HD video, 5 V BEC (2 A) for RX + action cam.",
@@ -759,7 +759,7 @@
   },
   "firmware": {
     "kind": "betaflight_cli",
-    "title": "CineLog 3\" Cinewhoop — Betaflight 4.5 CLI diff",
+    "title": "3\" Cinewhoop: generated Betaflight 4.5 CLI diff (review before use)",
     "cli": {
       "mcu_line": "STM32F7X2 (S7X2)",
       "board_name": "IFLIGHT_BLITZ_F7_AIO",
