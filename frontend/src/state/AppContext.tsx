@@ -9,7 +9,7 @@ import type {
   RatesConfig,
 } from '../types/drone';
 import { fetchDrones, fetchEnvironments } from '../api/client';
-import { FALLBACK_DRONE_CONFIGS, FALLBACK_ENVIRONMENTS } from '../sim/localPhysics';
+import { OFFLINE_DRONES, OFFLINE_ENVIRONMENTS } from '../data/backendCatalog';
 import { DEFAULT_CONTROLLER_SETTINGS } from '../input/controllerEngine';
 import type { ControllerSettings } from '../input/controllerEngine';
 
@@ -123,39 +123,14 @@ function writeCache(key: string, value: unknown): void {
   }
 }
 
-const FALLBACK_META: Record<
-  string,
-  Pick<DroneSpec, 'name' | 'tagline' | 'category' | 'difficulty' | 'price_usd' | 'auw_g' | 'wheelbase_mm' | 'prop_size_label' | 'visual_accent'>
-> = {
-  nanobuzz_arduino: { name: 'NanoBuzz DIY', tagline: 'Arduino Nano + MPU-6050 + 8520 brushed', category: 'diy_arduino', difficulty: 'beginner', price_usd: 39, auw_g: 68, wheelbase_mm: 110, prop_size_label: '55 mm', visual_accent: '#f59e0b' },
-  tinywhoop_65: { name: 'Meteor65-Class 65mm Whoop', tagline: '1S brushless TinyWhoop', category: 'tinywhoop', difficulty: 'beginner', price_usd: 110, auw_g: 31, wheelbase_mm: 65, prop_size_label: '31 mm', visual_accent: '#34d399' },
-  cinewhoop_3: { name: 'CineLog30-Class 3" Cinewhoop', tagline: '4S ducted cinewhoop', category: 'cinewhoop', difficulty: 'intermediate', price_usd: 290, auw_g: 255, wheelbase_mm: 127, prop_size_label: '3"', visual_accent: '#38bdf8' },
-  toothpick_35: { name: 'Crux35-Class 3.5" Toothpick', tagline: 'Sub-250 g freestyle', category: 'toothpick', difficulty: 'intermediate', price_usd: 185, auw_g: 178, wheelbase_mm: 150, prop_size_label: '3.5"', visual_accent: '#a78bfa' },
-  freestyle_5: { name: 'Apex5 / Nazgul-Class 5" Freestyle', tagline: '6S pro FPV freestyle', category: 'freestyle', difficulty: 'advanced', price_usd: 385, auw_g: 645, wheelbase_mm: 225, prop_size_label: '5"', visual_accent: '#22d3ee' },
-  longrange_7: { name: 'Chimera7-Class 7" Long Range', tagline: '6S Li-Ion mountain cruiser', category: 'longrange', difficulty: 'advanced', price_usd: 525, auw_g: 1160, wheelbase_mm: 315, prop_size_label: '7"', visual_accent: '#f43f5e' },
-};
-
 /** Minimal specs (physics only) so the Flight Deck still works before the backend has ever answered. */
 function buildFallbackDrones(): DroneSpec[] {
-  return Object.values(FALLBACK_DRONE_CONFIGS).map((b) => {
-    const m = FALLBACK_META[b.id];
+  return OFFLINE_DRONES.map((b) => {
     return {
-      id: b.id,
-      name: m?.name ?? b.id,
-      tagline: m?.tagline ?? 'Offline physics profile',
-      category: m?.category ?? 'freestyle',
-      difficulty: m?.difficulty ?? 'intermediate',
-      price_usd: m?.price_usd ?? 0,
-      auw_g: m?.auw_g ?? Math.round(b.physics.mass_kg * 1000),
-      wheelbase_mm: m?.wheelbase_mm ?? 200,
-      prop_size_label: m?.prop_size_label ?? '',
+      ...b,
       description: 'Offline profile — start the backend for the full blueprint.',
       flight_feel_summary: 'Local RK4 physics profile. Start the backend for the full engineering catalog.',
-      visual_accent: m?.visual_accent ?? '#22d3ee',
       radar_scores: {},
-      physics: b.physics,
-      default_pid: b.default_pid,
-      default_rates: b.default_rates,
       bom: [],
       wiring_nodes: [],
       wiring_edges: [],
@@ -291,7 +266,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
         // Backend unreachable: keep any cached catalog, otherwise fall back to the built-in physics profiles.
         setDrones((prev) => (prev.length > 0 ? prev : buildFallbackDrones()));
-        setEnvs((prev) => (prev.length > 0 ? prev : Object.values(FALLBACK_ENVIRONMENTS)));
+        setEnvs((prev) => (prev.length > 0 ? prev : Object.values(OFFLINE_ENVIRONMENTS)));
         setCatalogState('ready');
       });
     return () => {
