@@ -1,6 +1,9 @@
-# AeroForge FPV — Shared Architecture & Physics Contract
+# AeroForge FPV: conventions and API contract
 
-This document is the authoritative contract across Python (`backend/`), TypeScript (`frontend/`), WebGL2 3D rendering, and tests. All modules MUST conform to every identifier, sign convention, unit, and schema defined below.
+Frames, sign conventions, IDs and the HTTP/WebSocket API shared by the Python backend
+(`backend/app/physics`), the TypeScript solver (`frontend/src/sim/physics`), the Three.js scene and
+the tests. If you change anything here, change both solvers and regenerate the parity fixtures
+(`python -m scripts.export_frontend_data` in `backend/`).
 
 ---
 
@@ -21,20 +24,15 @@ This document is the authoritative contract across Python (`backend/`), TypeScri
   - `wz` (around `+Z_b`): `+` = Roll LEFT (left wing down), `-` = Roll RIGHT (right wing down)
 - **Pilot Convention Rates (deg/s)** (positive = right roll, nose-up pitch, right yaw — matching Betaflight FPV OSD & sticks):
   - `pilot_roll_dps  = -degrees(wz)`   (stick right > 0 -> rolls right -> `wz < 0`)
-  - `pilot_pitch_dps = +degrees(wx)`   (stick back/pull > 0 -> nose up -> `wx > 0`; stick forward < 0 -> nose down -> `wx < 0`)
+  - `pilot_pitch_dps = +degrees(wx)`   (nose up > 0 -> `wx > 0`; nose down < 0 -> `wx < 0`)
   - `pilot_yaw_dps   = -degrees(wy)`   (stick right > 0 -> yaws right -> `wy < 0`)
-  - Note on stick input normalization `ControlInput`:
-    - `throttle`: `0.0 .. 1.0`
-    - `roll`: `-1.0` (full left) .. `+1.0` (full right)
-    - `pitch`: `-1.0` (pitch forward / nose down) .. `+1.0` (pitch back / nose up) -> Note: in standard Mode 2 RC sticks, pushing right stick UP (forward) gives `pitch_stick = +1` to dive forward, OR we explicitly define `ControlInput.pitch` as **pilot nose-down/forward vs nose-up**:
-      - Let's keep `ControlInput` crystal clear and unambiguous:
-        - `roll`: `-1..+1` (`+1` = roll RIGHT)
-        - `pitch`: `-1..+1` (`+1` = pitch FORWARD / NOSE DOWN — intuitive stick-forward = fly forward!)
-        - `yaw`: `-1..+1` (`+1` = yaw RIGHT)
-      - Therefore inside the flight controller:
-        - `target_roll_dps  = +rate(roll)`  (targets `pilot_roll_dps > 0`, i.e. `wz < 0`)
-        - `target_pitch_dps = -rate(pitch)` (stick forward `+1` targets `pilot_pitch_dps < 0`, i.e. `wx < 0`, nose down!)
-        - `target_yaw_dps   = +rate(yaw)`   (targets `pilot_yaw_dps > 0`, i.e. `wy < 0`)
+- **Stick input `ControlInput`** (all normalised):
+  - `throttle`: `0 .. 1`
+  - `roll`: `-1 .. +1`, `+1` = roll right
+  - `pitch`: `-1 .. +1`, `+1` = stick forward = nose down (fly forward)
+  - `yaw`: `-1 .. +1`, `+1` = yaw right
+  - Rate setpoints in the flight controller: `roll_sp = +rate(roll)`, `pitch_sp = -rate(pitch)`,
+    `yaw_sp = +rate(yaw)`, where `rate()` is Betaflight's "Actual" rates curve.
 
 ---
 
@@ -61,24 +59,30 @@ Normalized Mixer given `(throttle, roll_cmd [+right], pitch_cmd [+noseUp], yaw_c
 
 ## 3. Canonical IDs
 
-### Drone IDs (6 Real Drones)
-1. `nanobuzz_arduino` — NanoBuzz DIY (Arduino Nano + MPU-6050 + 8520 Brushed, ~$39)
-2. `tinywhoop_65`     — Meteor65-Class 65mm 1S Brushless TinyWhoop (~$110)
-3. `cinewhoop_3`      — CineLog30-Class 3" 4S Ducted Cinewhoop (~$290)
-4. `toothpick_35`     — Crux35-Class 3.5" Sub-250g Freestyle (~$185)
-5. `freestyle_5`      — Apex5 / Nazgul-Class 5" 6S Pro FPV Freestyle (~$385)
-6. `longrange_7`      — Chimera7-Class 7" 6S Li-Ion Mountain Cruiser (~$525)
+### Drone IDs
+
+Six representative builds defined in `backend/app/catalog/data/drones/<id>.json`. Specs and prices
+are estimates for each class, not measurements of a specific product.
+
+1. `nanobuzz_arduino`: Arduino Nano + MPU-6050 + 8520 brushed motors (design concept, never built)
+2. `tinywhoop_65`: 65 mm 1S brushless whoop (Meteor65 class)
+3. `cinewhoop_3`: 3" 4S ducted cinewhoop (CineLog30 class)
+4. `toothpick_35`: 3.5" sub-250 g 4S toothpick (Crux35 class)
+5. `freestyle_5`: 5" 6S freestyle (Apex / Nazgul class)
+6. `longrange_7`: 7" 6S Li-Ion long range (Chimera7 class)
 
 ### Environment IDs (3 Playable 3D Worlds)
 1. `bando_park`   — Bando & Tech-Park Arena (outdoor FPV park, dive tower, 10 gates)
 2. `maker_loft`   — Maker Loft & Garage (indoor micro/Arduino arena, 8 gates)
-3. `alpine_ridge` — Alpine Ridge & Wind Valley (mountain cliff terrain, 10 gates, wind shear)
+3. `alpine_ridge` — Alpine Ridge & Wind Valley (mountain terrain, 10 gates, stronger default wind)
 
 ---
 
 ## 4. Shared Environment Collision & Gate Coordinates
 
-Both `backend` physics and `frontend` 3D scenes share identical spawn points, AABB obstacle boxes (`[cx, cy, cz, half_x, half_y, half_z]`), and gate centers/headings so backend NumPy physics and Three.js rendering match pixel-for-pixel:
+Defined once in `backend/app/environments_data.py` and exported to the frontend. Spawn points,
+axis-aligned obstacle boxes (`[cx, cy, cz, half_x, half_y, half_z]`) and gates are the same for
+the physics and the Three.js scene:
 
 - **`bando_park`** (flat concrete ground `y = 0`):
   - Spawn: `[0, 0.16, 22]`, yaw `0` (facing `-Z` toward first gate)
