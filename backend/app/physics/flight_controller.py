@@ -5,15 +5,15 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from app.models import ControlInput, PIDConfig, PhysicsParams, RatesConfig
+from app.models import ControlInput, PhysicsParams, PIDConfig, RatesConfig
 from app.physics.rigid_body import quat_to_pilot_euler_deg
 
 # Betaflight 4.x normalized PID scales (output in mixer [-1, +1] units)
-PTERM_SCALE = 3.2029e-5       # mixer_norm / (deg/s)
-ITERM_SCALE = 2.44381e-4      # mixer_norm / deg
-DTERM_SCALE = 5.29e-7         # mixer_norm / (deg/s^2)
-FFTERM_SCALE = 1.3754e-7      # mixer_norm / (deg/s^2)
-YAW_SCALE_MULT = 2.2          # Yaw torque authority compensation
+PTERM_SCALE = 3.2029e-5  # mixer_norm / (deg/s)
+ITERM_SCALE = 2.44381e-4  # mixer_norm / deg
+DTERM_SCALE = 5.29e-7  # mixer_norm / (deg/s^2)
+FFTERM_SCALE = 1.3754e-7  # mixer_norm / (deg/s^2)
+YAW_SCALE_MULT = 2.2  # Yaw torque authority compensation
 
 
 def pid_gains_si(pid: PIDConfig, axis_idx: int) -> tuple[float, float, float, float]:
@@ -46,7 +46,7 @@ def betaflight_actual_rate(stick: float, center_dps: float, max_dps: float, expo
     a = abs(s)
     eff_max = max(float(max_dps), float(center_dps))
     e = max(0.0, min(1.0, float(expo)))
-    mag = float(center_dps) * a + (eff_max - float(center_dps)) * a * ((a ** 5) * e + a * (1.0 - e))
+    mag = float(center_dps) * a + (eff_max - float(center_dps)) * a * ((a**5) * e + a * (1.0 - e))
     return math.copysign(mag, s)
 
 
@@ -213,12 +213,8 @@ class FlightController:
         target_roll_deg = +float(control.roll) * angle_limit
         target_pitch_deg = -float(control.pitch) * angle_limit
 
-        angle_roll_dps = float(
-            np.clip(angle_gain * (target_roll_deg - roll_est), -r.max_dps[0], r.max_dps[0])
-        )
-        angle_pitch_dps = float(
-            np.clip(angle_gain * (target_pitch_deg - pitch_est), -r.max_dps[1], r.max_dps[1])
-        )
+        angle_roll_dps = float(np.clip(angle_gain * (target_roll_deg - roll_est), -r.max_dps[0], r.max_dps[0]))
+        angle_pitch_dps = float(np.clip(angle_gain * (target_pitch_deg - pitch_est), -r.max_dps[1], r.max_dps[1]))
 
         if control.flight_mode == "angle":
             return np.array([angle_roll_dps, angle_pitch_dps, acro_yaw], dtype=np.float64)

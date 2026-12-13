@@ -1,16 +1,17 @@
 from __future__ import annotations
 
 import math
+
 from app.models import AABBCollider, EnvironmentMeta, GateSpec
 
 
 def alpine_terrain_y(x: float, z: float) -> float:
     """Analytical heightmap for alpine_ridge shared between physics and 3D terrain."""
     raw = (
-        12.0 * math.exp(-((z + 55.0) / 35.0) ** 2)
+        12.0 * math.exp(-(((z + 55.0) / 35.0) ** 2))
         + 4.5 * math.sin(x * 0.035) * math.cos(z * 0.025)
         + 2.2 * math.cos(x * 0.08 + z * 0.05)
-        + 18.0 * math.exp(-((x - 42.0) / 24.0) ** 2 - ((z + 40.0) / 28.0) ** 2)
+        + 18.0 * math.exp(-(((x - 42.0) / 24.0) ** 2) - ((z + 40.0) / 28.0) ** 2)
     )
     raw = max(0.0, raw)
     pad_dist = math.hypot(x, z - 45.0)

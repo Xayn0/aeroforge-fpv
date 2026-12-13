@@ -1,4 +1,5 @@
 """API, catalog-consistency, SQLite persistence and /ws/sim tests for AeroForge FPV."""
+
 from __future__ import annotations
 
 import itertools
@@ -51,6 +52,7 @@ def _sample(t: float, roll: float = 0.0) -> dict:
 # ---------------------------------------------------------------------------
 # Catalog consistency
 # ---------------------------------------------------------------------------
+
 
 def test_catalog_has_six_drones_in_canonical_order():
     assert list(DRONES.keys()) == DRONE_IDS
@@ -140,8 +142,18 @@ def test_nanobuzz_pcb_and_firmware():
     labels = {p.label for p in pcb.pads}
     assert {"A4", "A5", "D3", "D9", "D10", "D11"} <= labels
     ino = FIRMWARE["nanobuzz_arduino"].content
-    for token in ("#include <Wire.h>", "MPU_ADDR", "COMP_ALPHA", "TCCR1A", "TCCR2A", "OCR2B", "OCR1A",
-                  "void setup()", "void loop()", "u[3] = (t + roll_cmd + pitch_cmd - yaw_cmd)"):
+    for token in (
+        "#include <Wire.h>",
+        "MPU_ADDR",
+        "COMP_ALPHA",
+        "TCCR1A",
+        "TCCR2A",
+        "OCR2B",
+        "OCR1A",
+        "void setup()",
+        "void loop()",
+        "u[3] = (t + roll_cmd + pitch_cmd - yaw_cmd)",
+    ):
         assert token in ino
     assert "@@" not in ino
 
@@ -158,6 +170,7 @@ def test_cli_diffs_match_default_tune():
 # ---------------------------------------------------------------------------
 # REST endpoints
 # ---------------------------------------------------------------------------
+
 
 def test_health(client):
     r = client.get("/api/health")
@@ -182,7 +195,9 @@ def test_firmware_endpoint(client):
     assert body["filename"] == "nanobuzz_fc.ino" and body["language"] == "cpp"
     r = client.get("/api/drones/freestyle_5/firmware", params={"download": True})
     assert r.status_code == 200
-    assert "attachment" in r.headers["content-disposition"] and "freestyle_5_bf45.txt" in r.headers["content-disposition"]
+    assert (
+        "attachment" in r.headers["content-disposition"] and "freestyle_5_bf45.txt" in r.headers["content-disposition"]
+    )
     assert r.text.startswith("# diff all")
     assert client.get("/api/drones/nope/firmware").status_code == 404
 
@@ -231,13 +246,20 @@ def test_blackbox_sessions_crud_and_seed(client):
     assert detail["sample_count"] == len(detail["samples"]) == 600
     assert detail["fft"]["sample_count"] == 600
 
-    payload = {"drone_id": "tinywhoop_65", "env_id": "maker_loft", "label": "unit test",
-               "sample_rate_hz": 60.0, "samples": [_sample(i / 60.0, 50.0) for i in range(64)]}
+    payload = {
+        "drone_id": "tinywhoop_65",
+        "env_id": "maker_loft",
+        "label": "unit test",
+        "sample_rate_hz": 60.0,
+        "samples": [_sample(i / 60.0, 50.0) for i in range(64)],
+    }
     r = client.post("/api/blackbox/sessions", json=payload)
     assert r.status_code == 201
     created = r.json()
     assert created["sample_count"] == 64 and created["fft"]["sample_count"] == 64
-    assert [s["id"] for s in client.get("/api/blackbox/sessions", params={"drone_id": "tinywhoop_65"}).json()] == [created["id"]]
+    assert [s["id"] for s in client.get("/api/blackbox/sessions", params={"drone_id": "tinywhoop_65"}).json()] == [
+        created["id"]
+    ]
     assert client.delete(f"/api/blackbox/sessions/{created['id']}").status_code == 200
     assert client.get(f"/api/blackbox/sessions/{created['id']}").status_code == 404
     assert client.delete(f"/api/blackbox/sessions/{created['id']}").status_code == 404
@@ -247,8 +269,14 @@ def test_blackbox_sessions_crud_and_seed(client):
 
 def test_presets_crud(client):
     drone = client.get("/api/drones/freestyle_5").json()
-    req = {"drone_id": "freestyle_5", "name": "Floaty", "pid": drone["default_pid"], "rates": drone["default_rates"],
-           "camera_tilt_deg": 35.0, "notes": "less D"}
+    req = {
+        "drone_id": "freestyle_5",
+        "name": "Floaty",
+        "pid": drone["default_pid"],
+        "rates": drone["default_rates"],
+        "camera_tilt_deg": 35.0,
+        "notes": "less D",
+    }
     r = client.post("/api/presets", json=req)
     assert r.status_code == 201
     preset = r.json()
@@ -265,20 +293,35 @@ def test_presets_crud(client):
 
 def test_laps_sorted_leaderboard(client):
     for t in (31.5, 24.2, 28.0):
-        r = client.post("/api/laps", json={"env_id": "bando_park", "drone_id": "freestyle_5", "lap_time_s": t,
-                                           "medal": "gold", "input_device": "dualsense"})
+        r = client.post(
+            "/api/laps",
+            json={
+                "env_id": "bando_park",
+                "drone_id": "freestyle_5",
+                "lap_time_s": t,
+                "medal": "gold",
+                "input_device": "dualsense",
+            },
+        )
         assert r.status_code == 201
     client.post("/api/laps", json={"env_id": "maker_loft", "drone_id": "tinywhoop_65", "lap_time_s": 20.0})
     laps = client.get("/api/laps", params={"env_id": "bando_park"}).json()
     assert [lap["lap_time_s"] for lap in laps] == [24.2, 28.0, 31.5]
     assert len(client.get("/api/laps", params={"env_id": "bando_park", "limit": 1}).json()) == 1
-    assert client.post("/api/laps", json={"env_id": "bando_park", "drone_id": "freestyle_5", "lap_time_s": 0}).status_code == 422
-    assert client.post("/api/laps", json={"env_id": "moon", "drone_id": "freestyle_5", "lap_time_s": 5}).status_code == 404
+    assert (
+        client.post("/api/laps", json={"env_id": "bando_park", "drone_id": "freestyle_5", "lap_time_s": 0}).status_code
+        == 422
+    )
+    assert (
+        client.post("/api/laps", json={"env_id": "moon", "drone_id": "freestyle_5", "lap_time_s": 5}).status_code == 404
+    )
 
 
 def test_challenges(client):
-    r = client.post("/api/challenges/complete", json={"challenge_id": "hover_10s", "drone_id": "nanobuzz_arduino",
-                                                      "score": 92.5, "elapsed_s": 10.4})
+    r = client.post(
+        "/api/challenges/complete",
+        json={"challenge_id": "hover_10s", "drone_id": "nanobuzz_arduino", "score": 92.5, "elapsed_s": 10.4},
+    )
     assert r.status_code == 201
     rec = r.json()
     assert rec["completed_at"] and rec["score"] == 92.5
@@ -289,9 +332,16 @@ def test_controller_profiles(client):
     profiles = client.get("/api/controller-profiles").json()
     names = [p["name"] for p in profiles]
     assert "PS5 DualSense — Smart Hover" in names and "Xbox One — Smart Hover" in names
-    req = {"name": "Keyboard Racer", "device_type": "keyboard", "throttle_mode": "raw_mode2", "stick_mode": 2,
-           "deadzone": 0.0, "rumble_enabled": False, "rumble_strength": 0.0,
-           "rates": {"center_dps": [200, 200, 180], "max_dps": [700, 700, 500], "expo": [0.5, 0.5, 0.4]}}
+    req = {
+        "name": "Keyboard Racer",
+        "device_type": "keyboard",
+        "throttle_mode": "raw_mode2",
+        "stick_mode": 2,
+        "deadzone": 0.0,
+        "rumble_enabled": False,
+        "rumble_strength": 0.0,
+        "rates": {"center_dps": [200, 200, 180], "max_dps": [700, 700, 500], "expo": [0.5, 0.5, 0.4]},
+    }
     r = client.post("/api/controller-profiles", json=req)
     assert r.status_code == 201
     created = r.json()
@@ -303,8 +353,10 @@ def test_controller_profiles(client):
 
 
 def test_sqlite_persists_across_reconnect(client):
-    r = client.post("/api/laps", json={"env_id": "alpine_ridge", "drone_id": "longrange_7", "lap_time_s": 44.4,
-                                       "pilot_name": "Persist"})
+    r = client.post(
+        "/api/laps",
+        json={"env_id": "alpine_ridge", "drone_id": "longrange_7", "lap_time_s": 44.4, "pilot_name": "Persist"},
+    )
     lap_id = r.json()["id"]
     db.close_db()
     db.init_db()
@@ -316,6 +368,7 @@ def test_sqlite_persists_across_reconnect(client):
 # ---------------------------------------------------------------------------
 # WebSocket /ws/sim
 # ---------------------------------------------------------------------------
+
 
 def _recv_until(ws, predicate, limit: int = 400) -> dict:
     for _ in range(limit):
@@ -334,8 +387,14 @@ def test_ws_sim_flow(client):
         assert len(first["state"]["position"]) == 3 and first["recording"]["active"] is False
 
         # Input echoes seq + timestamp for RTT measurement.
-        ws.send_json({"type": "input", "seq": 7, "timestamp_ms": 1234.5,
-                      "control": {"throttle": 0.6, "arm": True, "flight_mode": "angle"}})
+        ws.send_json(
+            {
+                "type": "input",
+                "seq": 7,
+                "timestamp_ms": 1234.5,
+                "control": {"throttle": 0.6, "arm": True, "flight_mode": "angle"},
+            }
+        )
         st = _recv_until(ws, lambda m: m["type"] == "state" and m["seq"] == 7)
         assert st["echo_ts_ms"] == 1234.5 and st["state"]["armed"] is True
 
@@ -359,8 +418,14 @@ def test_ws_sim_flow(client):
         ws.send_json({"type": "record", "action": "start", "label": "ws test flight"})
         _recv_until(ws, lambda m: m["type"] == "state" and m["recording"]["active"])
         for seq in range(100, 130):
-            ws.send_json({"type": "input", "seq": seq, "timestamp_ms": float(seq),
-                          "control": {"throttle": 0.35, "roll": 0.2, "arm": True}})
+            ws.send_json(
+                {
+                    "type": "input",
+                    "seq": seq,
+                    "timestamp_ms": float(seq),
+                    "control": {"throttle": 0.35, "roll": 0.2, "arm": True},
+                }
+            )
         _recv_until(ws, lambda m: m["type"] == "state" and m["seq"] == 129)
         _recv_until(ws, lambda m: m["type"] == "state" and m["recording"]["sample_count"] >= 30)
         ws.send_json({"type": "record", "action": "stop"})
@@ -421,21 +486,38 @@ def test_firmware_and_pcb_engineering_fixes():
 def test_blackbox_api_validation_limits(client):
     valid_samples = [_sample(i / 60.0) for i in range(16)]
     # Out-of-range sample_rate_hz -> 422
-    assert client.post("/api/blackbox/analyze", json={"samples": valid_samples, "sample_rate_hz": 5.0}).status_code == 422
-    assert client.post("/api/blackbox/analyze", json={"samples": valid_samples, "sample_rate_hz": 2500.0}).status_code == 422
-    assert client.post(
-        "/api/blackbox/sessions",
-        json={"drone_id": "freestyle_5", "env_id": "bando_park", "label": "bad rate", "sample_rate_hz": 9.0, "samples": valid_samples},
-    ).status_code == 422
+    assert (
+        client.post("/api/blackbox/analyze", json={"samples": valid_samples, "sample_rate_hz": 5.0}).status_code == 422
+    )
+    assert (
+        client.post("/api/blackbox/analyze", json={"samples": valid_samples, "sample_rate_hz": 2500.0}).status_code
+        == 422
+    )
+    assert (
+        client.post(
+            "/api/blackbox/sessions",
+            json={
+                "drone_id": "freestyle_5",
+                "env_id": "bando_park",
+                "label": "bad rate",
+                "sample_rate_hz": 9.0,
+                "samples": valid_samples,
+            },
+        ).status_code
+        == 422
+    )
     # Exceeding 36000 samples -> 422 (fast Pydantic model check)
     from pydantic import ValidationError
+
     from app.models import BlackboxAnalyzeRequest, BlackboxSample, BlackboxSessionCreate
 
     one = BlackboxSample(**_sample(0.0))
     with pytest.raises(ValidationError):
         BlackboxAnalyzeRequest(samples=[one] * 36001, sample_rate_hz=240.0)
     with pytest.raises(ValidationError):
-        BlackboxSessionCreate(drone_id="freestyle_5", env_id="bando_park", label="too big", sample_rate_hz=240.0, samples=[one] * 36001)
+        BlackboxSessionCreate(
+            drone_id="freestyle_5", env_id="bando_park", label="too big", sample_rate_hz=240.0, samples=[one] * 36001
+        )
 
 
 def test_ws_midflight_config_preserves_state_and_hover_throttle(client):
@@ -452,8 +534,14 @@ def test_ws_midflight_config_preserves_state_and_hover_throttle(client):
         _recv_until(ws, lambda m: m["type"] == "state" and abs(m["state"]["position"][1] - 5.0) < 0.1)
 
         for seq in range(1, 10):
-            ws.send_json({"type": "input", "seq": seq, "timestamp_ms": float(seq),
-                          "control": {"throttle": 0.45, "arm": True, "flight_mode": "angle"}})
+            ws.send_json(
+                {
+                    "type": "input",
+                    "seq": seq,
+                    "timestamp_ms": float(seq),
+                    "control": {"throttle": 0.45, "arm": True, "flight_mode": "angle"},
+                }
+            )
             time.sleep(0.012)
         before = _recv_until(ws, lambda m: m["type"] == "state" and m["seq"] == 9)
         assert before["state"]["armed"] is True
@@ -464,15 +552,17 @@ def test_ws_midflight_config_preserves_state_and_hover_throttle(client):
         # Send mid-flight config INCLUDING same drone_id & env_id + updated wind/PID/flight_mode/camera_tilt
         new_pid = DRONES["freestyle_5"].default_pid.model_dump()
         new_pid["roll"]["p"] = 52.0
-        ws.send_json({
-            "type": "config",
-            "drone_id": "freestyle_5",
-            "env_id": "bando_park",
-            "pid": new_pid,
-            "wind_ms": [2.0, 0.0, -1.0],
-            "flight_mode": "horizon",
-            "camera_tilt_deg": 35.0,
-        })
+        ws.send_json(
+            {
+                "type": "config",
+                "drone_id": "freestyle_5",
+                "env_id": "bando_park",
+                "pid": new_pid,
+                "wind_ms": [2.0, 0.0, -1.0],
+                "flight_mode": "horizon",
+                "camera_tilt_deg": 35.0,
+            }
+        )
         ack2 = _recv_until(ws, lambda m: m["type"] == "config_ack")
         assert ack2["pid"]["roll"]["p"] == 52.0 and ack2["flight_mode"] == "horizon"
         after = _recv_until(ws, lambda m: m["type"] == "state")
@@ -495,8 +585,14 @@ def test_ws_pause_and_rx_loss_failsafe(client):
         # 1. Pause freezes sim_time and position
         ws.send_json({"type": "reset", "position": [0.0, 4.0, 0.0], "yaw_rad": 0.0})
         _recv_until(ws, lambda m: m["type"] == "state" and abs(m["state"]["position"][1] - 4.0) < 0.1)
-        ws.send_json({"type": "input", "seq": 1, "timestamp_ms": 1.0,
-                      "control": {"throttle": 0.4, "arm": True, "flight_mode": "angle"}})
+        ws.send_json(
+            {
+                "type": "input",
+                "seq": 1,
+                "timestamp_ms": 1.0,
+                "control": {"throttle": 0.4, "arm": True, "flight_mode": "angle"},
+            }
+        )
         _recv_until(ws, lambda m: m["type"] == "state" and m["seq"] == 1)
 
         ws.send_json({"type": "pause", "paused": True})
@@ -517,8 +613,14 @@ def test_ws_pause_and_rx_loss_failsafe(client):
         assert resumed["state"]["sim_time"] > t_paused
 
         # 2. RX-loss failsafe disarms automatically after > 0.35s without input
-        ws.send_json({"type": "input", "seq": 2, "timestamp_ms": 2.0,
-                      "control": {"throttle": 0.4, "arm": True, "flight_mode": "angle"}})
+        ws.send_json(
+            {
+                "type": "input",
+                "seq": 2,
+                "timestamp_ms": 2.0,
+                "control": {"throttle": 0.4, "arm": True, "flight_mode": "angle"},
+            }
+        )
         armed_st = _recv_until(ws, lambda m: m["type"] == "state" and m["seq"] == 2)
         assert armed_st["state"]["armed"] is True
 
@@ -548,7 +650,13 @@ def test_ws_validation_rejects_nan_and_invalid_flight_mode(client):
         assert err3["detail"]
 
         # Session remains usable after validation errors
-        ws.send_json({"type": "input", "seq": 42, "timestamp_ms": 42.0,
-                      "control": {"throttle": 0.25, "arm": True, "flight_mode": "acro"}})
+        ws.send_json(
+            {
+                "type": "input",
+                "seq": 42,
+                "timestamp_ms": 42.0,
+                "control": {"throttle": 0.25, "arm": True, "flight_mode": "acro"},
+            }
+        )
         ok = _recv_until(ws, lambda m: m["type"] == "state" and m["seq"] == 42)
         assert ok["state"]["armed"] is True

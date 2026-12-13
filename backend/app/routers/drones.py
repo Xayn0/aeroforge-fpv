@@ -1,4 +1,5 @@
 """Catalog endpoints: health, drones, firmware payloads and environments."""
+
 from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Query

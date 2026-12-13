@@ -1,16 +1,18 @@
 from __future__ import annotations
 
 import math
-from typing import Literal, Optional
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
-def _ensure_finite_floats(values: Optional[list[float]]) -> Optional[list[float]]:
+def _ensure_finite_floats(values: list[float] | None) -> list[float] | None:
     if values is not None:
         for v in values:
             if not math.isfinite(float(v)):
                 raise ValueError("Float values must be finite (NaN/Inf not allowed)")
     return values
+
 
 FlightMode = Literal["acro", "angle", "horizon"]
 ControllerArch = Literal["betaflight", "arduino_ymfc"]
@@ -139,7 +141,7 @@ class WiringEdge(BaseModel):
     target_pin: str
     bus_type: BusType
     label: str
-    max_current_a: Optional[float] = None
+    max_current_a: float | None = None
     notes: str
 
 
@@ -154,7 +156,7 @@ class PcbPad(BaseModel):
     layer: Literal["top", "bottom", "through"]
     component_type: Literal["ic", "mosfet", "diode", "resistor", "cap", "header", "pad", "hole"]
     net: str
-    bom_ref: Optional[str] = None
+    bom_ref: str | None = None
     tooltip: str
 
 
@@ -185,7 +187,7 @@ class AssemblyStep(BaseModel):
     title: str
     summary: str
     details: list[str]
-    safety_warning: Optional[str] = None
+    safety_warning: str | None = None
     tools_needed: list[str] = Field(default_factory=list)
     verify_check: str
 
@@ -261,7 +263,7 @@ class EnvironmentMeta(BaseModel):
     spawn_position: list[float] = Field(min_length=3, max_length=3)
     spawn_yaw_rad: float
     default_wind_ms: list[float] = Field(min_length=3, max_length=3)
-    ceiling_y: Optional[float] = None
+    ceiling_y: float | None = None
     colliders: list[AABBCollider]
     gates: list[GateSpec]
     medal_times_s: dict[str, float]  # bronze, silver, gold, ace
@@ -279,31 +281,31 @@ class ControlInput(BaseModel):
 
 class SimConfigMessage(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False)
-    drone_id: Optional[str] = None
-    env_id: Optional[str] = None
-    pid: Optional[PIDConfig] = None
-    rates: Optional[RatesConfig] = None
-    wind_ms: Optional[list[float]] = Field(default=None, min_length=3, max_length=3)
-    flight_mode: Optional[FlightMode] = None
-    battery_soc: Optional[float] = Field(default=None, ge=0.0, le=1.0)
-    payload_kg: Optional[float] = Field(default=None, ge=0.0, le=10.0)
-    camera_tilt_deg: Optional[float] = Field(default=None, ge=-45.0, le=85.0)
+    drone_id: str | None = None
+    env_id: str | None = None
+    pid: PIDConfig | None = None
+    rates: RatesConfig | None = None
+    wind_ms: list[float] | None = Field(default=None, min_length=3, max_length=3)
+    flight_mode: FlightMode | None = None
+    battery_soc: float | None = Field(default=None, ge=0.0, le=1.0)
+    payload_kg: float | None = Field(default=None, ge=0.0, le=10.0)
+    camera_tilt_deg: float | None = Field(default=None, ge=-45.0, le=85.0)
 
     @field_validator("wind_ms")
     @classmethod
-    def _finite_wind(cls, v: Optional[list[float]]) -> Optional[list[float]]:
+    def _finite_wind(cls, v: list[float] | None) -> list[float] | None:
         return _ensure_finite_floats(v)
 
 
 class SimResetMessage(BaseModel):
     model_config = ConfigDict(allow_inf_nan=False)
-    position: Optional[list[float]] = Field(default=None, min_length=3, max_length=3)
-    yaw_rad: Optional[float] = None
+    position: list[float] | None = Field(default=None, min_length=3, max_length=3)
+    yaw_rad: float | None = None
     fresh_battery: bool = True
 
     @field_validator("position")
     @classmethod
-    def _finite_position(cls, v: Optional[list[float]]) -> Optional[list[float]]:
+    def _finite_position(cls, v: list[float] | None) -> list[float] | None:
         return _ensure_finite_floats(v)
 
 
@@ -350,7 +352,7 @@ class SimState(BaseModel):
 class StepResponseRequest(BaseModel):
     drone_id: str
     axis: Literal["roll", "pitch", "yaw"] = "roll"
-    pid: Optional[PIDConfig] = None
+    pid: PIDConfig | None = None
     step_dps: float = 200.0
     duration_s: float = 1.2
 
@@ -373,7 +375,7 @@ class StepResponseResult(BaseModel):
 class BodeRequest(BaseModel):
     drone_id: str
     axis: Literal["roll", "pitch", "yaw"] = "roll"
-    pid: Optional[PIDConfig] = None
+    pid: PIDConfig | None = None
 
 
 class BodePlotResult(BaseModel):
@@ -382,10 +384,10 @@ class BodePlotResult(BaseModel):
     freq_hz: list[float]
     mag_db: list[float]
     phase_deg: list[float]
-    gain_margin_db: Optional[float] = None
-    phase_margin_deg: Optional[float] = None
-    crossover_hz: Optional[float] = None
-    bandwidth_hz: Optional[float] = None
+    gain_margin_db: float | None = None
+    phase_margin_deg: float | None = None
+    crossover_hz: float | None = None
+    bandwidth_hz: float | None = None
 
 
 class EnvelopeRequest(BaseModel):
@@ -414,12 +416,12 @@ class EnvelopeResult(BaseModel):
 
 class WhatIfRequest(BaseModel):
     drone_id: str
-    battery_cells: Optional[int] = Field(default=None, ge=1, le=8)
-    battery_capacity_mah: Optional[float] = Field(default=None, gt=50.0, le=20000.0)
-    battery_chemistry: Optional[BatteryChemistry] = None
-    prop_diameter_in: Optional[float] = Field(default=None, gt=1.0, le=12.0)
+    battery_cells: int | None = Field(default=None, ge=1, le=8)
+    battery_capacity_mah: float | None = Field(default=None, gt=50.0, le=20000.0)
+    battery_chemistry: BatteryChemistry | None = None
+    prop_diameter_in: float | None = Field(default=None, gt=1.0, le=12.0)
     payload_g: float = Field(default=0.0, ge=0.0, le=2000.0)
-    pid: Optional[PIDConfig] = None
+    pid: PIDConfig | None = None
 
 
 class WhatIfResult(BaseModel):

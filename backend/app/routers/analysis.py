@@ -1,7 +1,6 @@
 """Control-lab analysis endpoints and blackbox session storage."""
-from __future__ import annotations
 
-from typing import Optional
+from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException
 
@@ -63,7 +62,7 @@ def blackbox_analyze(req: BlackboxAnalyzeRequest) -> BlackboxFFTResult:
 
 
 @router.get("/blackbox/sessions", response_model=list[BlackboxSessionSummary])
-def blackbox_sessions(drone_id: Optional[str] = None) -> list[BlackboxSessionSummary]:
+def blackbox_sessions(drone_id: str | None = None) -> list[BlackboxSessionSummary]:
     return db.list_blackbox_sessions(drone_id)
 
 

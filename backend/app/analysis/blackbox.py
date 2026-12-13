@@ -34,7 +34,7 @@ def analyze_blackbox(
     if duration_s <= 0.0 and n >= 2:
         duration_s = float((n - 1) / fs)
 
-    gyro = np.array([s.gyro_dps for s in samples], dtype=np.float64)        # (n, 3)
+    gyro = np.array([s.gyro_dps for s in samples], dtype=np.float64)  # (n, 3)
     setpoint = np.array([s.setpoint_dps for s in samples], dtype=np.float64)  # (n, 3)
     g_forces = np.array([s.g_force for s in samples], dtype=np.float64)
     currents = np.array([s.current_a for s in samples], dtype=np.float64)
@@ -77,9 +77,7 @@ def analyze_blackbox(
                         )
                         fs_fft = float(n - 1) / t_span
                 else:
-                    gyro_for_fft = np.column_stack(
-                        [np.interp(t_uniform, timestamps, gyro[:, ax]) for ax in range(3)]
-                    )
+                    gyro_for_fft = np.column_stack([np.interp(t_uniform, timestamps, gyro[:, ax]) for ax in range(3)])
                     fs_fft = float(n - 1) / t_span
 
     window = np.hanning(n)

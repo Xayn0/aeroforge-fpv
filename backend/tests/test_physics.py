@@ -10,9 +10,9 @@ from app.models import (
     AxisPID,
     ControlInput,
     DroneSpec,
-    PIDConfig,
     PcbSpec,
     PhysicsParams,
+    PIDConfig,
     RatesConfig,
 )
 from app.physics.flight_controller import (
@@ -22,7 +22,6 @@ from app.physics.flight_controller import (
     mix_quad_x,
 )
 from app.physics.propulsion import (
-    GRAVITY_MS2,
     PropulsionSystem,
     compute_motor_wrenches,
     ground_effect_factor,
@@ -30,9 +29,6 @@ from app.physics.propulsion import (
 )
 from app.physics.rigid_body import (
     RigidBodyState,
-    quat_from_yaw,
-    quat_mul,
-    quat_normalize,
     quat_to_pilot_euler_deg,
     quat_to_rotmat,
     rk4_step,
@@ -157,7 +153,14 @@ def make_drone_spec(
         description="Unit test fixture",
         flight_feel_summary="Crisp test fixture",
         visual_accent="#38bdf8",
-        radar_scores={"speed": 80, "agility": 85, "stability": 75, "efficiency": 70, "cost_value": 80, "simplicity": 60},
+        radar_scores={
+            "speed": 80,
+            "agility": 85,
+            "stability": 75,
+            "efficiency": 70,
+            "cost_value": 80,
+            "simplicity": 60,
+        },
         physics=physics,
         default_pid=default_pid,
         default_rates=RatesConfig(),
@@ -191,9 +194,9 @@ def test_coordinate_frame_and_quaternion_conventions():
 
     # Positive wx (nose UP) -> pilot_pitch_dps > 0, positive roll/yaw signs match CONTRACT.md
     pilot_dps = body_omega_to_pilot_dps(np.array([math.radians(30.0), math.radians(-45.0), math.radians(-60.0)]))
-    assert pilot_dps[0] == pytest.approx(60.0, abs=1e-6)   # roll right
-    assert pilot_dps[1] == pytest.approx(30.0, abs=1e-6)   # pitch nose up
-    assert pilot_dps[2] == pytest.approx(45.0, abs=1e-6)   # yaw right
+    assert pilot_dps[0] == pytest.approx(60.0, abs=1e-6)  # roll right
+    assert pilot_dps[1] == pytest.approx(30.0, abs=1e-6)  # pitch nose up
+    assert pilot_dps[2] == pytest.approx(45.0, abs=1e-6)  # yaw right
 
     # Roll RIGHT (rotation -20 deg around +Z_b) -> pilot euler roll_deg = +20
     ang = math.radians(-20.0)

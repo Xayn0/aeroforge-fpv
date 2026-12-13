@@ -1,7 +1,6 @@
 """Custom PID / rates presets saved per drone."""
-from __future__ import annotations
 
-from typing import Optional
+from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException
 
@@ -13,7 +12,7 @@ router = APIRouter(prefix="/api", tags=["presets"])
 
 
 @router.get("/presets", response_model=list[CustomPreset])
-def presets(drone_id: Optional[str] = None) -> list[CustomPreset]:
+def presets(drone_id: str | None = None) -> list[CustomPreset]:
     return db.list_presets(drone_id)
 
 

@@ -11,7 +11,6 @@ from app.models import (
     BodeRequest,
     DroneSpec,
     EnvelopeResult,
-    PIDConfig,
     PhysicsParams,
     StepResponseRequest,
     StepResponseResult,
@@ -76,7 +75,7 @@ def compute_step_response(drone: DroneSpec, req: StepResponseRequest) -> StepRes
     # High-resolution deterministic simulation
     sim_hz = max(1000.0, float(p.loop_hz) * 2.0)
     dt = 1.0 / sim_hz
-    n_steps = max(20, int(round(duration_s * sim_hz)))
+    n_steps = max(20, round(duration_s * sim_hz))
 
     loop_period = (1.0 / max(float(p.loop_hz), 50.0)) if is_arduino else dt
     d_lpf_hz = min(float(pid.d_lpf_hz), 45.0) if is_arduino else float(pid.d_lpf_hz)
@@ -341,7 +340,7 @@ def _electrical_at_omega(
 
 def _hover_metrics(params: PhysicsParams, total_mass_kg: float) -> tuple[float, float, float, float, float]:
     """Compute (twr, hover_throttle, hover_current_a, hover_power_w, est_flight_time_min)."""
-    t_max = 4.0 * params.motor_kt_thrust * (params.motor_omega_max ** 2)
+    t_max = 4.0 * params.motor_kt_thrust * (params.motor_omega_max**2)
     weight_n = max(total_mass_kg, 1e-4) * GRAVITY_MS2
     twr = t_max / weight_n
 
@@ -488,21 +487,21 @@ def compute_what_if(drone: DroneSpec, req: WhatIfRequest) -> WhatIfResult:
 
     # Prop & motor aerodynamic scaling
     new_p.prop_radius_m = (new_diam_in * 0.0254) / 2.0
-    new_p.motor_kt_thrust = old_p.motor_kt_thrust * (d_ratio ** 4)
-    new_p.motor_kq_torque = old_p.motor_kq_torque * (d_ratio ** 5)
-    new_p.motor_omega_max = old_p.motor_omega_max * v_ratio * (d_ratio ** -0.65)
+    new_p.motor_kt_thrust = old_p.motor_kt_thrust * (d_ratio**4)
+    new_p.motor_kq_torque = old_p.motor_kq_torque * (d_ratio**5)
+    new_p.motor_omega_max = old_p.motor_omega_max * v_ratio * (d_ratio**-0.65)
     new_p.motor_omega_idle = min(old_p.motor_omega_idle * v_ratio, new_p.motor_omega_max * 0.3)
 
     # Tiny prop mass change (~1.5% of dry airframe scaled by D^2.5)
-    delta_prop_kg = 0.015 * old_p.mass_kg * ((d_ratio ** 2.5) - 1.0)
+    delta_prop_kg = 0.015 * old_p.mass_kg * ((d_ratio**2.5) - 1.0)
     new_mass_kg = max(old_p.mass_kg * 0.55, old_p.mass_kg + delta_bat_kg + delta_prop_kg)
     new_p.mass_kg = round(new_mass_kg, 5)
 
     # Inertia scaling with total mass (including payload) and prop/frame size
     payload_kg = max(0.0, float(req.payload_g)) / 1000.0
     mass_ratio = (new_mass_kg + payload_kg) / max(old_p.mass_kg, 1e-4)
-    size_factor = 0.5 + 0.5 * (d_ratio ** 2)
-    new_p.inertia_diag = [round(I * mass_ratio * size_factor, 8) for I in old_p.inertia_diag]
+    size_factor = 0.5 + 0.5 * (d_ratio**2)
+    new_p.inertia_diag = [round(j * mass_ratio * size_factor, 8) for j in old_p.inertia_diag]
 
     # Build temporary modified DroneSpec to evaluate envelope
     mod_drone = drone.model_copy(
@@ -524,9 +523,7 @@ def compute_what_if(drone: DroneSpec, req: WhatIfRequest) -> WhatIfResult:
             f"Voltage ({new_cells}S / {new_cells * 4.2:.1f}V) exceeds stock {old_cells}S ESC & motor rating — risk of MOSFET or winding burnout."
         )
     if new_cells < old_cells and modified.twr < 1.8:
-        warnings.append(
-            f"Dropping from {old_cells}S to {new_cells}S reduces motor RPM and peak thrust significantly."
-        )
+        warnings.append(f"Dropping from {old_cells}S to {new_cells}S reduces motor RPM and peak thrust significantly.")
     if modified.twr < 1.0:
         warnings.append("TWR < 1.0: drone cannot lift off under this configuration.")
     elif modified.twr < 1.5:
