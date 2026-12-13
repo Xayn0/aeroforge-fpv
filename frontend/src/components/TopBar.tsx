@@ -41,7 +41,6 @@ export default function TopBar() {
     setDroneId,
     envId,
     setEnvId,
-    drone,
     backend,
     solver,
     effectiveSolver,
@@ -58,7 +57,6 @@ export default function TopBar() {
   const current = WORKSPACES.find((w) => w.id === view);
   const shownSolver = liveSolver ?? effectiveSolver;
   const fellBack = solver === 'python' && shownSolver === 'local';
-  const hz = drone?.physics.loop_hz ?? 480;
   const lat = solverLatencyMs ?? (backend.latencyMs != null ? Math.round(backend.latencyMs) : null);
 
   const CtrlIcon = controller.kind === 'keyboard' ? Keyboard : Gamepad2;
@@ -73,13 +71,13 @@ export default function TopBar() {
         <div className="truncate text-[14px] font-semibold tracking-tight">{current?.label}</div>
       </div>
 
-      <div className="flex min-w-0 items-center gap-2">
-        <label className="flex min-w-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+      <div className="flex items-center gap-2">
+        <label className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
           <span className="hidden sm:inline">Drone</span>
           <select
             value={droneId}
             onChange={(e) => setDroneId(e.target.value)}
-            className="max-w-[140px] normal-case tracking-normal sm:max-w-[200px]"
+            className="max-w-[118px] normal-case tracking-normal sm:max-w-[200px]"
             aria-label="Active drone"
           >
             {drones.map((d) => (
@@ -106,15 +104,15 @@ export default function TopBar() {
         </label>
       </div>
 
-      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
         {catalogSource === 'fallback' && (
           <Pill tone="amber" title="Backend has never answered — showing built-in physics profiles only">
             OFFLINE CATALOG
           </Pill>
         )}
         {shownSolver === 'python' ? (
-          <Pill tone="cyan" dot="#22d3ee" title="Python NumPy rigid-body solver over WebSocket">
-            <span className="hidden sm:inline">PYTHON NUMPY {hz}Hz · </span>
+          <Pill tone="cyan" dot="#22d3ee" title="Python (NumPy) solver over WebSocket, 480 Hz sub-steps">
+            <span className="hidden sm:inline">PYTHON · </span>
             <span className="sm:hidden">PY </span>
             {lat != null ? `${lat}ms` : '—'}
           </Pill>
@@ -131,7 +129,7 @@ export default function TopBar() {
             LOCAL<span className="hidden sm:inline"> RK4{fellBack ? ' · backend offline' : ''}</span>
           </Pill>
         )}
-        <span className="hidden md:inline-flex">
+        <span className="hidden 2xl:inline-flex">
           <Pill tone={ctrlTone} dot={controller.connected ? '#10b981' : '#64748b'} title={controller.name}>
             <CtrlIcon size={12} />
             {controller.kind === 'dualsense'
