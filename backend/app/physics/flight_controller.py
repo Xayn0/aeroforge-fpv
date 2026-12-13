@@ -8,12 +8,16 @@ import numpy as np
 from app.models import ControlInput, PhysicsParams, PIDConfig, RatesConfig
 from app.physics.rigid_body import quat_to_pilot_euler_deg
 
-# Betaflight 4.x normalized PID scales (output in mixer [-1, +1] units)
+# Betaflight 4.x PID term scales (PTERM_SCALE, ITERM_SCALE, DTERM_SCALE, FEEDFORWARD_SCALE in
+# src/main/flight/pid.h) divided by the mixer's PID_MIXER_SCALING of 1000, so that P/I/D/FF gains
+# typed into Betaflight give mixer commands in [-1, +1] here.
 PTERM_SCALE = 3.2029e-5  # mixer_norm / (deg/s)
 ITERM_SCALE = 2.44381e-4  # mixer_norm / deg
 DTERM_SCALE = 5.29e-7  # mixer_norm / (deg/s^2)
 FFTERM_SCALE = 1.3754e-7  # mixer_norm / (deg/s^2)
-YAW_SCALE_MULT = 2.2  # Yaw torque authority compensation
+# Not a Betaflight constant: prop-drag yaw torque is ~10x weaker than the roll/pitch thrust
+# moment, so the yaw gains are boosted to give the stock tunes a usable yaw response.
+YAW_SCALE_MULT = 2.2
 
 
 def pid_gains_si(pid: PIDConfig, axis_idx: int) -> tuple[float, float, float, float]:
@@ -36,7 +40,7 @@ def pid_gains_si(pid: PIDConfig, axis_idx: int) -> tuple[float, float, float, fl
 
 
 def betaflight_actual_rate(stick: float, center_dps: float, max_dps: float, expo: float) -> float:
-    """Betaflight Actual Rates exact formula (applied symmetrically with sign(s)).
+    """Betaflight "Actual" rates curve (same formula as applyActualRates() in Betaflight rc.c).
 
     y(s) = sign(s) * [center * |s| + (max_rate - center) * |s| * (|s|^5 * expo + |s| * (1 - expo))]
     """
@@ -258,7 +262,7 @@ class FlightController:
             )
             return self._last_output
 
-        # Arduino YMFC authentic 250Hz (loop_hz) loop update quantization (zero-order hold)
+        # Arduino YMFC-style loop: run the controller at loop_hz (250 Hz) and hold the output in between
         effective_dt = dt
         if is_arduino:
             loop_period = 1.0 / max(float(self.params.loop_hz), 50.0)
@@ -269,7 +273,7 @@ class FlightController:
             effective_dt = self._loop_accum_s
             self._loop_accum_s = 0.0
 
-        # Measure gyro rates in pilot convention + realistic sensor noise & bias
+        # Gyro in pilot convention plus Gaussian noise and bias (magnitudes are estimates)
         true_gyro_dps = body_omega_to_pilot_dps(omega_body)
         if deterministic:
             gyro_meas_dps = true_gyro_dps.copy()
@@ -369,7 +373,7 @@ class FlightController:
         )
 
         if is_arduino:
-            # Authentic 8-bit ATmega328P Timer PWM quantization (255 steps)
+            # 8-bit timer PWM on the ATmega328P: 255 duty steps
             motor_cmd = np.round(motor_cmd * 255.0) / 255.0
 
         self._last_output = ControllerOutput(
