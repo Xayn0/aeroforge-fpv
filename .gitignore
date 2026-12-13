@@ -1,0 +1,35 @@
+# Node / Vite
+node_modules/
+dist/
+*.tsbuildinfo
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local data
+*.db
+*.db-wal
+*.db-shm
+backend/drones.db
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Tooling / OS
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+playwright-report/
+test-results/
