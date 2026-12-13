@@ -269,7 +269,8 @@ export const EQUATIONS: EqDef[] = [
     blurb: 'Thrust scales with RPM². Differential thrust rolls and pitches; differential prop torque yaws.',
     lines: [
       `${V('T')} = ${V('kT')}\\,${V('wi')}^2, \\qquad ${V('Q')} = ${V('kQ')}\\,${V('wi')}^2`,
-      `\\tau_x = ${V('Lz')}\\,(T_1 + T_3 - T_0 - T_2), \\quad \\tau_z = ${V('Lx')}\\,(T_0 + T_1 - T_2 - T_3), \\quad \\tau_y = Q_0 + Q_3 - Q_1 - Q_2`,
+      `\\tau_x = ${V('Lz')}\\,(T_1 + T_3 - T_0 - T_2), \\qquad \\tau_z = ${V('Lx')}\\,(T_0 + T_1 - T_2 - T_3)`,
+      `\\tau_y = Q_0 + Q_3 - Q_1 - Q_2`,
       `\\dot{${V('wi')}} = \\dfrac{${V('wcmd')} - ${V('wi')}}{${V('taum')}}`,
     ],
     vars: ['kT', 'kQ', 'wi', 'T', 'Q', 'Lx', 'Lz', 'taum', 'wcmd'],

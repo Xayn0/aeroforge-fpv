@@ -82,7 +82,7 @@ function EquationCard({
 export function EquationsTab({ drone }: { drone: DroneSpec }) {
   const [active, setActive] = useState<string | null>(null);
   return (
-    <div className="grid gap-4 p-5 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-2">
       <div className="lg:col-span-2 text-[13px] text-[#94a3b8]">
         Click any symbol — in the equation or the badge row — to highlight it everywhere it appears and read its live
         value for <b className="text-[#f1f5f9]">{drone.name}</b>.

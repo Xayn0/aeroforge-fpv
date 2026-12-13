@@ -113,21 +113,24 @@ export default function Sidebar() {
             </div>
           )}
         </div>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm mt-1 hidden w-full md:inline-flex"
-          onClick={() => setCollapsed(!collapsedPref)}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        >
-          {collapsed ? (
-            <ChevronsRight size={14} />
-          ) : (
-            <>
-              <ChevronsLeft size={14} />
-              Collapse
-            </>
-          )}
-        </button>
+        {/* .btn sets display itself, so hide the toggle through a wrapper on phones. */}
+        <div className="hidden md:block">
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm mt-1 w-full"
+            onClick={() => setCollapsed(!collapsedPref)}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {collapsed ? (
+              <ChevronsRight size={14} />
+            ) : (
+              <>
+                <ChevronsLeft size={14} />
+                Collapse
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </nav>
   );

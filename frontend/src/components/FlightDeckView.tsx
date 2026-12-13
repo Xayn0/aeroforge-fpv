@@ -668,7 +668,7 @@ export default function FlightDeckView({ active }: { active: boolean }) {
       </div>
 
       <div
-        className="absolute bottom-[58px] right-3 z-10 w-[260px]"
+        className="absolute bottom-[58px] right-3 z-10 hidden w-[260px] sm:block"
         style={{ right: drawerOpen ? 352 : 12, transition: 'right 0.2s' }}
       >
         <MiniScope ref={scopeRef} />

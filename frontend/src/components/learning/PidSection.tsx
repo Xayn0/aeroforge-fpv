@@ -151,7 +151,7 @@ export function PidSection() {
           </button>
         ))}
       </div>
-      <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_320px]">
         <div>
           <LineChart
             height={230}

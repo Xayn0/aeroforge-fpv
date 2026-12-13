@@ -97,7 +97,7 @@ export function BodePanel({ axis, bode, busy }: { axis: Axis; bode: BodePlotResu
             <Metric label="Crossover" value={fmt(bode.crossover_hz, 1, ' Hz')} tone="cyan" />
             <Metric label="Bandwidth" value={fmt(bode.bandwidth_hz, 1, ' Hz')} />
           </div>
-          <div className="grid gap-3 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
             <LineChart
               height={210}
               xLog
@@ -164,7 +164,7 @@ export function EndurancePanel({
             <Metric label="Min pack V (hover)" value={fmt(sagMax(whatIf.modified), 2, ' V')} tone="amber" />
             <Metric label="Disc loading" value={`${whatIf.modified.disc_loading_g_cm2.toFixed(2)} g/cm²`} />
           </div>
-          <div className="grid gap-3 xl:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
             <LineChart
               height={210}
               xLabel="discharged (%)"

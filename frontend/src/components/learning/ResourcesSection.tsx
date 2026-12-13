@@ -41,7 +41,7 @@ export function ResourcesSection() {
   const { drone } = useApp();
   return (
     <Panel title="6 · Keep learning" bodyClassName="p-4">
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
         {RESOURCES.map((r) => (
           <a
             key={r.url}
@@ -61,7 +61,7 @@ export function ResourcesSection() {
       {drone && drone.resources.length > 0 && (
         <>
           <div className="panel-title mb-2 mt-5">Specific to {drone.name}</div>
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {drone.resources.map((r) => (
               <a
                 key={r.url}

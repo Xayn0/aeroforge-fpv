@@ -39,7 +39,7 @@ export function StackSection() {
   }[video];
   return (
     <Panel title="5 · ELRS radio & digital / analog FPV stack" bodyClassName="p-4">
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="space-y-3">
           <div className="flex items-center gap-2 text-[14px] font-semibold text-[#f1f5f9]">
             <Radio size={15} className="text-[#22d3ee]" />

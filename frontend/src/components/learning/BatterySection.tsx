@@ -33,7 +33,7 @@ export function BatterySection() {
 
   return (
     <Panel title="4 · LiPo vs Li-Ion · safety & C-rating calculator" bodyClassName="p-4">
-      <div className="grid gap-4 lg:grid-cols-[320px_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[320px_1fr]">
         <div className="space-y-3">
           <Segmented
             value={chem}
@@ -125,7 +125,7 @@ export function BatterySection() {
                 : `Not a good match: ${amps > maxA * 0.8 ? `${amps} A is more than 80 % of the ${maxA.toFixed(0)} A rating` : ''}${amps > maxA * 0.8 && perCell < cutoff ? ' and ' : ''}${perCell < cutoff ? `cells sag to ${perCell.toFixed(2)} V — below the ${cutoff.toFixed(1)} V safe floor` : ''}. Pick a higher C-rating, more capacity or lower current.`}
             </span>
           </div>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div className="rounded-lg border p-3" style={{ borderColor: COLORS.line }}>
               <div className="panel-title mb-1">{chem === 'lipo' ? 'LiPo' : 'Li-Ion'} in one breath</div>
               <p className="text-[12.5px] text-[#cbd5e1]">

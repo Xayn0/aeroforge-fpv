@@ -149,7 +149,7 @@ export default function ControllerStudioView() {
 
   return (
     <div className="h-full overflow-y-auto">
-      <div className="mx-auto grid max-w-[1500px] gap-5 p-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+      <div className="mx-auto grid max-w-[1500px] grid-cols-1 gap-5 p-3 sm:p-6 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         {/* ── Left column ── */}
         <div className="space-y-5">
           <Panel
@@ -230,7 +230,7 @@ export default function ControllerStudioView() {
                 ]}
               />
             </div>
-            <div className="grid gap-4 md:grid-cols-[1fr_270px]">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_270px]">
               <div>
                 <div className="text-[14px] font-semibold text-[#f1f5f9]">{THROTTLE_INFO[mode].title}</div>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-[#cbd5e1]">{THROTTLE_INFO[mode].blurb}</p>
@@ -300,7 +300,7 @@ export default function ControllerStudioView() {
             }
           >
             {rates ? (
-              <div className="grid gap-4 md:grid-cols-[1fr_1.2fr]">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.2fr]">
                 <div className="space-y-3">
                   <SliderRow
                     label="Center rate"
@@ -343,7 +343,7 @@ export default function ControllerStudioView() {
           </Panel>
 
           <Panel title="Sticks, deadzone & haptics">
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-3">
                 <SliderRow
                   label="Stick deadzone"

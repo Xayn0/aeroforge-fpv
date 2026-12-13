@@ -317,7 +317,7 @@ function Comparator({
           Select at least two drones to see the side-by-side comparison.
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(280px,380px)_1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(280px,380px)_1fr]">
           <div>
             <RadarChart drones={chosen} />
             <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
@@ -449,7 +449,7 @@ export default function HangarView() {
           </p>
         </header>
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {drones.map((d) => (
             <DroneCard
               key={d.id}

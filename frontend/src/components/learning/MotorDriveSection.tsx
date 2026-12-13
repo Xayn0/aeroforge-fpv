@@ -189,7 +189,7 @@ export function MotorDriveSection() {
           side changes the 11-bit number inside a digital DShot packet.
         </p>
       </div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div
           className="rounded-lg border p-3"
           style={{ borderColor: 'rgba(245,158,11,0.3)', background: 'rgba(245,158,11,0.03)' }}

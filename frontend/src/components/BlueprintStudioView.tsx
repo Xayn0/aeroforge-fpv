@@ -357,7 +357,7 @@ function AssemblyGuide({ drone }: { drone: DroneSpec }) {
   );
 
   return (
-    <div className="grid gap-5 p-5 xl:grid-cols-[1fr_360px]">
+    <div className="grid grid-cols-1 gap-5 p-5 xl:grid-cols-[1fr_360px]">
       <div className="min-w-0 space-y-3">
         <div className="card p-4">
           <div className="mb-2 flex items-center justify-between">

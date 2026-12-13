@@ -128,7 +128,7 @@ export function TuningTab({ drone }: { drone: DroneSpec }) {
   };
 
   return (
-    <div className="grid gap-4 p-5 xl:grid-cols-[340px_1fr]">
+    <div className="grid grid-cols-1 gap-4 p-5 xl:grid-cols-[340px_1fr]">
       <div className="space-y-4">
         <Panel
           title="Airframe & power what-if"

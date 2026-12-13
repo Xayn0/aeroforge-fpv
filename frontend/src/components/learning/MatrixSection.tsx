@@ -57,7 +57,7 @@ export function MatrixSection() {
         voltage, so you need <i>lower</i> KV to keep the same RPM — and the same power flows at fewer amps (cooler
         wires, less sag). Click a cell to see the sweet-spot KV.
       </p>
-      <div className="grid gap-4 xl:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
         <div className="overflow-x-auto">
           <table className="w-full border-separate border-spacing-1 text-center text-[12.5px]">
             <thead>

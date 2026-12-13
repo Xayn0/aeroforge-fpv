@@ -106,7 +106,7 @@ export default function BlackboxAnalyzer() {
   const droneName = (id: string) => drones.find((d) => d.id === id)?.name ?? id;
 
   return (
-    <div className="grid gap-4 p-5 xl:grid-cols-[320px_1fr]">
+    <div className="grid grid-cols-1 gap-4 p-5 xl:grid-cols-[320px_1fr]">
       <Panel
         title="Saved flights"
         bodyClassName="p-0"

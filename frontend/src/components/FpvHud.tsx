@@ -253,7 +253,7 @@ function FpvHudInner({ data, style, missionId }: { data: HudData | null; style: 
             </div>
           </div>
           <div
-            className="w-[118px] rounded-lg p-2"
+            className="hidden w-[118px] rounded-lg p-2 sm:block"
             style={{
               background: analog ? 'transparent' : 'rgba(8,11,18,0.55)',
               border: analog ? 'none' : '1px solid rgba(148,163,184,0.2)',
@@ -381,7 +381,7 @@ function FpvHudInner({ data, style, missionId }: { data: HudData | null; style: 
 
       {/* Bottom-center: sticks */}
       {!minimal && (
-        <div className="absolute bottom-[34px] left-1/2 flex -translate-x-1/2 items-end gap-5">
+        <div className="absolute bottom-[34px] left-1/2 hidden -translate-x-1/2 items-end gap-5 sm:flex">
           <StickBox
             x={sticks.l[0]}
             y={sticks.l[1]}
@@ -429,7 +429,7 @@ function FpvHudInner({ data, style, missionId }: { data: HudData | null; style: 
 
       {/* Bottom legend */}
       <div
-        className="absolute bottom-2 left-1/2 flex max-w-[96%] -translate-x-1/2 flex-wrap items-center justify-center gap-x-3 gap-y-0.5 rounded-full px-4 py-1"
+        className="absolute bottom-2 left-1/2 hidden max-w-[96%] -translate-x-1/2 flex-wrap items-center justify-center gap-x-3 gap-y-0.5 rounded-full px-4 py-1 sm:flex"
         style={{ background: 'rgba(8,11,18,0.6)', border: '1px solid rgba(148,163,184,0.18)' }}
       >
         {legend.map((l) => (
