@@ -1,7 +1,6 @@
 """Lap leaderboards, challenge completions and controller profiles."""
-from __future__ import annotations
 
-from typing import Optional
+from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Query
 
@@ -21,8 +20,8 @@ router = APIRouter(prefix="/api", tags=["gameplay"])
 
 @router.get("/laps", response_model=list[LapRecord])
 def laps(
-    env_id: Optional[str] = None,
-    drone_id: Optional[str] = None,
+    env_id: str | None = None,
+    drone_id: str | None = None,
     limit: int = Query(50, ge=1, le=500),
 ) -> list[LapRecord]:
     return db.list_laps(env_id, drone_id, limit)
@@ -36,7 +35,7 @@ def create_lap(req: LapRecordCreate) -> LapRecord:
 
 
 @router.get("/challenges", response_model=list[ChallengeCompletion])
-def challenges(drone_id: Optional[str] = None) -> list[ChallengeCompletion]:
+def challenges(drone_id: str | None = None) -> list[ChallengeCompletion]:
     return db.list_challenges(drone_id)
 
 

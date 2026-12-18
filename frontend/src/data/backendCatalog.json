@@ -1,0 +1,1260 @@
+{
+ "_generated_by": "backend/scripts/export_frontend_data.py - do not edit by hand",
+ "drones": [
+  {
+   "id": "nanobuzz_arduino",
+   "name": "NanoBuzz DIY (concept)",
+   "tagline": "Design concept for an Arduino Nano brushed micro-quad",
+   "category": "diy_arduino",
+   "difficulty": "beginner",
+   "price_usd": 39.0,
+   "auw_g": 68.0,
+   "wheelbase_mm": 110.0,
+   "prop_size_label": "55 mm 2-blade",
+   "visual_accent": "#00a3e0",
+   "physics": {
+    "mass_kg": 0.068,
+    "inertia_diag": [
+     5.4e-05,
+     0.0001041,
+     5.4e-05
+    ],
+    "arm_lx_m": 0.03889,
+    "arm_lz_m": 0.03889,
+    "prop_radius_m": 0.0275,
+    "prop_pitch_in": 1.4,
+    "motor_kv": 13500.0,
+    "motor_kt_thrust": 2.135787417594242e-08,
+    "motor_kq_torque": 9.397464637414664e-11,
+    "motor_omega_idle": 0.0,
+    "motor_omega_max": 3800.07,
+    "motor_tau_s": 0.055,
+    "motor_efficiency": 0.55,
+    "drag_coeffs": [
+     0.06261,
+     0.11895,
+     0.05322
+    ],
+    "angular_drag_coeffs": [
+     0.0004,
+     0.0003,
+     0.0004
+    ],
+    "battery_cells": 1,
+    "battery_capacity_mah": 500.0,
+    "battery_internal_r_ohm": 0.065,
+    "battery_chemistry": "lipo",
+    "controller_arch": "arduino_ymfc",
+    "loop_hz": 250.0,
+    "gyro_noise_dps": 3.8,
+    "gyro_bias_dps": 1.4,
+    "mosfet_deadband": 0.05,
+    "ducted": false,
+    "ground_effect_strength": 1.15,
+    "propwash_sensitivity": 0.5,
+    "camera_tilt_deg": 5.0,
+    "hover_throttle_est": 0.7485,
+    "twr": 1.85,
+    "est_flight_time_min": 5.5,
+    "max_speed_ms": 9.0
+   },
+   "default_pid": {
+    "roll": {
+     "p": 36.0,
+     "i": 45.0,
+     "d": 24.0,
+     "ff": 0.0
+    },
+    "pitch": {
+     "p": 38.0,
+     "i": 48.0,
+     "d": 26.0,
+     "ff": 0.0
+    },
+    "yaw": {
+     "p": 55.0,
+     "i": 40.0,
+     "d": 0.0,
+     "ff": 0.0
+    },
+    "angle_gain": 4.0,
+    "angle_limit_deg": 40.0,
+    "d_lpf_hz": 60.0,
+    "tpa_rate": 0.2,
+    "tpa_breakpoint": 0.75
+   },
+   "default_rates": {
+    "center_dps": [
+     150.0,
+     150.0,
+     120.0
+    ],
+    "max_dps": [
+     420.0,
+     420.0,
+     300.0
+    ],
+    "expo": [
+     0.3,
+     0.3,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "tinywhoop_65",
+   "name": "65 mm TinyWhoop",
+   "tagline": "Representative 1S brushless whoop for indoor flying (Meteor65 class)",
+   "category": "tinywhoop",
+   "difficulty": "beginner",
+   "price_usd": 110.0,
+   "auw_g": 31.0,
+   "wheelbase_mm": 65.0,
+   "prop_size_label": "31 mm tri-blade (ducted)",
+   "visual_accent": "#ff4f9a",
+   "physics": {
+    "mass_kg": 0.031,
+    "inertia_diag": [
+     8e-06,
+     1.53e-05,
+     8e-06
+    ],
+    "arm_lx_m": 0.02298,
+    "arm_lz_m": 0.02298,
+    "prop_radius_m": 0.0155,
+    "prop_pitch_in": 0.9,
+    "motor_kv": 19500.0,
+    "motor_kt_thrust": 1.1289202155606437e-08,
+    "motor_kq_torque": 3.849617935061795e-11,
+    "motor_omega_idle": 531.75,
+    "motor_omega_max": 5317.46,
+    "motor_tau_s": 0.018,
+    "motor_efficiency": 0.66,
+    "drag_coeffs": [
+     0.03645,
+     0.06925,
+     0.03098
+    ],
+    "angular_drag_coeffs": [
+     0.00012,
+     0.0001,
+     0.00012
+    ],
+    "battery_cells": 1,
+    "battery_capacity_mah": 300.0,
+    "battery_internal_r_ohm": 0.09,
+    "battery_chemistry": "lipo",
+    "controller_arch": "betaflight",
+    "loop_hz": 480.0,
+    "gyro_noise_dps": 1.6,
+    "gyro_bias_dps": 0.0,
+    "mosfet_deadband": 0.0,
+    "ducted": true,
+    "ground_effect_strength": 1.35,
+    "propwash_sensitivity": 0.45,
+    "camera_tilt_deg": 15.0,
+    "hover_throttle_est": 0.4311,
+    "twr": 4.2,
+    "est_flight_time_min": 3.8,
+    "max_speed_ms": 13.0
+   },
+   "default_pid": {
+    "roll": {
+     "p": 60.0,
+     "i": 85.0,
+     "d": 50.0,
+     "ff": 90.0
+    },
+    "pitch": {
+     "p": 64.0,
+     "i": 90.0,
+     "d": 55.0,
+     "ff": 95.0
+    },
+    "yaw": {
+     "p": 60.0,
+     "i": 90.0,
+     "d": 0.0,
+     "ff": 90.0
+    },
+    "angle_gain": 5.0,
+    "angle_limit_deg": 55.0,
+    "d_lpf_hz": 90.0,
+    "tpa_rate": 0.4,
+    "tpa_breakpoint": 0.6
+   },
+   "default_rates": {
+    "center_dps": [
+     200.0,
+     200.0,
+     180.0
+    ],
+    "max_dps": [
+     780.0,
+     780.0,
+     600.0
+    ],
+    "expo": [
+     0.45,
+     0.45,
+     0.35
+    ]
+   }
+  },
+  {
+   "id": "cinewhoop_3",
+   "name": "3\" Cinewhoop",
+   "tagline": "Representative 4S ducted HD camera platform (CineLog30 class)",
+   "category": "cinewhoop",
+   "difficulty": "intermediate",
+   "price_usd": 290.0,
+   "auw_g": 255.0,
+   "wheelbase_mm": 127.0,
+   "prop_size_label": "3\" 5-blade (ducted)",
+   "visual_accent": "#f6a609",
+   "physics": {
+    "mass_kg": 0.255,
+    "inertia_diag": [
+     0.0002061,
+     0.0003874,
+     0.0002061
+    ],
+    "arm_lx_m": 0.0449,
+    "arm_lz_m": 0.0449,
+    "prop_radius_m": 0.0381,
+    "prop_pitch_in": 1.8,
+    "motor_kv": 3800.0,
+    "motor_kt_thrust": 1.7466895839700322e-07,
+    "motor_kq_torque": 1.730270701880714e-09,
+    "motor_omega_idle": 414.49,
+    "motor_omega_max": 4144.89,
+    "motor_tau_s": 0.028,
+    "motor_efficiency": 0.7,
+    "drag_coeffs": [
+     0.12246,
+     0.23267,
+     0.10409
+    ],
+    "angular_drag_coeffs": [
+     0.0008,
+     0.0006,
+     0.0008
+    ],
+    "battery_cells": 4,
+    "battery_capacity_mah": 850.0,
+    "battery_internal_r_ohm": 0.06,
+    "battery_chemistry": "lipo",
+    "controller_arch": "betaflight",
+    "loop_hz": 480.0,
+    "gyro_noise_dps": 1.4,
+    "gyro_bias_dps": 0.0,
+    "mosfet_deadband": 0.0,
+    "ducted": true,
+    "ground_effect_strength": 1.2,
+    "propwash_sensitivity": 0.65,
+    "camera_tilt_deg": 10.0,
+    "hover_throttle_est": 0.396,
+    "twr": 4.8,
+    "est_flight_time_min": 5.0,
+    "max_speed_ms": 24.0
+   },
+   "default_pid": {
+    "roll": {
+     "p": 52.0,
+     "i": 95.0,
+     "d": 46.0,
+     "ff": 80.0
+    },
+    "pitch": {
+     "p": 56.0,
+     "i": 100.0,
+     "d": 50.0,
+     "ff": 85.0
+    },
+    "yaw": {
+     "p": 50.0,
+     "i": 90.0,
+     "d": 0.0,
+     "ff": 80.0
+    },
+    "angle_gain": 5.5,
+    "angle_limit_deg": 50.0,
+    "d_lpf_hz": 100.0,
+    "tpa_rate": 0.45,
+    "tpa_breakpoint": 0.55
+   },
+   "default_rates": {
+    "center_dps": [
+     170.0,
+     170.0,
+     150.0
+    ],
+    "max_dps": [
+     560.0,
+     560.0,
+     420.0
+    ],
+    "expo": [
+     0.35,
+     0.35,
+     0.3
+    ]
+   }
+  },
+  {
+   "id": "toothpick_35",
+   "name": "3.5\" Toothpick",
+   "tagline": "Representative sub-250 g 4S freestyle build (Crux35 class)",
+   "category": "toothpick",
+   "difficulty": "intermediate",
+   "price_usd": 185.0,
+   "auw_g": 178.0,
+   "wheelbase_mm": 150.0,
+   "prop_size_label": "3.5\" tri-blade",
+   "visual_accent": "#7bd389",
+   "physics": {
+    "mass_kg": 0.178,
+    "inertia_diag": [
+     0.0002263,
+     0.0004305,
+     0.0002263
+    ],
+    "arm_lx_m": 0.05303,
+    "arm_lz_m": 0.05303,
+    "prop_radius_m": 0.04445,
+    "prop_pitch_in": 2.0,
+    "motor_kv": 3500.0,
+    "motor_kt_thrust": 1.9817195361994802e-07,
+    "motor_kq_torque": 1.761748667681338e-09,
+    "motor_omega_idle": 406.4,
+    "motor_omega_max": 4063.96,
+    "motor_tau_s": 0.022,
+    "motor_efficiency": 0.74,
+    "drag_coeffs": [
+     0.07599,
+     0.14437,
+     0.06459
+    ],
+    "angular_drag_coeffs": [
+     0.0005,
+     0.0004,
+     0.0005
+    ],
+    "battery_cells": 4,
+    "battery_capacity_mah": 650.0,
+    "battery_internal_r_ohm": 0.075,
+    "battery_chemistry": "lipo",
+    "controller_arch": "betaflight",
+    "loop_hz": 480.0,
+    "gyro_noise_dps": 1.3,
+    "gyro_bias_dps": 0.0,
+    "mosfet_deadband": 0.0,
+    "ducted": false,
+    "ground_effect_strength": 1.0,
+    "propwash_sensitivity": 0.4,
+    "camera_tilt_deg": 25.0,
+    "hover_throttle_est": 0.2946,
+    "twr": 7.5,
+    "est_flight_time_min": 5.5,
+    "max_speed_ms": 33.0
+   },
+   "default_pid": {
+    "roll": {
+     "p": 45.0,
+     "i": 80.0,
+     "d": 38.0,
+     "ff": 110.0
+    },
+    "pitch": {
+     "p": 48.0,
+     "i": 84.0,
+     "d": 42.0,
+     "ff": 115.0
+    },
+    "yaw": {
+     "p": 45.0,
+     "i": 80.0,
+     "d": 0.0,
+     "ff": 110.0
+    },
+    "angle_gain": 5.0,
+    "angle_limit_deg": 55.0,
+    "d_lpf_hz": 110.0,
+    "tpa_rate": 0.4,
+    "tpa_breakpoint": 0.6
+   },
+   "default_rates": {
+    "center_dps": [
+     200.0,
+     200.0,
+     180.0
+    ],
+    "max_dps": [
+     720.0,
+     720.0,
+     560.0
+    ],
+    "expo": [
+     0.5,
+     0.5,
+     0.4
+    ]
+   }
+  },
+  {
+   "id": "freestyle_5",
+   "name": "5\" Freestyle",
+   "tagline": "Representative 6S 5-inch freestyle quad (Apex / Nazgul class)",
+   "category": "freestyle",
+   "difficulty": "advanced",
+   "price_usd": 385.0,
+   "auw_g": 645.0,
+   "wheelbase_mm": 225.0,
+   "prop_size_label": "5.1x4.3x3 tri-blade",
+   "visual_accent": "#ff3b30",
+   "physics": {
+    "mass_kg": 0.645,
+    "inertia_diag": [
+     0.0018153,
+     0.0034482,
+     0.0018153
+    ],
+    "arm_lx_m": 0.07955,
+    "arm_lz_m": 0.07955,
+    "prop_radius_m": 0.06477,
+    "prop_pitch_in": 4.3,
+    "motor_kv": 1950.0,
+    "motor_kt_thrust": 1.2210507959341308e-06,
+    "motor_kq_torque": 1.581749201053073e-08,
+    "motor_omega_idle": 444.61,
+    "motor_omega_max": 3705.07,
+    "motor_tau_s": 0.026,
+    "motor_efficiency": 0.78,
+    "drag_coeffs": [
+     0.25109,
+     0.47706,
+     0.21342
+    ],
+    "angular_drag_coeffs": [
+     0.002,
+     0.001,
+     0.002
+    ],
+    "battery_cells": 6,
+    "battery_capacity_mah": 1300.0,
+    "battery_internal_r_ohm": 0.045,
+    "battery_chemistry": "lipo",
+    "controller_arch": "betaflight",
+    "loop_hz": 480.0,
+    "gyro_noise_dps": 1.0,
+    "gyro_bias_dps": 0.0,
+    "mosfet_deadband": 0.0,
+    "ducted": false,
+    "ground_effect_strength": 1.0,
+    "propwash_sensitivity": 0.35,
+    "camera_tilt_deg": 30.0,
+    "hover_throttle_est": 0.2127,
+    "twr": 10.6,
+    "est_flight_time_min": 4.2,
+    "max_speed_ms": 42.0
+   },
+   "default_pid": {
+    "roll": {
+     "p": 45.0,
+     "i": 80.0,
+     "d": 40.0,
+     "ff": 120.0
+    },
+    "pitch": {
+     "p": 47.0,
+     "i": 84.0,
+     "d": 46.0,
+     "ff": 125.0
+    },
+    "yaw": {
+     "p": 45.0,
+     "i": 80.0,
+     "d": 0.0,
+     "ff": 120.0
+    },
+    "angle_gain": 5.0,
+    "angle_limit_deg": 60.0,
+    "d_lpf_hz": 120.0,
+    "tpa_rate": 0.65,
+    "tpa_breakpoint": 0.35
+   },
+   "default_rates": {
+    "center_dps": [
+     220.0,
+     220.0,
+     200.0
+    ],
+    "max_dps": [
+     820.0,
+     820.0,
+     640.0
+    ],
+    "expo": [
+     0.55,
+     0.55,
+     0.45
+    ]
+   }
+  },
+  {
+   "id": "longrange_7",
+   "name": "7\" Long Range",
+   "tagline": "Representative 6S Li-Ion long-range cruiser (Chimera7 class)",
+   "category": "longrange",
+   "difficulty": "advanced",
+   "price_usd": 525.0,
+   "auw_g": 1160.0,
+   "wheelbase_mm": 315.0,
+   "prop_size_label": "7x3.5x3 tri-blade",
+   "visual_accent": "#4f7cff",
+   "physics": {
+    "mass_kg": 1.16,
+    "inertia_diag": [
+     0.0063993,
+     0.0114986,
+     0.0057676
+    ],
+    "arm_lx_m": 0.10539,
+    "arm_lz_m": 0.11705,
+    "prop_radius_m": 0.0889,
+    "prop_pitch_in": 3.5,
+    "motor_kv": 1300.0,
+    "motor_kt_thrust": 2.51711129411959e-06,
+    "motor_kq_torque": 4.475423880944631e-08,
+    "motor_omega_idle": 247.0,
+    "motor_omega_max": 2470.05,
+    "motor_tau_s": 0.042,
+    "motor_efficiency": 0.82,
+    "drag_coeffs": [
+     0.33787,
+     0.64196,
+     0.28719
+    ],
+    "angular_drag_coeffs": [
+     0.006,
+     0.004,
+     0.006
+    ],
+    "battery_cells": 6,
+    "battery_capacity_mah": 4000.0,
+    "battery_internal_r_ohm": 0.11,
+    "battery_chemistry": "liion",
+    "controller_arch": "betaflight",
+    "loop_hz": 480.0,
+    "gyro_noise_dps": 0.9,
+    "gyro_bias_dps": 0.0,
+    "mosfet_deadband": 0.0,
+    "ducted": false,
+    "ground_effect_strength": 1.0,
+    "propwash_sensitivity": 0.5,
+    "camera_tilt_deg": 18.0,
+    "hover_throttle_est": 0.367,
+    "twr": 5.4,
+    "est_flight_time_min": 16.0,
+    "max_speed_ms": 34.0
+   },
+   "default_pid": {
+    "roll": {
+     "p": 40.0,
+     "i": 75.0,
+     "d": 36.0,
+     "ff": 100.0
+    },
+    "pitch": {
+     "p": 44.0,
+     "i": 80.0,
+     "d": 40.0,
+     "ff": 105.0
+    },
+    "yaw": {
+     "p": 40.0,
+     "i": 75.0,
+     "d": 0.0,
+     "ff": 100.0
+    },
+    "angle_gain": 4.5,
+    "angle_limit_deg": 50.0,
+    "d_lpf_hz": 90.0,
+    "tpa_rate": 0.4,
+    "tpa_breakpoint": 0.5
+   },
+   "default_rates": {
+    "center_dps": [
+     180.0,
+     180.0,
+     150.0
+    ],
+    "max_dps": [
+     600.0,
+     600.0,
+     450.0
+    ],
+    "expo": [
+     0.45,
+     0.45,
+     0.35
+    ]
+   }
+  }
+ ],
+ "environments": [
+  {
+   "id": "bando_park",
+   "name": "Bando & Tech-Park Arena",
+   "subtitle": "Sunlit concrete industrial playground with dive tower, shipping containers, and 10 race gates",
+   "indoor": false,
+   "recommended_drones": [
+    "freestyle_5",
+    "toothpick_35",
+    "cinewhoop_3",
+    "longrange_7"
+   ],
+   "spawn_position": [
+    0.0,
+    0.16,
+    22.0
+   ],
+   "spawn_yaw_rad": 0.0,
+   "default_wind_ms": [
+    1.4,
+    0.0,
+    -0.6
+   ],
+   "ceiling_y": null,
+   "colliders": [
+    {
+     "name": "Concrete Dive Tower",
+     "center": [
+      0.0,
+      7.5,
+      -28.0
+     ],
+     "half_extents": [
+      3.0,
+      7.5,
+      3.0
+     ]
+    },
+    {
+     "name": "Shipping Container West",
+     "center": [
+      -14.0,
+      1.45,
+      4.0
+     ],
+     "half_extents": [
+      1.5,
+      1.45,
+      4.5
+     ]
+    },
+    {
+     "name": "Shipping Container East Low",
+     "center": [
+      15.0,
+      1.45,
+      -6.0
+     ],
+     "half_extents": [
+      1.5,
+      1.45,
+      4.5
+     ]
+    },
+    {
+     "name": "Shipping Container East High",
+     "center": [
+      15.0,
+      4.35,
+      -6.0
+     ],
+     "half_extents": [
+      1.5,
+      1.45,
+      4.5
+     ]
+    },
+    {
+     "name": "Warehouse Wall West",
+     "center": [
+      -26.0,
+      3.5,
+      -18.0
+     ],
+     "half_extents": [
+      0.6,
+      3.5,
+      10.0
+     ]
+    },
+    {
+     "name": "Warehouse Wall East",
+     "center": [
+      26.0,
+      3.5,
+      12.0
+     ],
+     "half_extents": [
+      0.6,
+      3.5,
+      10.0
+     ]
+    },
+    {
+     "name": "Launchpad Platform",
+     "center": [
+      0.0,
+      0.06,
+      22.0
+     ],
+     "half_extents": [
+      1.8,
+      0.06,
+      1.8
+     ]
+    }
+   ],
+   "gates": [
+    {
+     "index": 0,
+     "position": [
+      0.0,
+      2.8,
+      12.0
+     ],
+     "yaw_rad": 0.0,
+     "radius_m": 2.2
+    },
+    {
+     "index": 1,
+     "position": [
+      -6.0,
+      3.2,
+      4.0
+     ],
+     "yaw_rad": 0.45,
+     "radius_m": 2.2
+    },
+    {
+     "index": 2,
+     "position": [
+      -14.0,
+      5.2,
+      4.0
+     ],
+     "yaw_rad": 1.57,
+     "radius_m": 2.2
+    },
+    {
+     "index": 3,
+     "position": [
+      -10.0,
+      3.5,
+      -10.0
+     ],
+     "yaw_rad": -0.5,
+     "radius_m": 2.2
+    },
+    {
+     "index": 4,
+     "position": [
+      0.0,
+      11.5,
+      -20.0
+     ],
+     "yaw_rad": 0.0,
+     "radius_m": 2.4
+    },
+    {
+     "index": 5,
+     "position": [
+      0.0,
+      3.2,
+      -36.0
+     ],
+     "yaw_rad": 3.14159,
+     "radius_m": 2.4
+    },
+    {
+     "index": 6,
+     "position": [
+      12.0,
+      3.2,
+      -22.0
+     ],
+     "yaw_rad": 2.6,
+     "radius_m": 2.2
+    },
+    {
+     "index": 7,
+     "position": [
+      15.0,
+      7.8,
+      -6.0
+     ],
+     "yaw_rad": 3.14159,
+     "radius_m": 2.2
+    },
+    {
+     "index": 8,
+     "position": [
+      10.0,
+      2.8,
+      10.0
+     ],
+     "yaw_rad": 2.5,
+     "radius_m": 2.2
+    },
+    {
+     "index": 9,
+     "position": [
+      0.0,
+      2.8,
+      17.0
+     ],
+     "yaw_rad": 0.0,
+     "radius_m": 2.2
+    }
+   ],
+   "medal_times_s": {
+    "bronze": 45.0,
+    "silver": 34.0,
+    "gold": 26.0,
+    "ace": 20.5
+   }
+  },
+  {
+   "id": "maker_loft",
+   "name": "Maker Loft & Garage",
+   "subtitle": "Indoor micro-drone & Arduino workbench circuit with precision hoops, shelves, and zero wind",
+   "indoor": true,
+   "recommended_drones": [
+    "nanobuzz_arduino",
+    "tinywhoop_65",
+    "cinewhoop_3"
+   ],
+   "spawn_position": [
+    0.0,
+    0.12,
+    12.0
+   ],
+   "spawn_yaw_rad": 0.0,
+   "default_wind_ms": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ceiling_y": 7.5,
+   "colliders": [
+    {
+     "name": "Soldering Workbench",
+     "center": [
+      -9.5,
+      0.48,
+      4.0
+     ],
+     "half_extents": [
+      2.8,
+      0.48,
+      1.1
+     ]
+    },
+    {
+     "name": "Parts Shelving West",
+     "center": [
+      -12.5,
+      1.8,
+      -6.0
+     ],
+     "half_extents": [
+      0.9,
+      1.8,
+      3.6
+     ]
+    },
+    {
+     "name": "Parts Shelving East",
+     "center": [
+      12.0,
+      1.8,
+      -4.0
+     ],
+     "half_extents": [
+      0.9,
+      1.8,
+      4.0
+     ]
+    },
+    {
+     "name": "Support Pillar West",
+     "center": [
+      -4.5,
+      3.75,
+      -2.0
+     ],
+     "half_extents": [
+      0.45,
+      3.75,
+      0.45
+     ]
+    },
+    {
+     "name": "Support Pillar East",
+     "center": [
+      4.5,
+      3.75,
+      -2.0
+     ],
+     "half_extents": [
+      0.45,
+      3.75,
+      0.45
+     ]
+    },
+    {
+     "name": "Assembly Desk East",
+     "center": [
+      8.5,
+      0.42,
+      7.0
+     ],
+     "half_extents": [
+      2.2,
+      0.42,
+      1.2
+     ]
+    },
+    {
+     "name": "Launchpad Mat",
+     "center": [
+      0.0,
+      0.03,
+      12.0
+     ],
+     "half_extents": [
+      1.2,
+      0.03,
+      1.2
+     ]
+    },
+    {
+     "name": "Loft Wall North",
+     "center": [
+      0.0,
+      3.75,
+      -18.5
+     ],
+     "half_extents": [
+      17.0,
+      3.75,
+      0.5
+     ]
+    },
+    {
+     "name": "Loft Wall South",
+     "center": [
+      0.0,
+      3.75,
+      18.5
+     ],
+     "half_extents": [
+      17.0,
+      3.75,
+      0.5
+     ]
+    },
+    {
+     "name": "Loft Wall West",
+     "center": [
+      -16.5,
+      3.75,
+      0.0
+     ],
+     "half_extents": [
+      0.5,
+      3.75,
+      18.5
+     ]
+    },
+    {
+     "name": "Loft Wall East",
+     "center": [
+      16.5,
+      3.75,
+      0.0
+     ],
+     "half_extents": [
+      0.5,
+      3.75,
+      18.5
+     ]
+    }
+   ],
+   "gates": [
+    {
+     "index": 0,
+     "position": [
+      0.0,
+      1.8,
+      6.0
+     ],
+     "yaw_rad": 0.0,
+     "radius_m": 1.2
+    },
+    {
+     "index": 1,
+     "position": [
+      -7.5,
+      1.9,
+      4.0
+     ],
+     "yaw_rad": 0.9,
+     "radius_m": 1.2
+    },
+    {
+     "index": 2,
+     "position": [
+      -8.5,
+      2.5,
+      -5.0
+     ],
+     "yaw_rad": 0.2,
+     "radius_m": 1.2
+    },
+    {
+     "index": 3,
+     "position": [
+      -1.5,
+      4.0,
+      -11.0
+     ],
+     "yaw_rad": -1.3,
+     "radius_m": 1.2
+    },
+    {
+     "index": 4,
+     "position": [
+      6.5,
+      2.8,
+      -10.0
+     ],
+     "yaw_rad": -2.2,
+     "radius_m": 1.2
+    },
+    {
+     "index": 5,
+     "position": [
+      8.2,
+      2.2,
+      0.0
+     ],
+     "yaw_rad": 3.14159,
+     "radius_m": 1.2
+    },
+    {
+     "index": 6,
+     "position": [
+      8.2,
+      2.0,
+      7.0
+     ],
+     "yaw_rad": 2.7,
+     "radius_m": 1.2
+    },
+    {
+     "index": 7,
+     "position": [
+      0.0,
+      1.8,
+      9.0
+     ],
+     "yaw_rad": 1.57,
+     "radius_m": 1.2
+    }
+   ],
+   "medal_times_s": {
+    "bronze": 42.0,
+    "silver": 31.0,
+    "gold": 23.0,
+    "ace": 17.5
+   }
+  },
+  {
+   "id": "alpine_ridge",
+   "name": "Alpine Ridge & Wind Valley",
+   "subtitle": "High-altitude mountain ridge with cliff-dive gates, radio tower, and ridge wind shear",
+   "indoor": false,
+   "recommended_drones": [
+    "longrange_7",
+    "freestyle_5",
+    "toothpick_35"
+   ],
+   "spawn_position": [
+    0.0,
+    2.16,
+    45.0
+   ],
+   "spawn_yaw_rad": 0.0,
+   "default_wind_ms": [
+    3.2,
+    0.2,
+    -1.5
+   ],
+   "ceiling_y": null,
+   "colliders": [
+    {
+     "name": "Alpine Helipad",
+     "center": [
+      0.0,
+      1.96,
+      45.0
+     ],
+     "half_extents": [
+      2.6,
+      0.14,
+      2.6
+     ]
+    },
+    {
+     "name": "Cliff Observation Deck",
+     "center": [
+      0.0,
+      14.5,
+      -52.0
+     ],
+     "half_extents": [
+      4.0,
+      0.4,
+      3.0
+     ]
+    },
+    {
+     "name": "Radio Relay Tower",
+     "center": [
+      42.0,
+      26.0,
+      -40.0
+     ],
+     "half_extents": [
+      1.4,
+      8.0,
+      1.4
+     ]
+    }
+   ],
+   "gates": [
+    {
+     "index": 0,
+     "position": [
+      0.0,
+      8.5,
+      25.0
+     ],
+     "yaw_rad": 0.0,
+     "radius_m": 3.2
+    },
+    {
+     "index": 1,
+     "position": [
+      -18.0,
+      12.0,
+      5.0
+     ],
+     "yaw_rad": 0.5,
+     "radius_m": 3.2
+    },
+    {
+     "index": 2,
+     "position": [
+      -22.0,
+      15.0,
+      -25.0
+     ],
+     "yaw_rad": -0.3,
+     "radius_m": 3.2
+    },
+    {
+     "index": 3,
+     "position": [
+      0.0,
+      20.5,
+      -52.0
+     ],
+     "yaw_rad": -1.4,
+     "radius_m": 3.2
+    },
+    {
+     "index": 4,
+     "position": [
+      32.0,
+      36.5,
+      -44.0
+     ],
+     "yaw_rad": -1.8,
+     "radius_m": 3.2
+    },
+    {
+     "index": 5,
+     "position": [
+      48.0,
+      26.5,
+      -24.0
+     ],
+     "yaw_rad": -2.8,
+     "radius_m": 3.2
+    },
+    {
+     "index": 6,
+     "position": [
+      34.0,
+      14.0,
+      4.0
+     ],
+     "yaw_rad": 2.8,
+     "radius_m": 3.2
+    },
+    {
+     "index": 7,
+     "position": [
+      16.0,
+      9.0,
+      22.0
+     ],
+     "yaw_rad": 2.4,
+     "radius_m": 3.2
+    },
+    {
+     "index": 8,
+     "position": [
+      6.0,
+      7.5,
+      34.0
+     ],
+     "yaw_rad": 1.9,
+     "radius_m": 3.2
+    },
+    {
+     "index": 9,
+     "position": [
+      0.0,
+      7.0,
+      38.0
+     ],
+     "yaw_rad": 0.0,
+     "radius_m": 3.2
+    }
+   ],
+   "medal_times_s": {
+    "bronze": 55.0,
+    "silver": 42.0,
+    "gold": 32.0,
+    "ace": 25.0
+   }
+  }
+ ]
+}

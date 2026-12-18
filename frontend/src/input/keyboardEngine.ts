@@ -148,12 +148,7 @@ export class KeyboardEngine {
     );
   }
 
-  public update(
-    dt: number,
-    hoverThrottle: number,
-    armed: boolean,
-    flightMode: FlightMode,
-  ): KeyboardSnapshot {
+  public update(dt: number, hoverThrottle: number, armed: boolean, flightMode: FlightMode): KeyboardSnapshot {
     const safeDt = clamp(dt, 0, 0.1);
     const hover = clamp(hoverThrottle, 0.08, 0.92);
 
@@ -180,8 +175,7 @@ export class KeyboardEngine {
       }
     }
 
-    const yawTarget =
-      (this.keysDown.has('KeyD') ? 1 : 0) - (this.keysDown.has('KeyA') ? 1 : 0);
+    const yawTarget = (this.keysDown.has('KeyD') ? 1 : 0) - (this.keysDown.has('KeyA') ? 1 : 0);
     const pitchTarget =
       (this.keysDown.has('ArrowUp') || this.keysDown.has('KeyI') ? 1 : 0) -
       (this.keysDown.has('ArrowDown') || this.keysDown.has('KeyK') ? 1 : 0);
@@ -192,24 +186,9 @@ export class KeyboardEngine {
     // Smooth keyboard ramp-in & snappy recentering for controllable FPV flying
     const rampInRate = 4.5;
     const recenterRate = 8.5;
-    this.rollSmooth = approach(
-      this.rollSmooth,
-      rollTarget,
-      rollTarget === 0 ? recenterRate : rampInRate,
-      safeDt,
-    );
-    this.pitchSmooth = approach(
-      this.pitchSmooth,
-      pitchTarget,
-      pitchTarget === 0 ? recenterRate : rampInRate,
-      safeDt,
-    );
-    this.yawSmooth = approach(
-      this.yawSmooth,
-      yawTarget,
-      yawTarget === 0 ? recenterRate : rampInRate,
-      safeDt,
-    );
+    this.rollSmooth = approach(this.rollSmooth, rollTarget, rollTarget === 0 ? recenterRate : rampInRate, safeDt);
+    this.pitchSmooth = approach(this.pitchSmooth, pitchTarget, pitchTarget === 0 ? recenterRate : rampInRate, safeDt);
+    this.yawSmooth = approach(this.yawSmooth, yawTarget, yawTarget === 0 ? recenterRate : rampInRate, safeDt);
 
     const events = this.queuedEvents;
     this.queuedEvents = [];

@@ -1,6 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Circle, RotateCcw, Save, Square, Trash2, X } from 'lucide-react';
-import type { CameraMode, CustomPreset, DroneSpec, FlightMode, PIDConfig, RatesConfig, ThrottleMode } from '../types/drone';
+import type {
+  CameraMode,
+  CustomPreset,
+  DroneSpec,
+  FlightMode,
+  PIDConfig,
+  RatesConfig,
+  ThrottleMode,
+} from '../types/drone';
 import { createPreset, deletePreset, fetchPresets } from '../api/client';
 import { ACADEMY_MISSIONS } from '../sim/gameManager';
 import type { GameMode } from '../sim/gameManager';
@@ -81,7 +89,9 @@ export default function QuickTuneDrawer(p: QuickTuneProps) {
   };
 
   const savePreset = async () => {
-    const name = presetName.trim() || `${drone.name.split(' ')[0]} tune ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+    const name =
+      presetName.trim() ||
+      `${drone.name.split(' ')[0]} tune ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
     try {
       await createPreset({ drone_id: drone.id, name, pid, rates, camera_tilt_deg: p.cameraTilt });
       setPresetName('');
@@ -142,7 +152,12 @@ export default function QuickTuneDrawer(p: QuickTuneProps) {
             ]}
           />
           {p.gameMode === 'academy' && (
-            <select className="w-full" value={p.missionId} onChange={(e) => p.onMission(e.target.value)} aria-label="Academy mission">
+            <select
+              className="w-full"
+              value={p.missionId}
+              onChange={(e) => p.onMission(e.target.value)}
+              aria-label="Academy mission"
+            >
               {ACADEMY_MISSIONS.map((m) => (
                 <option key={m.id} value={m.id}>
                   {m.index}. {m.title}
@@ -150,7 +165,11 @@ export default function QuickTuneDrawer(p: QuickTuneProps) {
               ))}
             </select>
           )}
-          {p.gameMode === 'time_trial' && <p className="text-[11.5px] text-[#94a3b8]">Fly through gate 0 to start the clock, then follow the highlighted gates to the finish.</p>}
+          {p.gameMode === 'time_trial' && (
+            <p className="text-[11.5px] text-[#94a3b8]">
+              Fly through gate 0 to start the clock, then follow the highlighted gates to the finish.
+            </p>
+          )}
         </Section>
 
         <Section title="Control & camera">
@@ -161,9 +180,21 @@ export default function QuickTuneDrawer(p: QuickTuneProps) {
               value={p.throttleMode}
               onChange={p.onThrottleMode}
               options={[
-                { value: 'smart_hover' as ThrottleMode, label: 'Smart Hover', title: 'Spring-centred stick = hover throttle' },
-                { value: 'trigger_assist' as ThrottleMode, label: 'Trigger Assist', title: 'R2 throttle, L2 hover assist' },
-                { value: 'raw_mode2' as ThrottleMode, label: 'Raw Mode 2', title: 'Full-range stick like a real radio' },
+                {
+                  value: 'smart_hover' as ThrottleMode,
+                  label: 'Smart Hover',
+                  title: 'Spring-centred stick = hover throttle',
+                },
+                {
+                  value: 'trigger_assist' as ThrottleMode,
+                  label: 'Trigger Assist',
+                  title: 'R2 throttle, L2 hover assist',
+                },
+                {
+                  value: 'raw_mode2' as ThrottleMode,
+                  label: 'Raw Mode 2',
+                  title: 'Full-range stick like a real radio',
+                },
               ]}
             />
           </div>
@@ -194,8 +225,25 @@ export default function QuickTuneDrawer(p: QuickTuneProps) {
               ]}
             />
           </div>
-          <SliderRow label="Camera tilt" unit="°" value={p.cameraTilt} min={0} max={60} step={1} onChange={p.onCameraTilt} />
-          <SliderRow label="Wind speed" unit=" m/s" digits={1} value={p.windMs} min={0} max={14} step={0.5} onChange={p.onWind} />
+          <SliderRow
+            label="Camera tilt"
+            unit="°"
+            value={p.cameraTilt}
+            min={0}
+            max={60}
+            step={1}
+            onChange={p.onCameraTilt}
+          />
+          <SliderRow
+            label="Wind speed"
+            unit=" m/s"
+            digits={1}
+            value={p.windMs}
+            min={0}
+            max={14}
+            step={0.5}
+            onChange={p.onWind}
+          />
         </Section>
 
         <Section title="PID (live)">
@@ -216,9 +264,33 @@ export default function QuickTuneDrawer(p: QuickTuneProps) {
         </Section>
 
         <Section title={`Rates · ${axis}`}>
-          <SliderRow label="Center rate" unit="°/s" value={rates.center_dps[k]} min={20} max={400} step={5} onChange={(v) => setRate('center_dps', v)} />
-          <SliderRow label="Max rate" unit="°/s" value={rates.max_dps[k]} min={100} max={1000} step={10} onChange={(v) => setRate('max_dps', v)} />
-          <SliderRow label="Expo" digits={2} value={rates.expo[k]} min={0} max={0.9} step={0.01} onChange={(v) => setRate('expo', v)} />
+          <SliderRow
+            label="Center rate"
+            unit="°/s"
+            value={rates.center_dps[k]}
+            min={20}
+            max={400}
+            step={5}
+            onChange={(v) => setRate('center_dps', v)}
+          />
+          <SliderRow
+            label="Max rate"
+            unit="°/s"
+            value={rates.max_dps[k]}
+            min={100}
+            max={1000}
+            step={10}
+            onChange={(v) => setRate('max_dps', v)}
+          />
+          <SliderRow
+            label="Expo"
+            digits={2}
+            value={rates.expo[k]}
+            min={0}
+            max={0.9}
+            step={0.01}
+            onChange={(v) => setRate('expo', v)}
+          />
         </Section>
 
         <Section title="Solver & recording">
@@ -234,40 +306,68 @@ export default function QuickTuneDrawer(p: QuickTuneProps) {
           {p.solver === 'python' && !p.backendOnline && (
             <p className="text-[11.5px] text-[#fbbf24]">Backend offline — using Local RK4 until it comes back.</p>
           )}
-          <button type="button" className={`btn w-full ${p.recording ? 'btn-danger' : ''}`} onClick={p.onToggleRecord} disabled={!p.backendOnline || p.solver !== 'python'}>
+          <button
+            type="button"
+            className={`btn w-full ${p.recording ? 'btn-danger' : ''}`}
+            onClick={p.onToggleRecord}
+            disabled={!p.backendOnline || p.solver !== 'python'}
+          >
             {p.recording ? <Square size={13} /> : <Circle size={13} className="text-[#f43f5e]" />}
             {p.recording ? `Stop recording · ${p.recordSamples}` : 'Start blackbox recording'}
           </button>
           {(!p.backendOnline || p.solver !== 'python') && (
-            <p className="text-[11.5px] text-[#64748b]">Blackbox logging runs on the Python solver and saves to SQLite.</p>
+            <p className="text-[11.5px] text-[#64748b]">
+              Blackbox logging runs on the Python solver and saves to SQLite.
+            </p>
           )}
         </Section>
 
         <Section title="Presets (SQLite)">
           <div className="flex gap-2">
-            <input type="text" className="min-w-0 flex-1" placeholder="Preset name" value={presetName} onChange={(e) => setPresetName(e.target.value)} />
+            <input
+              type="text"
+              className="min-w-0 flex-1"
+              placeholder="Preset name"
+              value={presetName}
+              onChange={(e) => setPresetName(e.target.value)}
+            />
             <button type="button" className="btn btn-primary" onClick={savePreset}>
               <Save size={13} />
               Save
             </button>
           </div>
-          {!presetsOk && <p className="text-[11.5px] text-[#fbbf24]">Presets need the backend — currently unreachable.</p>}
+          {!presetsOk && (
+            <p className="text-[11.5px] text-[#fbbf24]">Presets need the backend — currently unreachable.</p>
+          )}
           <ul className="space-y-1">
             {presets.map((pr) => (
-              <li key={pr.id} className="flex items-center gap-2 rounded-md border px-2 py-1.5" style={{ borderColor: COLORS.line }}>
+              <li
+                key={pr.id}
+                className="flex items-center gap-2 rounded-md border px-2 py-1.5"
+                style={{ borderColor: COLORS.line }}
+              >
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[12.5px] font-medium text-[#f1f5f9]">{pr.name}</div>
                   <div className="num mono text-[10.5px] text-[#64748b]">
                     P{pr.pid.roll.p} I{pr.pid.roll.i} D{pr.pid.roll.d}
                   </div>
                 </div>
-                <button type="button" className="btn btn-sm" onClick={() => loadPreset(pr)}>Load</button>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => void removePreset(pr.id)} aria-label="Delete preset">
+                <button type="button" className="btn btn-sm" onClick={() => loadPreset(pr)}>
+                  Load
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => void removePreset(pr.id)}
+                  aria-label="Delete preset"
+                >
                   <Trash2 size={12} />
                 </button>
               </li>
             ))}
-            {presetsOk && presets.length === 0 && <li className="text-[11.5px] text-[#64748b]">No saved presets for this drone yet.</li>}
+            {presetsOk && presets.length === 0 && (
+              <li className="text-[11.5px] text-[#64748b]">No saved presets for this drone yet.</li>
+            )}
           </ul>
         </Section>
       </div>

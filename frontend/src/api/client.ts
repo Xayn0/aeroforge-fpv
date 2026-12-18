@@ -374,11 +374,7 @@ export class SimWebSocketClient {
     this.sendRaw({ type: 'pause', paused });
   }
 
-  public sendReset(opts?: {
-    position?: [number, number, number];
-    yaw_rad?: number;
-    fresh_battery?: boolean;
-  }): void {
+  public sendReset(opts?: { position?: [number, number, number]; yaw_rad?: number; fresh_battery?: boolean }): void {
     this.sendRaw({
       type: 'reset',
       ...(opts ?? {}),
@@ -448,10 +444,7 @@ export class SimWebSocketClient {
           return;
         }
         if (msg.type === 'state' && msg.state) {
-          const rttMs =
-            typeof msg.echo_ts_ms === 'number'
-              ? Math.max(0, performance.now() - msg.echo_ts_ms)
-              : 0;
+          const rttMs = typeof msg.echo_ts_ms === 'number' ? Math.max(0, performance.now() - msg.echo_ts_ms) : 0;
           const recording = msg.recording
             ? { active: Boolean(msg.recording.active), sample_count: Number(msg.recording.sample_count || 0) }
             : { active: false, sample_count: 0 };

@@ -5,6 +5,7 @@ journaling, JSON columns for nested Pydantic models. The database path defaults 
 ``backend/drones.db`` and can be overridden with ``AEROFORGE_DB_PATH`` (used by pytest
 to get an isolated database per run).
 """
+
 from __future__ import annotations
 
 import json
@@ -13,9 +14,8 @@ import os
 import sqlite3
 import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
 
 from app.analysis.blackbox import analyze_blackbox
 from app.models import (
@@ -39,8 +39,8 @@ from app.models import (
 DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "drones.db"
 
 _lock = threading.RLock()
-_conn: Optional[sqlite3.Connection] = None
-_conn_path: Optional[str] = None
+_conn: sqlite3.Connection | None = None
+_conn_path: str | None = None
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (
@@ -112,7 +112,7 @@ CREATE INDEX IF NOT EXISTS idx_blackbox_created ON blackbox_sessions(created_at)
 
 
 def _now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    return datetime.now(UTC).isoformat(timespec="milliseconds")
 
 
 def _new_id(prefix: str) -> str:
@@ -123,7 +123,7 @@ def get_db_path() -> str:
     return os.environ.get("AEROFORGE_DB_PATH") or str(DEFAULT_DB_PATH)
 
 
-def init_db(path: Optional[str] = None) -> str:
+def init_db(path: str | None = None) -> str:
     """Open (or re-open) the database, create tables and seed defaults once. Idempotent."""
     global _conn, _conn_path
     target = str(path or get_db_path())
@@ -177,6 +177,7 @@ def _query(sql: str, params: tuple = ()) -> list[sqlite3.Row]:
 # Custom presets
 # ---------------------------------------------------------------------------
 
+
 def _preset_from_row(r: sqlite3.Row) -> CustomPreset:
     return CustomPreset(
         id=r["id"],
@@ -190,7 +191,7 @@ def _preset_from_row(r: sqlite3.Row) -> CustomPreset:
     )
 
 
-def list_presets(drone_id: Optional[str] = None) -> list[CustomPreset]:
+def list_presets(drone_id: str | None = None) -> list[CustomPreset]:
     if drone_id:
         rows = _query("SELECT * FROM custom_presets WHERE drone_id = ? ORDER BY created_at DESC", (drone_id,))
     else:
@@ -203,8 +204,16 @@ def create_preset(data: CustomPresetCreate) -> CustomPreset:
     _execute(
         "INSERT INTO custom_presets (id, drone_id, name, pid_json, rates_json, camera_tilt_deg, notes, created_at) "
         "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        (preset.id, preset.drone_id, preset.name, preset.pid.model_dump_json(), preset.rates.model_dump_json(),
-         preset.camera_tilt_deg, preset.notes, preset.created_at),
+        (
+            preset.id,
+            preset.drone_id,
+            preset.name,
+            preset.pid.model_dump_json(),
+            preset.rates.model_dump_json(),
+            preset.camera_tilt_deg,
+            preset.notes,
+            preset.created_at,
+        ),
     )
     return preset
 
@@ -217,11 +226,17 @@ def delete_preset(preset_id: str) -> bool:
 # Lap records
 # ---------------------------------------------------------------------------
 
+
+def _row_dict(r: sqlite3.Row) -> dict:
+    """Column name -> value. ``sqlite3.Row`` iterates over values, so use its keys explicitly."""
+    return {k: r[k] for k in r.keys()}  # noqa: SIM118
+
+
 def _lap_from_row(r: sqlite3.Row) -> LapRecord:
-    return LapRecord(**{k: r[k] for k in r.keys()})
+    return LapRecord(**_row_dict(r))
 
 
-def list_laps(env_id: Optional[str] = None, drone_id: Optional[str] = None, limit: int = 50) -> list[LapRecord]:
+def list_laps(env_id: str | None = None, drone_id: str | None = None, limit: int = 50) -> list[LapRecord]:
     clauses, params = [], []
     if env_id:
         clauses.append("env_id = ?")
@@ -251,12 +266,13 @@ def create_lap(data: LapRecordCreate) -> LapRecord:
 # Challenge completions
 # ---------------------------------------------------------------------------
 
-def list_challenges(drone_id: Optional[str] = None) -> list[ChallengeCompletion]:
+
+def list_challenges(drone_id: str | None = None) -> list[ChallengeCompletion]:
     if drone_id:
         rows = _query("SELECT * FROM challenge_completions WHERE drone_id = ? ORDER BY completed_at DESC", (drone_id,))
     else:
         rows = _query("SELECT * FROM challenge_completions ORDER BY completed_at DESC")
-    return [ChallengeCompletion(**{k: r[k] for k in r.keys()}) for r in rows]
+    return [ChallengeCompletion(**_row_dict(r)) for r in rows]
 
 
 def create_challenge(data: ChallengeCompletionCreate) -> ChallengeCompletion:
@@ -271,6 +287,7 @@ def create_challenge(data: ChallengeCompletionCreate) -> ChallengeCompletion:
 # ---------------------------------------------------------------------------
 # Controller profiles
 # ---------------------------------------------------------------------------
+
 
 def _profile_from_row(r: sqlite3.Row) -> ControllerProfile:
     return ControllerProfile(
@@ -313,9 +330,21 @@ def upsert_controller_profile(data: ControllerProfileCreate) -> ControllerProfil
             "rumble_enabled=excluded.rumble_enabled, rumble_strength=excluded.rumble_strength, "
             "invert_pitch=excluded.invert_pitch, invert_roll=excluded.invert_roll, invert_yaw=excluded.invert_yaw, "
             "rates_json=excluded.rates_json, updated_at=excluded.updated_at",
-            (profile.id, profile.name, profile.device_type, profile.throttle_mode, profile.stick_mode, profile.deadzone,
-             int(profile.rumble_enabled), profile.rumble_strength, int(profile.invert_pitch), int(profile.invert_roll),
-             int(profile.invert_yaw), profile.rates.model_dump_json(), profile.updated_at),
+            (
+                profile.id,
+                profile.name,
+                profile.device_type,
+                profile.throttle_mode,
+                profile.stick_mode,
+                profile.deadzone,
+                int(profile.rumble_enabled),
+                profile.rumble_strength,
+                int(profile.invert_pitch),
+                int(profile.invert_roll),
+                int(profile.invert_yaw),
+                profile.rates.model_dump_json(),
+                profile.updated_at,
+            ),
         )
         return profile
 
@@ -328,22 +357,26 @@ def delete_controller_profile(profile_id: str) -> bool:
 # Blackbox sessions
 # ---------------------------------------------------------------------------
 
-SUMMARY_COLUMNS = "id, drone_id, env_id, label, sample_rate_hz, sample_count, duration_s, peak_noise_hz, max_g_force, created_at"
+SUMMARY_COLUMNS = (
+    "id, drone_id, env_id, label, sample_rate_hz, sample_count, duration_s, peak_noise_hz, max_g_force, created_at"
+)
 
 
 def _summary_from_row(r: sqlite3.Row) -> BlackboxSessionSummary:
     return BlackboxSessionSummary(**{k: r[k] for k in SUMMARY_COLUMNS.split(", ")})
 
 
-def list_blackbox_sessions(drone_id: Optional[str] = None) -> list[BlackboxSessionSummary]:
+def list_blackbox_sessions(drone_id: str | None = None) -> list[BlackboxSessionSummary]:
     if drone_id:
-        rows = _query(f"SELECT {SUMMARY_COLUMNS} FROM blackbox_sessions WHERE drone_id = ? ORDER BY created_at DESC", (drone_id,))
+        rows = _query(
+            f"SELECT {SUMMARY_COLUMNS} FROM blackbox_sessions WHERE drone_id = ? ORDER BY created_at DESC", (drone_id,)
+        )
     else:
         rows = _query(f"SELECT {SUMMARY_COLUMNS} FROM blackbox_sessions ORDER BY created_at DESC")
     return [_summary_from_row(r) for r in rows]
 
 
-def get_blackbox_session(session_id: str) -> Optional[BlackboxSessionDetail]:
+def get_blackbox_session(session_id: str) -> BlackboxSessionDetail | None:
     rows = _query("SELECT * FROM blackbox_sessions WHERE id = ?", (session_id,))
     if not rows:
         return None
@@ -374,8 +407,20 @@ def create_blackbox_session(data: BlackboxSessionCreate) -> BlackboxSessionDetai
     samples_json = json.dumps([s.model_dump() for s in data.samples], separators=(",", ":"))
     _execute(
         f"INSERT INTO blackbox_sessions ({SUMMARY_COLUMNS}, samples_json, fft_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        (detail.id, detail.drone_id, detail.env_id, detail.label, detail.sample_rate_hz, detail.sample_count,
-         detail.duration_s, detail.peak_noise_hz, detail.max_g_force, detail.created_at, samples_json, fft.model_dump_json()),
+        (
+            detail.id,
+            detail.drone_id,
+            detail.env_id,
+            detail.label,
+            detail.sample_rate_hz,
+            detail.sample_count,
+            detail.duration_s,
+            detail.peak_noise_hz,
+            detail.max_g_force,
+            detail.created_at,
+            samples_json,
+            fft.model_dump_json(),
+        ),
     )
     return detail
 
@@ -387,6 +432,7 @@ def delete_blackbox_session(session_id: str) -> bool:
 # ---------------------------------------------------------------------------
 # Seed data (runs once per database file)
 # ---------------------------------------------------------------------------
+
 
 def _seed_if_needed() -> None:
     with _lock:
@@ -456,11 +502,13 @@ def sample_blackbox_session() -> BlackboxSessionCreate:
     for i in range(n):
         t = i * dt
         throttle = 0.22 + 0.66 * _pulse(t, 3.6, 4.5) + 0.30 * _pulse(t, 5.0, 6.3) - 0.17 * _pulse(t, 6.5, 7.4, 0.05)
-        sp = np.array([
-            720.0 * _pulse(t, 2.0, 2.55, 0.06) - 180.0 * _pulse(t, 8.2, 8.8),
-            -420.0 * _pulse(t, 5.0, 6.2, 0.1) + 90.0 * _pulse(t, 7.6, 8.0),
-            60.0 * math.sin(0.7 * t) + 220.0 * _pulse(t, 8.9, 9.6),
-        ])
+        sp = np.array(
+            [
+                720.0 * _pulse(t, 2.0, 2.55, 0.06) - 180.0 * _pulse(t, 8.2, 8.8),
+                -420.0 * _pulse(t, 5.0, 6.2, 0.1) + 90.0 * _pulse(t, 7.6, 8.0),
+                60.0 * math.sin(0.7 * t) + 220.0 * _pulse(t, 8.9, 9.6),
+            ]
+        )
         propwash = 30.0 * _pulse(t, 6.6, 7.6, 0.05) * math.sin(2.0 * math.pi * 18.0 * t)
         noise = rng.normal(0.0, 3.0, 3)
         gyro = gyro + alpha * (sp - gyro)
@@ -502,6 +550,12 @@ def sample_blackbox_session() -> BlackboxSessionCreate:
 
 def row_count(table: str) -> int:
     """Small helper used by /api/health and tests."""
-    if table not in {"custom_presets", "lap_records", "challenge_completions", "controller_profiles", "blackbox_sessions"}:
+    if table not in {
+        "custom_presets",
+        "lap_records",
+        "challenge_completions",
+        "controller_profiles",
+        "blackbox_sessions",
+    }:
         raise ValueError(f"unknown table {table}")
     return int(_query(f"SELECT COUNT(*) AS n FROM {table}")[0]["n"])

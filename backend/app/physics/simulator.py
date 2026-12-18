@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import math
-from typing import Optional
 
 import numpy as np
 
@@ -16,7 +15,7 @@ from app.models import (
     RatesConfig,
     SimState,
 )
-from app.physics.flight_controller import FlightController, body_omega_to_pilot_dps
+from app.physics.flight_controller import FlightController
 from app.physics.propulsion import (
     GRAVITY_MS2,
     PropulsionSystem,
@@ -48,19 +47,17 @@ class SimulationSession:
         self,
         drone: DroneSpec,
         env: EnvironmentMeta,
-        pid: Optional[PIDConfig] = None,
-        rates: Optional[RatesConfig] = None,
-        wind_ms: Optional[list[float]] = None,
-        camera_tilt_deg: Optional[float] = None,
+        pid: PIDConfig | None = None,
+        rates: RatesConfig | None = None,
+        wind_ms: list[float] | None = None,
+        camera_tilt_deg: float | None = None,
     ) -> None:
         self.drone = drone
         self.env = env
         self.pid = (pid or drone.default_pid).model_copy(deep=True)
         self.rates = (rates or drone.default_rates).model_copy(deep=True)
         self.camera_tilt_deg = (
-            float(camera_tilt_deg)
-            if camera_tilt_deg is not None
-            else float(drone.physics.camera_tilt_deg)
+            float(camera_tilt_deg) if camera_tilt_deg is not None else float(drone.physics.camera_tilt_deg)
         )
         self.flight_mode: FlightMode = "acro"
         self.payload_kg: float = 0.0
@@ -112,8 +109,8 @@ class SimulationSession:
     def switch_drone(
         self,
         drone: DroneSpec,
-        pid: Optional[PIDConfig] = None,
-        rates: Optional[RatesConfig] = None,
+        pid: PIDConfig | None = None,
+        rates: RatesConfig | None = None,
     ) -> None:
         self.drone = drone
         self.pid = (pid or drone.default_pid).model_copy(deep=True)
@@ -127,7 +124,7 @@ class SimulationSession:
     def switch_environment(
         self,
         env: EnvironmentMeta,
-        wind_ms: Optional[list[float]] = None,
+        wind_ms: list[float] | None = None,
     ) -> None:
         self.env = env
         self._wind.set_mean_wind(wind_ms if wind_ms is not None else env.default_wind_ms)
@@ -135,13 +132,13 @@ class SimulationSession:
 
     def update_config(
         self,
-        pid: Optional[PIDConfig] = None,
-        rates: Optional[RatesConfig] = None,
-        wind_ms: Optional[list[float]] = None,
-        flight_mode: Optional[FlightMode] = None,
-        battery_soc: Optional[float] = None,
-        payload_kg: Optional[float] = None,
-        camera_tilt_deg: Optional[float] = None,
+        pid: PIDConfig | None = None,
+        rates: RatesConfig | None = None,
+        wind_ms: list[float] | None = None,
+        flight_mode: FlightMode | None = None,
+        battery_soc: float | None = None,
+        payload_kg: float | None = None,
+        camera_tilt_deg: float | None = None,
     ) -> None:
         if pid is not None:
             self.pid = pid.model_copy(deep=True)
@@ -173,8 +170,8 @@ class SimulationSession:
 
     def reset(
         self,
-        position: Optional[list[float]] = None,
-        yaw_rad: Optional[float] = None,
+        position: list[float] | None = None,
+        yaw_rad: float | None = None,
         fresh_battery: bool = True,
     ) -> SimState:
         spawn_pos = position if position is not None else self.env.spawn_position
@@ -230,7 +227,7 @@ class SimulationSession:
         mass = self.effective_mass_kg
         omega_h = math.sqrt((mass * GRAVITY_MS2) / max(4.0 * p.motor_kt_thrust, 1e-12))
         # Estimate terminal voltage under steady hover electrical load so Smart Hover holds altitude cleanly
-        p_shaft_h = 4.0 * p.motor_kq_torque * (omega_h ** 3)
+        p_shaft_h = 4.0 * p.motor_kq_torque * (omega_h**3)
         p_elec_h = (p_shaft_h / max(p.motor_efficiency, 0.1)) + avionics_power_w(p.battery_cells)
         v_oc = float(p.battery_cells) * ocv_per_cell(self._propulsion.soc, p.battery_chemistry)
         v_hover, _, _ = solve_battery_load(v_oc, p.battery_internal_r_ohm, p_elec_h, p.battery_cells)
@@ -376,14 +373,10 @@ class SimulationSession:
 
         effective_arm = bool(control.arm) and (not self._crashed)
         self._armed = effective_arm
-        eff_control = (
-            control
-            if effective_arm == control.arm
-            else control.model_copy(update={"arm": effective_arm})
-        )
+        eff_control = control if effective_arm == control.arm else control.model_copy(update={"arm": effective_arm})
 
         # Substep at >= 480 Hz for stiff PID + RK4 + collision accuracy
-        n_sub = max(1, int(math.ceil(dt_clamped * 480.0)))
+        n_sub = max(1, math.ceil(dt_clamped * 480.0))
         sub_dt = dt_clamped / float(n_sub)
 
         p = self.drone.physics

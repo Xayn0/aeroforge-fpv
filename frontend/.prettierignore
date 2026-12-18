@@ -1,0 +1,5 @@
+dist
+coverage
+package-lock.json
+src/data/backendCatalog.json
+src/sim/__tests__/fixtures

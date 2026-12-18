@@ -177,7 +177,7 @@ export function LineChart({
           let bd = Infinity;
           const n = Math.min(s.x.length, s.y.length);
           for (let i = 0; i < n; i++) {
-            const dd = Math.abs((xLog ? Math.log10(Math.max(s.x[i], 1e-9)) - Math.log10(hoverX) : s.x[i] - hoverX));
+            const dd = Math.abs(xLog ? Math.log10(Math.max(s.x[i], 1e-9)) - Math.log10(hoverX) : s.x[i] - hoverX);
             if (dd < bd) {
               bd = dd;
               best = i;
@@ -278,7 +278,13 @@ export function LineChart({
           <g pointerEvents="none">
             <line x1={hx} x2={hx} y1={PAD.t} y2={H - PAD.b} stroke="rgba(241,245,249,0.35)" />
             {hoverRows.map((r) => (
-              <circle key={r.s.id} cx={sx(r.xv)} cy={sy(Math.min(ymax, Math.max(ymin, r.yv)))} r="3.2" fill={r.s.color} />
+              <circle
+                key={r.s.id}
+                cx={sx(r.xv)}
+                cy={sy(Math.min(ymax, Math.max(ymin, r.yv)))}
+                r="3.2"
+                fill={r.s.color}
+              />
             ))}
           </g>
         )}

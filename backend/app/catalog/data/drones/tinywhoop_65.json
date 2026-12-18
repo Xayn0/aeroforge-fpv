@@ -1,0 +1,752 @@
+{
+  "id": "tinywhoop_65",
+  "name": "65 mm TinyWhoop",
+  "tagline": "Representative 1S brushless whoop for indoor flying (Meteor65 class)",
+  "category": "tinywhoop",
+  "difficulty": "beginner",
+  "price_usd": 110.0,
+  "auw_g": 31.0,
+  "wheelbase_mm": 65.0,
+  "prop_size_label": "31 mm tri-blade (ducted)",
+  "description": "A 31 g ducted 1S brushless whoop with an all-in-one F4 board, onboard SPI ExpressLRS, 0802 19500KV motors and an analog C03 camera. Safe enough for the living room, agile enough for gaps under the sofa.",
+  "flight_feel_summary": "Snappy and bouncy with strong ground effect and ~43 % hover. Ducts make it slow down quickly; propwash wobble in tight turns.",
+  "visual_accent": "#ff4f9a",
+  "radar_scores": {
+    "speed": 30.0,
+    "agility": 72.0,
+    "stability": 62.0,
+    "efficiency": 40.0,
+    "cost_value": 85.0,
+    "simplicity": 92.0
+  },
+  "default_pid": {
+    "roll": {
+      "p": 60.0,
+      "i": 85.0,
+      "d": 50.0,
+      "ff": 90.0
+    },
+    "pitch": {
+      "p": 64.0,
+      "i": 90.0,
+      "d": 55.0,
+      "ff": 95.0
+    },
+    "yaw": {
+      "p": 60.0,
+      "i": 90.0,
+      "d": 0.0,
+      "ff": 90.0
+    },
+    "angle_gain": 5.0,
+    "angle_limit_deg": 55.0,
+    "d_lpf_hz": 90.0,
+    "tpa_rate": 0.4,
+    "tpa_breakpoint": 0.6
+  },
+  "default_rates": {
+    "center_dps": [
+      200.0,
+      200.0,
+      180.0
+    ],
+    "max_dps": [
+      780.0,
+      780.0,
+      600.0
+    ],
+    "expo": [
+      0.45,
+      0.45,
+      0.35
+    ]
+  },
+  "bom": [
+    {
+      "id": "frame",
+      "category": "frame",
+      "name": "Meteor65-class 65 mm whoop frame",
+      "spec": "65 mm, polypropylene ducts, 0802 motor mounts, screws",
+      "qty": 1,
+      "unit_price_usd": 6.99,
+      "unit_weight_g": 5.2,
+      "purpose": "One-piece ducted frame: protects props and adds ~15 % static thrust from duct lip suction.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=meteor65+frame"
+    },
+    {
+      "id": "aio",
+      "category": "fc",
+      "name": "F4 1S 5A AIO (SPI ELRS + VTX)",
+      "spec": "STM32F411, BMI270, SX1280 ELRS 2.4 GHz, 4x 5A BlueJay ESC, 25-400 mW VTX",
+      "qty": 1,
+      "unit_price_usd": 34.99,
+      "unit_weight_g": 3.4,
+      "purpose": "Flight controller, four ESCs, receiver and video transmitter on one 3.4 g board.",
+      "url": "https://betafpv.com/collections/flight-controller"
+    },
+    {
+      "id": "motor",
+      "category": "motor",
+      "name": "0802SE 19500KV brushless",
+      "spec": "8x2 mm stator, 1.0 mm shaft, 1S, 12N14P, 2.0 g",
+      "qty": 4,
+      "unit_price_usd": 9.99,
+      "unit_weight_g": 2.0,
+      "purpose": "Tiny outrunners: high KV so a 31 mm prop reaches ~50k RPM on one cell.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=0802+19500kv"
+    },
+    {
+      "id": "prop",
+      "category": "prop",
+      "name": "31 mm tri-blade whoop prop",
+      "spec": "31 mm, 1.0 mm shaft, 3-blade, 2 CW + 2 CCW",
+      "qty": 4,
+      "unit_price_usd": 0.5,
+      "unit_weight_g": 0.22,
+      "purpose": "Tri-blades give more blade area inside the small duct.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=31mm+tri-blade+prop"
+    },
+    {
+      "id": "cam",
+      "category": "vtx_cam",
+      "name": "C03 analog FPV camera",
+      "spec": "1200TVL, 1/3\" CMOS, 160 deg FOV, 2.2 g",
+      "qty": 1,
+      "unit_price_usd": 15.99,
+      "unit_weight_g": 2.2,
+      "purpose": "Low-latency analog video — ~20 ms glass-to-glass, ideal for tight indoor lines.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=c03+fpv+camera"
+    },
+    {
+      "id": "canopy",
+      "category": "frame",
+      "name": "65 mm canopy + cam mount",
+      "spec": "PC canopy, 15-25 deg camera cradle",
+      "qty": 1,
+      "unit_price_usd": 3.99,
+      "unit_weight_g": 2.0,
+      "purpose": "Holds the camera at the right uptilt and protects the AIO.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=meteor65+canopy"
+    },
+    {
+      "id": "battery",
+      "category": "battery",
+      "name": "1S 300 mAh BT2.0 LiPo",
+      "spec": "4.35 V HV, 30C, BT2.0 connector",
+      "qty": 1,
+      "unit_price_usd": 5.99,
+      "unit_weight_g": 8.0,
+      "purpose": "BT2.0 cuts connector resistance vs PH2.0, adding ~0.15 V under load.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=1s+300mah+bt2.0"
+    },
+    {
+      "id": "misc",
+      "category": "misc",
+      "name": "Pigtail, antennas & hardware",
+      "spec": "BT2.0 pigtail, ELRS + 5.8 GHz dipoles, M1.4 screws",
+      "qty": 1,
+      "unit_price_usd": 3.0,
+      "unit_weight_g": 1.3,
+      "purpose": "The small bits that make it fly — and can each cost 0.5 g.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=bt2.0+pigtail"
+    }
+  ],
+  "wiring_nodes": [
+    {
+      "id": "bat",
+      "label": "1S 300 mAh HV",
+      "subtitle": "BT2.0 · 4.35 V",
+      "category": "power",
+      "x": 20.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "3.3-4.35 V",
+      "pins": [
+        "BAT+",
+        "BAT-"
+      ],
+      "plain_explanation": "One small cell powers everything.",
+      "engineer_detail": "~90 mOhm IR; a 12 A punch sags ~1.1 V, so hover throttle drifts up ~8 % over a pack."
+    },
+    {
+      "id": "rx",
+      "label": "ELRS 2.4 GHz",
+      "subtitle": "SX1280 on SPI",
+      "category": "rx",
+      "x": 200.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "3.3 V",
+      "pins": [
+        "SPI",
+        "ANT"
+      ],
+      "plain_explanation": "The radio receiver is built into the flight controller.",
+      "engineer_detail": "SPI-bus ExpressLRS (rx_spi_protocol = EXPRESSLRS), 500 Hz packet rate, no UART used."
+    },
+    {
+      "id": "vtx",
+      "label": "Onboard VTX",
+      "subtitle": "25-400 mW 5.8 GHz",
+      "category": "vtx",
+      "x": 390.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "VIDEO IN",
+        "ANT",
+        "SmartAudio"
+      ],
+      "plain_explanation": "Sends the camera picture to your goggles.",
+      "engineer_detail": "Analog FM 5.8 GHz, OSD mixed by AT7456E on the AIO; use 25 mW indoors."
+    },
+    {
+      "id": "cam",
+      "label": "C03 Camera",
+      "subtitle": "1200TVL analog",
+      "category": "vtx",
+      "x": 390.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "3.3-5 V",
+      "pins": [
+        "VID",
+        "5V",
+        "GND"
+      ],
+      "plain_explanation": "The pilot's eye.",
+      "engineer_detail": "CVBS out into the AIO's OSD chip; 15 deg uptilt suits indoor whoop speeds."
+    },
+    {
+      "id": "fc",
+      "label": "F4 1S AIO — FC",
+      "subtitle": "STM32F411 · BMI270",
+      "category": "mcu",
+      "x": 390.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "3.3 V",
+      "pins": [
+        "DSHOT x4",
+        "SPI RX",
+        "VBAT",
+        "VID"
+      ],
+      "plain_explanation": "The brain plus everything else, on one tiny board.",
+      "engineer_detail": "Betaflight 4.5, 8 kHz gyro / 4 kHz PID, bidirectional DShot300 feeding RPM filters."
+    },
+    {
+      "id": "esc",
+      "label": "AIO — 4x 5A ESC",
+      "subtitle": "BlueJay EFM8BB21",
+      "category": "esc",
+      "x": 580.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "1S",
+      "pins": [
+        "M1-M4 A/B/C",
+        "VBAT"
+      ],
+      "plain_explanation": "Four tiny motor drivers that spin the brushless motors.",
+      "engineer_detail": "BlueJay 48 kHz PWM, bidirectional DShot eRPM telemetry; 5 A continuous / 6 A burst per motor."
+    },
+    {
+      "id": "m3",
+      "label": "M4 FL",
+      "subtitle": "0802SE 19500KV · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "1S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The front-left motor spins CW.",
+      "engineer_detail": "M3 Front-Left CW: ~3 A at full throttle, tau ~18 ms."
+    },
+    {
+      "id": "m1",
+      "label": "M2 FR",
+      "subtitle": "0802SE 19500KV · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 150.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "1S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The front-right motor spins CCW.",
+      "engineer_detail": "M1 Front-Right CCW: ~3 A at full throttle, tau ~18 ms."
+    },
+    {
+      "id": "m2",
+      "label": "M3 RL",
+      "subtitle": "0802SE 19500KV · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 270.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "1S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The rear-left motor spins CCW.",
+      "engineer_detail": "M2 Rear-Left CCW: ~3 A at full throttle, tau ~18 ms."
+    },
+    {
+      "id": "m0",
+      "label": "M1 RR",
+      "subtitle": "0802SE 19500KV · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "1S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The rear-right motor spins CW.",
+      "engineer_detail": "M0 Rear-Right CW: ~3 A at full throttle, tau ~18 ms."
+    }
+  ],
+  "wiring_edges": [
+    {
+      "id": "e_bat_esc",
+      "source": "bat",
+      "target": "esc",
+      "source_pin": "BAT+",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "BT2.0 main power",
+      "max_current_a": 14.0,
+      "notes": "Shortest, thickest wires here — 1S is all about voltage drop."
+    },
+    {
+      "id": "e_esc_fc",
+      "source": "esc",
+      "target": "fc",
+      "source_pin": "VBAT",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "On-board VBAT + 5 V BEC",
+      "max_current_a": 0.5,
+      "notes": "Same PCB; shown separately for clarity."
+    },
+    {
+      "id": "e_fc_esc",
+      "source": "fc",
+      "target": "esc",
+      "source_pin": "DSHOT x4",
+      "target_pin": "M1-M4",
+      "bus_type": "signal_dshot",
+      "label": "Bidir DShot300",
+      "max_current_a": null,
+      "notes": "Internal traces; eRPM telemetry returns on the same line."
+    },
+    {
+      "id": "e_rx_fc",
+      "source": "rx",
+      "target": "fc",
+      "source_pin": "SPI",
+      "target_pin": "SPI RX",
+      "bus_type": "bus_uart",
+      "label": "SPI ELRS (onboard)",
+      "max_current_a": null,
+      "notes": "On-board SX1280 on its own SPI bus — no UART needed."
+    },
+    {
+      "id": "e_cam_fc",
+      "source": "cam",
+      "target": "fc",
+      "source_pin": "VID",
+      "target_pin": "VID",
+      "bus_type": "video_analog",
+      "label": "Camera video",
+      "max_current_a": null,
+      "notes": "OSD chip overlays battery, timer, RSSI."
+    },
+    {
+      "id": "e_fc_vtx",
+      "source": "fc",
+      "target": "vtx",
+      "source_pin": "VID",
+      "target_pin": "VIDEO IN",
+      "bus_type": "video_analog",
+      "label": "Video + OSD",
+      "max_current_a": null,
+      "notes": "SmartAudio lets you change channel/power from the radio."
+    },
+    {
+      "id": "e_fc_cam_pwr",
+      "source": "fc",
+      "target": "cam",
+      "source_pin": "5V",
+      "target_pin": "5V",
+      "bus_type": "power_5v",
+      "label": "Camera 5 V",
+      "max_current_a": 0.15,
+      "notes": "From the AIO's 5 V boost/BEC."
+    },
+    {
+      "id": "e_esc_m0",
+      "source": "esc",
+      "target": "m0",
+      "source_pin": "M1 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M1 (Rear-Right CW)",
+      "max_current_a": 5.0,
+      "notes": "Solder 3 motor wires; reverse direction in BLHeliSuite or with `set motor_direction`."
+    },
+    {
+      "id": "e_esc_m1",
+      "source": "esc",
+      "target": "m1",
+      "source_pin": "M2 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M2 (Front-Right CCW)",
+      "max_current_a": 5.0,
+      "notes": "Solder 3 motor wires; reverse direction in BLHeliSuite or with `set motor_direction`."
+    },
+    {
+      "id": "e_esc_m2",
+      "source": "esc",
+      "target": "m2",
+      "source_pin": "M3 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M3 (Rear-Left CCW)",
+      "max_current_a": 5.0,
+      "notes": "Solder 3 motor wires; reverse direction in BLHeliSuite or with `set motor_direction`."
+    },
+    {
+      "id": "e_esc_m3",
+      "source": "esc",
+      "target": "m3",
+      "source_pin": "M4 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M4 (Front-Left CW)",
+      "max_current_a": 5.0,
+      "notes": "Solder 3 motor wires; reverse direction in BLHeliSuite or with `set motor_direction`."
+    }
+  ],
+  "assembly_steps": [
+    {
+      "step": 1,
+      "title": "Unbox & inspect",
+      "summary": "Check that ducts, motors and the AIO arrived undamaged.",
+      "details": [
+        "Spin each motor by hand — it should feel smooth with no grinding.",
+        "Check the four motor plugs/wires are seated and not pinched under the canopy.",
+        "Charge batteries to 4.35 V on HV mode only if the pack is labelled HV."
+      ],
+      "safety_warning": "Never charge a standard 4.20 V LiPo in HV mode — it can swell or catch fire.",
+      "tools_needed": [
+        "1S charger",
+        "Multimeter"
+      ],
+      "verify_check": "All four motors spin freely; batteries read 4.30-4.35 V."
+    },
+    {
+      "step": 2,
+      "title": "Connect to Betaflight Configurator",
+      "summary": "Back up the stock diff before changing anything.",
+      "details": [
+        "Plug in USB (no battery), open Configurator, Connect.",
+        "CLI tab: type `diff all`, save the output to a file.",
+        "Paste the AeroForge `tinywhoop_65_bf45.txt` diff, then `save`."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "USB-C cable",
+        "Betaflight Configurator 10.10+"
+      ],
+      "verify_check": "Configurator shows the AEROFORGE profile and rate names."
+    },
+    {
+      "step": 3,
+      "title": "Bind ExpressLRS",
+      "summary": "Bind the SPI receiver to your radio with a binding phrase.",
+      "details": [
+        "In Configurator > Receiver, set the binding phrase, or plug in a battery 3x to enter bind mode.",
+        "Match packet rate: 500 Hz for indoor whoops.",
+        "Check channel order AETR and that the sticks move the right bars."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "ELRS radio"
+      ],
+      "verify_check": "Moving roll right moves the roll bar right; arm switch on AUX1."
+    },
+    {
+      "step": 4,
+      "title": "Motor direction & props",
+      "summary": "Verify props-in rotation, then fit props.",
+      "details": [
+        "Motors tab (props OFF, battery in): spin each motor at 5 %.",
+        "Rear-right and front-left must spin CW, front-right and rear-left CCW (props-in).",
+        "Fix directions in the ESC tool, then press tri-blade props on fully."
+      ],
+      "safety_warning": "Remove props whenever you are in the Motors tab.",
+      "tools_needed": [
+        "Prop tool"
+      ],
+      "verify_check": "Each prop's leading edge moves toward the outside of the duct at the front."
+    },
+    {
+      "step": 5,
+      "title": "VTX & OSD",
+      "summary": "Set a legal channel and low power for indoor flying.",
+      "details": [
+        "Video Transmitter tab: pick a free channel, 25 mW.",
+        "OSD tab: add battery voltage, flight timer, link quality.",
+        "Point the 5.8 GHz antenna up and away from the carbon-free canopy."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "FPV goggles"
+      ],
+      "verify_check": "Goggles show a clean picture with OSD at 1 m and 20 m."
+    },
+    {
+      "step": 6,
+      "title": "First flight",
+      "summary": "Hover in angle mode, then try acro.",
+      "details": [
+        "Arm on the ground in a clear room; expect ~43 % hover throttle on a fresh pack.",
+        "Fly 2-3 minutes, land at 3.4 V under load.",
+        "Switch to acro once hover is stable."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Spare props"
+      ],
+      "verify_check": "Whoop holds a hover with minimal drift and no hot motors after landing."
+    }
+  ],
+  "patterns": [
+    {
+      "title": "Ducts trade speed for thrust and safety",
+      "takeaway": "The duct lip recovers tip-vortex losses (+~15 % static thrust) but adds drag, so top speed stays ~13 m/s.",
+      "why_it_matters": "Perfect indoors: bumps bounce off and props never touch furniture or people."
+    },
+    {
+      "title": "1S is a voltage-sag game",
+      "takeaway": "With one cell, connector and wire resistance are a large share of total resistance — BT2.0 and short leads matter.",
+      "why_it_matters": "Hover throttle climbs ~8 % through a pack; the sim's SoC sag reproduces that drift."
+    },
+    {
+      "title": "Ground effect is huge for whoops",
+      "takeaway": "Within one prop diameter of the floor the duct + floor cushion boosts thrust up to ~35 %.",
+      "why_it_matters": "Expect the whoop to 'float' on take-off and drop slightly as it climbs out."
+    }
+  ],
+  "resources": [
+    {
+      "title": "Betaflight 4.5 docs",
+      "kind": "docs",
+      "url": "https://betaflight.com/docs/wiki",
+      "description": "Official Betaflight wiki: CLI, tuning, filters."
+    },
+    {
+      "title": "ExpressLRS getting started",
+      "kind": "guide",
+      "url": "https://www.expresslrs.org/quick-start/getting-started/",
+      "description": "Binding, packet rates and SPI receiver setup."
+    },
+    {
+      "title": "BETAFPV Meteor65 product line",
+      "kind": "parts",
+      "url": "https://betafpv.com/collections/meteor65",
+      "description": "Reference airframe this class is modelled on."
+    },
+    {
+      "title": "Oscar Liang — tiny whoop guide",
+      "kind": "guide",
+      "url": "https://oscarliang.com/?s=tiny+whoop",
+      "description": "Building, tuning and flying 65 mm whoops."
+    },
+    {
+      "title": "Betaflight board configs",
+      "kind": "firmware",
+      "url": "https://github.com/betaflight/config",
+      "description": "Unified target configs including BETAFPVF4SX1280."
+    }
+  ],
+  "firmware_filename": "tinywhoop_65_bf45.txt",
+  "firmware_language": "cli",
+  "design": {
+    "mass_kg": 0.031,
+    "twr": 4.2,
+    "wheelbase_mm": 65.0,
+    "prop_diam_in": 1.220472440944882,
+    "prop_pitch_in": 0.9,
+    "motor_kv": 19500.0,
+    "cells": 1,
+    "capacity_mah": 300.0,
+    "internal_r_ohm": 0.09,
+    "load_factor": 0.62,
+    "idle_frac": 0.1,
+    "motor_tau_s": 0.018,
+    "motor_mass_frac": 0.3,
+    "max_speed_ms": 13.0,
+    "flight_time_min": 3.8,
+    "cq_ct": 0.11,
+    "ducted": true,
+    "ground_effect_strength": 1.35,
+    "propwash_sensitivity": 0.45,
+    "camera_tilt_deg": 15.0,
+    "gyro_noise_dps": 1.6,
+    "motor_efficiency": 0.66,
+    "angular_drag_coeffs": [
+      0.00012,
+      0.0001,
+      0.00012
+    ]
+  },
+  "pcb": {
+    "generator": "betaflight_fc",
+    "board_name": "Generic F4 1S whoop AIO (illustrative)",
+    "size_mm": 29.0,
+    "hole_spacing_mm": 25.5,
+    "hole_d_mm": 1.6,
+    "mounting_label": "25.5x25.5mm whoop",
+    "layers": 6,
+    "copper_oz": 1.0,
+    "summary": "Illustrative layout, not a real product. Six-layer whoop AIO: STM32F411 flight controller, BMI270 gyro, SX1280 ExpressLRS radio, analog OSD/VTX and four 5 A BlueJay ESCs on a single 29 mm board.",
+    "notes": [
+      "BMI270 sits on SPI1 at the board centre; SX1280 on SPI2 with its own TCXO.",
+      "Each motor: EFM8BB21 ESC MCU + three dual-N FET half-bridges along the board edge.",
+      "VBAT copper pours are on inner layers 2/5 to keep the 1S path resistance under 5 mOhm.",
+      "Motor pads are 3-in-a-row at each corner: any two wires swapped reverses rotation."
+    ],
+    "mcu": "STM32F411CEU6 (100 MHz Cortex-M4F)",
+    "gyro": "BMI270",
+    "esc_amps": 5.0,
+    "esc_mcu": "EFM8BB21",
+    "uart_pads": [
+      [
+        "5V",
+        "5V_BEC",
+        "5 V camera/accessory output"
+      ],
+      [
+        "VID",
+        "CAM_VID",
+        "Camera video input"
+      ],
+      [
+        "TX1",
+        "UART1_TX",
+        "Spare UART1 TX (MSP / GPS)"
+      ],
+      [
+        "RX1",
+        "UART1_RX",
+        "Spare UART1 RX"
+      ]
+    ],
+    "extra_ics": [
+      [
+        "U3",
+        "SX1280",
+        "SPI_RX",
+        0.3,
+        0.5,
+        3.0,
+        "SX1280 2.4 GHz LoRa/FLRC transceiver — onboard ExpressLRS receiver"
+      ],
+      [
+        "U4",
+        "AT7456E",
+        "OSD_SPI",
+        0.7,
+        0.5,
+        3.0,
+        "AT7456E analog OSD overlay chip"
+      ],
+      [
+        "U5",
+        "Flash",
+        "SPI_FLASH",
+        0.5,
+        0.76,
+        2.2,
+        "8 MB blackbox flash"
+      ]
+    ],
+    "open_source_url": "https://github.com/betaflight/config"
+  },
+  "firmware": {
+    "kind": "betaflight_cli",
+    "title": "65 mm TinyWhoop: generated Betaflight 4.5 CLI diff (review before use)",
+    "cli": {
+      "mcu_line": "STM32F411 (S411)",
+      "board_name": "BETAFPVF4SX1280",
+      "manufacturer_id": "BEFH",
+      "features": [
+        "RX_SPI",
+        "TELEMETRY",
+        "OSD",
+        "AIRMODE"
+      ],
+      "serial": [
+        "serial 20 1 115200 57600 0 115200",
+        "serial 1 2048 115200 57600 0 115200"
+      ],
+      "aux": [
+        "aux 0 0 0 1700 2100 0 0",
+        "aux 1 1 1 1300 1700 0 0",
+        "aux 2 2 1 1700 2100 0 0",
+        "aux 3 13 2 1700 2100 0 0",
+        "aux 4 35 3 1700 2100 0 0"
+      ],
+      "master": [
+        "set rx_spi_protocol = EXPRESSLRS",
+        "set expresslrs_domain = ISM2400",
+        "set expresslrs_rate_index = 1",
+        "set motor_pwm_protocol = DSHOT300",
+        "set motor_poles = 14",
+        "set motor_idle = 550",
+        "set vbat_max_cell_voltage = 435",
+        "set small_angle = 180",
+        "set vcd_video_system = NTSC",
+        "set vtx_power = 1",
+        "set osd_vbat_pos = 2401",
+        "set osd_link_quality_pos = 2081"
+      ],
+      "profile_extra": [
+        "set dyn_idle_min_rpm = 50",
+        "set iterm_relax_cutoff = 12",
+        "set simplified_pids_mode = OFF"
+      ],
+      "rate_extra": [
+        "set throttle_limit_type = OFF"
+      ]
+    }
+  }
+}

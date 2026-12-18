@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-canvas: #080b12;
@@ -15,8 +15,8 @@
   --color-emerald: #10b981;
   --color-rose: #f43f5e;
   --color-violet: #a78bfa;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
 }
 
 :root {
@@ -49,7 +49,9 @@ body {
 .tabular,
 [data-num] {
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "zero" 1;
+  font-feature-settings:
+    'tnum' 1,
+    'zero' 1;
 }
 .mono {
   font-family: var(--font-mono);
@@ -115,7 +117,11 @@ body {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.06s;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s,
+    transform 0.06s;
   white-space: nowrap;
 }
 .btn:hover {
@@ -192,7 +198,7 @@ input:focus-visible {
   color: #f1f5f9;
   border-color: rgba(148, 163, 184, 0.4);
 }
-.chip[data-active="true"] {
+.chip[data-active='true'] {
   color: #22d3ee;
   border-color: rgba(34, 211, 238, 0.55);
   background: rgba(34, 211, 238, 0.1);
@@ -216,11 +222,11 @@ input:focus-visible {
 .tab:hover {
   color: #f1f5f9;
 }
-.tab[data-active="true"] {
+.tab[data-active='true'] {
   color: #f1f5f9;
 }
-.tab[data-active="true"]::after {
-  content: "";
+.tab[data-active='true']::after {
+  content: '';
   position: absolute;
   left: 10px;
   right: 10px;
@@ -245,16 +251,36 @@ input:focus-visible {
   background: rgba(148, 163, 184, 0.08);
   white-space: nowrap;
 }
-.badge-cyan { color: #22d3ee; border-color: rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.09); }
-.badge-amber { color: #f59e0b; border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.09); }
-.badge-emerald { color: #10b981; border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.09); }
-.badge-rose { color: #f43f5e; border-color: rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.09); }
-.badge-violet { color: #a78bfa; border-color: rgba(167, 139, 250, 0.4); background: rgba(167, 139, 250, 0.09); }
+.badge-cyan {
+  color: #22d3ee;
+  border-color: rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.09);
+}
+.badge-amber {
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.09);
+}
+.badge-emerald {
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.09);
+}
+.badge-rose {
+  color: #f43f5e;
+  border-color: rgba(244, 63, 94, 0.4);
+  background: rgba(244, 63, 94, 0.09);
+}
+.badge-violet {
+  color: #a78bfa;
+  border-color: rgba(167, 139, 250, 0.4);
+  background: rgba(167, 139, 250, 0.09);
+}
 
 /* ── Form controls ────────────────────────────────────────── */
 select,
-input[type="text"],
-input[type="number"] {
+input[type='text'],
+input[type='number'] {
   height: 32px;
   padding: 0 10px;
   border-radius: 8px;
@@ -271,11 +297,11 @@ select option {
   background: #0f1522;
   color: #f1f5f9;
 }
-input[type="text"]::placeholder {
+input[type='text']::placeholder {
   color: #64748b;
 }
 
-input[type="range"] {
+input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -283,12 +309,12 @@ input[type="range"] {
   background: transparent;
   cursor: pointer;
 }
-input[type="range"]::-webkit-slider-runnable-track {
+input[type='range']::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 4px;
   background: rgba(148, 163, 184, 0.22);
 }
-input[type="range"]::-webkit-slider-thumb {
+input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   height: 14px;
@@ -299,19 +325,19 @@ input[type="range"]::-webkit-slider-thumb {
   border: 2px solid #080b12;
   box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.6);
 }
-input[type="range"]::-moz-range-track {
+input[type='range']::-moz-range-track {
   height: 4px;
   border-radius: 4px;
   background: rgba(148, 163, 184, 0.22);
 }
-input[type="range"]::-moz-range-thumb {
+input[type='range']::-moz-range-thumb {
   height: 12px;
   width: 12px;
   border-radius: 50%;
   background: #22d3ee;
   border: 2px solid #080b12;
 }
-input[type="checkbox"] {
+input[type='checkbox'] {
   accent-color: #22d3ee;
   width: 15px;
   height: 15px;
@@ -354,40 +380,79 @@ input[type="checkbox"] {
   tab-size: 2;
   white-space: pre;
 }
-.tok-kw { color: #c084fc; }
-.tok-ty { color: #22d3ee; }
-.tok-str { color: #34d399; }
-.tok-num { color: #f59e0b; }
-.tok-cm { color: #64748b; font-style: italic; }
-.tok-pp { color: #f472b6; }
-.tok-fn { color: #60a5fa; }
-.tok-cli { color: #22d3ee; }
+.tok-kw {
+  color: #c084fc;
+}
+.tok-ty {
+  color: #22d3ee;
+}
+.tok-str {
+  color: #34d399;
+}
+.tok-num {
+  color: #f59e0b;
+}
+.tok-cm {
+  color: #64748b;
+  font-style: italic;
+}
+.tok-pp {
+  color: #f472b6;
+}
+.tok-fn {
+  color: #60a5fa;
+}
+.tok-cli {
+  color: #22d3ee;
+}
 
 /* ── Animations ───────────────────────────────────────────── */
 @keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 .pulse {
   animation: pulse-dot 1.4s ease-in-out infinite;
 }
 @keyframes slide-in-right {
-  from { transform: translateX(24px); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 .slide-in {
   animation: slide-in-right 0.18s ease-out;
 }
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .fade-in {
   animation: fade-in 0.2s ease-out;
 }
 @keyframes flash-red {
-  0%, 100% { background: rgba(244, 63, 94, 0.0); }
-  50% { background: rgba(244, 63, 94, 0.22); }
+  0%,
+  100% {
+    background: rgba(244, 63, 94, 0);
+  }
+  50% {
+    background: rgba(244, 63, 94, 0.22);
+  }
 }
 .crash-flash {
   animation: flash-red 0.9s ease-in-out infinite;
@@ -409,9 +474,11 @@ input[type="checkbox"] {
 
 /* FPV analog OSD: slight phosphor glow */
 .osd-analog {
-  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   color: #e5ffe8;
-  text-shadow: 0 0 4px rgba(190, 255, 200, 0.7), 1px 1px 0 rgba(0, 0, 0, 0.9);
+  text-shadow:
+    0 0 4px rgba(190, 255, 200, 0.7),
+    1px 1px 0 rgba(0, 0, 0, 0.9);
   letter-spacing: 0.04em;
 }
 .osd-digital {
@@ -421,7 +488,10 @@ input[type="checkbox"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse, .slide-in, .fade-in, .crash-flash {
+  .pulse,
+  .slide-in,
+  .fade-in,
+  .crash-flash {
     animation: none;
   }
 }

@@ -1,6 +1,6 @@
 import { Gamepad2, Keyboard, Rocket, Volume2, VolumeX } from 'lucide-react';
 import { useApp } from '../state/AppContext';
-import { WORKSPACES } from './Sidebar';
+import { WORKSPACES } from './workspaces';
 
 function Pill({
   dot,
@@ -41,7 +41,6 @@ export default function TopBar() {
     setDroneId,
     envId,
     setEnvId,
-    drone,
     backend,
     solver,
     effectiveSolver,
@@ -58,22 +57,29 @@ export default function TopBar() {
   const current = WORKSPACES.find((w) => w.id === view);
   const shownSolver = liveSolver ?? effectiveSolver;
   const fellBack = solver === 'python' && shownSolver === 'local';
-  const hz = drone?.physics.loop_hz ?? 480;
   const lat = solverLatencyMs ?? (backend.latencyMs != null ? Math.round(backend.latencyMs) : null);
 
   const CtrlIcon = controller.kind === 'keyboard' ? Keyboard : Gamepad2;
   const ctrlTone = controller.kind === 'keyboard' ? 'neutral' : 'emerald';
 
   return (
-    <header className="flex h-[52px] shrink-0 items-center gap-3 border-b px-4" style={{ background: '#0b101a', borderColor: 'rgba(148,163,184,0.14)' }}>
-      <div className="min-w-0 pr-2">
+    <header
+      className="flex h-[52px] shrink-0 items-center gap-2 border-b px-2 sm:gap-3 sm:px-4"
+      style={{ background: '#0b101a', borderColor: 'rgba(148,163,184,0.14)' }}
+    >
+      <div className="hidden min-w-0 pr-2 sm:block">
         <div className="truncate text-[14px] font-semibold tracking-tight">{current?.label}</div>
       </div>
 
       <div className="flex items-center gap-2">
         <label className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
-          Drone
-          <select value={droneId} onChange={(e) => setDroneId(e.target.value)} className="max-w-[200px] normal-case tracking-normal" aria-label="Active drone">
+          <span className="hidden sm:inline">Drone</span>
+          <select
+            value={droneId}
+            onChange={(e) => setDroneId(e.target.value)}
+            className="max-w-[118px] normal-case tracking-normal sm:max-w-[200px]"
+            aria-label="Active drone"
+          >
             {drones.map((d) => (
               <option key={d.id} value={d.id}>
                 {d.name}
@@ -83,7 +89,12 @@ export default function TopBar() {
         </label>
         <label className="hidden items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b] lg:flex">
           World
-          <select value={envId} onChange={(e) => setEnvId(e.target.value)} className="max-w-[200px] normal-case tracking-normal" aria-label="Active world">
+          <select
+            value={envId}
+            onChange={(e) => setEnvId(e.target.value)}
+            className="max-w-[200px] normal-case tracking-normal"
+            aria-label="Active world"
+          >
             {envs.map((e) => (
               <option key={e.id} value={e.id}>
                 {e.name}
@@ -93,40 +104,61 @@ export default function TopBar() {
         </label>
       </div>
 
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
         {catalogSource === 'fallback' && (
           <Pill tone="amber" title="Backend has never answered — showing built-in physics profiles only">
             OFFLINE CATALOG
           </Pill>
         )}
         {shownSolver === 'python' ? (
-          <Pill tone="cyan" dot="#22d3ee" title="Python NumPy rigid-body solver over WebSocket">
-            PYTHON NUMPY {hz}Hz · {lat != null ? `${lat}ms` : '—'}
+          <Pill tone="cyan" dot="#22d3ee" title="Python (NumPy) solver over WebSocket, 480 Hz sub-steps">
+            <span className="hidden sm:inline">PYTHON · </span>
+            <span className="sm:hidden">PY </span>
+            {lat != null ? `${lat}ms` : '—'}
           </Pill>
         ) : (
           <Pill
             tone={fellBack ? 'amber' : 'neutral'}
             dot={fellBack ? '#f59e0b' : '#94a3b8'}
-            title={fellBack ? 'Backend unreachable — flying on the in-browser RK4 solver. It will switch back automatically.' : 'In-browser RK4 solver'}
+            title={
+              fellBack
+                ? 'Backend unreachable — flying on the in-browser RK4 solver. It will switch back automatically.'
+                : 'In-browser RK4 solver'
+            }
           >
-            LOCAL RK4{fellBack ? ' · backend offline' : ''}
+            LOCAL<span className="hidden sm:inline"> RK4{fellBack ? ' · backend offline' : ''}</span>
           </Pill>
         )}
-        <span className="hidden md:inline-flex">
+        <span className="hidden 2xl:inline-flex">
           <Pill tone={ctrlTone} dot={controller.connected ? '#10b981' : '#64748b'} title={controller.name}>
             <CtrlIcon size={12} />
-            {controller.kind === 'dualsense' ? 'DUALSENSE' : controller.kind === 'xbox' ? 'XBOX' : controller.kind === 'gamepad' ? 'GAMEPAD' : 'KEYBOARD'}
+            {controller.kind === 'dualsense'
+              ? 'DUALSENSE'
+              : controller.kind === 'xbox'
+                ? 'XBOX'
+                : controller.kind === 'gamepad'
+                  ? 'GAMEPAD'
+                  : 'KEYBOARD'}
           </Pill>
         </span>
-        <Pill tone={armed ? 'emerald' : 'rose'} dot={armed ? '#10b981' : '#f43f5e'}>
-          {armed ? 'ARMED' : 'DISARMED'}
-        </Pill>
-        <button type="button" className="btn btn-sm" onClick={() => setMuted(!muted)} aria-pressed={muted} aria-label={muted ? 'Unmute audio' : 'Mute audio'} title={muted ? 'Audio muted' : 'Audio on'}>
+        <span className="hidden sm:inline-flex">
+          <Pill tone={armed ? 'emerald' : 'rose'} dot={armed ? '#10b981' : '#f43f5e'}>
+            {armed ? 'ARMED' : 'DISARMED'}
+          </Pill>
+        </span>
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={() => setMuted(!muted)}
+          aria-pressed={muted}
+          aria-label={muted ? 'Unmute audio' : 'Mute audio'}
+          title={muted ? 'Audio muted' : 'Audio on'}
+        >
           {muted ? <VolumeX size={14} className="text-[#f43f5e]" /> : <Volume2 size={14} />}
         </button>
-        <button type="button" className="btn btn-primary" onClick={() => setView('flight')}>
+        <button type="button" className="btn btn-primary" onClick={() => setView('flight')} aria-label="Fly now">
           <Rocket size={14} />
-          Fly Now
+          <span className="hidden sm:inline">Fly Now</span>
         </button>
       </div>
     </header>

@@ -91,7 +91,11 @@ def effective_angular_drag(params: PhysicsParams, inertia_diag: np.ndarray) -> n
 
 
 class DrydenWindModel:
-    """First-order Dryden-like correlated stochastic wind gust generator around mean wind_ms."""
+    """Wind gusts as a first-order Gauss-Markov process around the mean wind.
+
+    This is a simplification of the Dryden turbulence model (MIL-F-8785C): one exponential
+    correlation time per axis instead of the altitude- and airspeed-dependent shaping filters.
+    """
 
     def __init__(self, mean_wind_ms: list[float] | np.ndarray | None = None, seed: int = 101) -> None:
         self._rng = np.random.default_rng(seed)

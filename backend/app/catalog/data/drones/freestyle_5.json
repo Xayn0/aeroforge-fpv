@@ -1,0 +1,912 @@
+{
+  "id": "freestyle_5",
+  "name": "5\" Freestyle",
+  "tagline": "Representative 6S 5-inch freestyle quad (Apex / Nazgul class)",
+  "category": "freestyle",
+  "difficulty": "advanced",
+  "price_usd": 385.0,
+  "auw_g": 645.0,
+  "wheelbase_mm": 225.0,
+  "prop_size_label": "5.1x4.3x3 tri-blade",
+  "description": "A typical 5-inch 6S freestyle quad: true-X carbon frame, F722 flight controller on a 55 A BLHeli_32 4-in-1, 2207 1950KV motors, ExpressLRS and a DJI O3 Air Unit. Around 10:1 thrust-to-weight.",
+  "flight_feel_summary": "Locked-in and violent: ~21 % hover, instant punch, clean propwash recovery thanks to RPM filtering. Carries momentum through dives; demands acro skill.",
+  "visual_accent": "#ff3b30",
+  "radar_scores": {
+    "speed": 90.0,
+    "agility": 95.0,
+    "stability": 66.0,
+    "efficiency": 55.0,
+    "cost_value": 70.0,
+    "simplicity": 45.0
+  },
+  "default_pid": {
+    "roll": {
+      "p": 45.0,
+      "i": 80.0,
+      "d": 40.0,
+      "ff": 120.0
+    },
+    "pitch": {
+      "p": 47.0,
+      "i": 84.0,
+      "d": 46.0,
+      "ff": 125.0
+    },
+    "yaw": {
+      "p": 45.0,
+      "i": 80.0,
+      "d": 0.0,
+      "ff": 120.0
+    },
+    "angle_gain": 5.0,
+    "angle_limit_deg": 60.0,
+    "d_lpf_hz": 120.0,
+    "tpa_rate": 0.65,
+    "tpa_breakpoint": 0.35
+  },
+  "default_rates": {
+    "center_dps": [
+      220.0,
+      220.0,
+      200.0
+    ],
+    "max_dps": [
+      820.0,
+      820.0,
+      640.0
+    ],
+    "expo": [
+      0.55,
+      0.55,
+      0.45
+    ]
+  },
+  "bom": [
+    {
+      "id": "frame",
+      "category": "frame",
+      "name": "Apex5 / Nazgul-class 5\" frame",
+      "spec": "225 mm true-X, 5 mm T700 arms, 30.5 stack, hardware",
+      "qty": 1,
+      "unit_price_usd": 49.99,
+      "unit_weight_g": 145.0,
+      "purpose": "Stiff, symmetric true-X: identical roll/pitch inertia makes tuning easy.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=apex+5+frame"
+    },
+    {
+      "id": "fc",
+      "category": "fc",
+      "name": "F722 flight controller",
+      "spec": "STM32F722, ICM-42688-P, DPS310 baro, 16 MB flash, 10 V/5 V BEC, 30.5x30.5",
+      "qty": 1,
+      "unit_price_usd": 39.99,
+      "unit_weight_g": 8.2,
+      "purpose": "The brain: 8 kHz gyro, RPM filtering, OSD over MSP for the O3.",
+      "url": "https://www.speedybee.com/"
+    },
+    {
+      "id": "esc",
+      "category": "esc_mosfet",
+      "name": "55A BLHeli_32 4-in-1 ESC",
+      "spec": "3-6S, 55 A cont./65 A burst per motor, 30.5x30.5, current sensor",
+      "qty": 1,
+      "unit_price_usd": 49.99,
+      "unit_weight_g": 14.5,
+      "purpose": "Drives the four 2207 motors; bidirectional DShot gives the FC per-motor RPM.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=55a+4in1+esc"
+    },
+    {
+      "id": "motor",
+      "category": "motor",
+      "name": "2207 1950KV brushless",
+      "spec": "22x7 mm stator, 5 mm shaft, 6S, N52H magnets",
+      "qty": 4,
+      "unit_price_usd": 17.99,
+      "unit_weight_g": 34.0,
+      "purpose": "The standard 6S freestyle motor — huge torque for flips and punch-outs.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=2207+1950kv"
+    },
+    {
+      "id": "prop",
+      "category": "prop",
+      "name": "5.1x4.3x3 tri-blade",
+      "spec": "5.1\" tri-blade, 5 mm bore, PC",
+      "qty": 4,
+      "unit_price_usd": 0.8,
+      "unit_weight_g": 4.4,
+      "purpose": "Balanced grip and top speed for freestyle.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=5.1x4.3x3"
+    },
+    {
+      "id": "rx",
+      "category": "rx",
+      "name": "ExpressLRS 2.4 GHz RX",
+      "spec": "EP1/RP1-class, CRSF 420k, T-antenna",
+      "qty": 1,
+      "unit_price_usd": 12.99,
+      "unit_weight_g": 1.2,
+      "purpose": "Low-latency 250-500 Hz control link with telemetry.",
+      "url": "https://www.expresslrs.org/hardware/receiver-selection/"
+    },
+    {
+      "id": "vtx",
+      "category": "vtx_cam",
+      "name": "DJI O3 Air Unit",
+      "spec": "1080p/100 fps camera + 4K recording, 29.5 ms latency, 7.4-26.4 V",
+      "qty": 1,
+      "unit_price_usd": 129.0,
+      "unit_weight_g": 36.4,
+      "purpose": "Digital HD camera + transmitter + 4K recorder in one module.",
+      "url": "https://www.dji.com/o3-air-unit"
+    },
+    {
+      "id": "battery",
+      "category": "battery",
+      "name": "6S 1300 mAh 120C LiPo",
+      "spec": "22.2 V, XT60, 230 g",
+      "qty": 1,
+      "unit_price_usd": 34.99,
+      "unit_weight_g": 230.0,
+      "purpose": "High-C pack for 100 A+ punch-outs with minimal sag.",
+      "url": "https://pyrodrone.com/search?q=6s+1300mah"
+    },
+    {
+      "id": "tpu",
+      "category": "misc",
+      "name": "TPU print kit",
+      "spec": "O3 camera mount, antenna mounts, XT60 holder, arm guards",
+      "qty": 1,
+      "unit_price_usd": 5.99,
+      "unit_weight_g": 25.0,
+      "purpose": "Protects the expensive bits in a crash.",
+      "url": "https://www.printables.com/search/models?q=apex%205%20tpu"
+    },
+    {
+      "id": "cap",
+      "category": "misc",
+      "name": "1000 uF 35 V cap + XT60 pigtail",
+      "spec": "Panasonic FM low-ESR, 12 AWG pigtail",
+      "qty": 1,
+      "unit_price_usd": 4.99,
+      "unit_weight_g": 8.0,
+      "purpose": "Kills voltage spikes from 6S regen braking that would otherwise kill ESC FETs.",
+      "url": "https://www.digikey.com/en/products/result?keywords=1000uF+35V+low+ESR"
+    },
+    {
+      "id": "misc",
+      "category": "misc",
+      "name": "Straps, wires & hardware",
+      "spec": "2x battery straps, grip pad, 14 AWG/24 AWG wire, heat-shrink, buzzer",
+      "qty": 1,
+      "unit_price_usd": 6.0,
+      "unit_weight_g": 23.1,
+      "purpose": "Battery straps and wiring add up fast on a 5\".",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=battery+strap"
+    }
+  ],
+  "wiring_nodes": [
+    {
+      "id": "bat",
+      "label": "6S 1300 mAh 120C",
+      "subtitle": "22.2 V · XT60",
+      "category": "power",
+      "x": 20.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "19.8-25.2 V",
+      "pins": [
+        "BAT+",
+        "BAT-"
+      ],
+      "plain_explanation": "The 6S battery — high voltage means less current for the same power.",
+      "engineer_detail": "~45 mOhm IR; 120 A punch sags ~5.4 V (0.9 V/cell)."
+    },
+    {
+      "id": "cap",
+      "label": "1000 uF 35 V",
+      "subtitle": "Low-ESR cap",
+      "category": "misc",
+      "x": 200.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "35 V",
+      "pins": [
+        "+",
+        "-"
+      ],
+      "plain_explanation": "Absorbs voltage spikes.",
+      "engineer_detail": "Regenerative braking during prop-wash recovery produces 35 V+ spikes on 6S without it."
+    },
+    {
+      "id": "rx",
+      "label": "ELRS 2.4 GHz",
+      "subtitle": "CRSF · UART2",
+      "category": "rx",
+      "x": 200.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "TX",
+        "RX",
+        "5V",
+        "GND"
+      ],
+      "plain_explanation": "Receives stick commands.",
+      "engineer_detail": "CRSF 420 kbaud, 500 Hz, telemetry with LQ/RSSI/battery back to the radio."
+    },
+    {
+      "id": "vtx",
+      "label": "DJI O3 Air Unit",
+      "subtitle": "1080p HD · MSP OSD",
+      "category": "vtx",
+      "x": 390.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "10 V BEC",
+      "pins": [
+        "TX",
+        "RX",
+        "10V",
+        "GND"
+      ],
+      "plain_explanation": "Camera + HD video link + 4K recorder.",
+      "engineer_detail": "MSP DisplayPort on UART1; powered from FC 10 V BEC (2 A, ~9 W draw)."
+    },
+    {
+      "id": "buzzer",
+      "label": "Lost-model buzzer",
+      "subtitle": "5 V · BZ pad",
+      "category": "misc",
+      "x": 580.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "BZ+",
+        "BZ-"
+      ],
+      "plain_explanation": "Beeps so you can find the quad in tall grass.",
+      "engineer_detail": "Driven by FC BZ- (open-drain); BEEPER mode on AUX3."
+    },
+    {
+      "id": "fc",
+      "label": "F722 Flight Controller",
+      "subtitle": "STM32F722 · ICM-42688-P",
+      "category": "mcu",
+      "x": 390.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "3.3 V",
+      "pins": [
+        "UART1",
+        "UART2",
+        "ESC 8P",
+        "10V",
+        "5V",
+        "BZ"
+      ],
+      "plain_explanation": "The brain: runs Betaflight's 8 kHz control loop.",
+      "engineer_detail": "216 MHz Cortex-M7, 8 kHz gyro / 8 kHz PID, 3-harmonic RPM filter, 16 MB blackbox, DPS310 baro."
+    },
+    {
+      "id": "esc",
+      "label": "55A 4-in-1 ESC",
+      "subtitle": "BLHeli_32 · 30.5x30.5",
+      "category": "esc",
+      "x": 580.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "6S",
+      "pins": [
+        "M1-M4 A/B/C",
+        "VBAT",
+        "8P"
+      ],
+      "plain_explanation": "Four motor drivers on one board.",
+      "engineer_detail": "48 kHz PWM, bidirectional DShot600, 55 A cont. per motor, 220 A burst total."
+    },
+    {
+      "id": "led",
+      "label": "WS2812 LED strip",
+      "subtitle": "Orientation lights",
+      "category": "misc",
+      "x": 580.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "DIN",
+        "5V",
+        "GND"
+      ],
+      "plain_explanation": "Rear lights that show which way the quad is facing (and look great).",
+      "engineer_detail": "Addressable RGB on the LED pad (timer DMA); ~20 mA per LED at full white, keep under 1 A on the 5 V BEC."
+    },
+    {
+      "id": "m3",
+      "label": "M4 FL",
+      "subtitle": "2207 1950KV · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "6S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The front-left motor spins CW.",
+      "engineer_detail": "M3 Front-Left CW: ~38 A peak, tau ~26 ms."
+    },
+    {
+      "id": "m1",
+      "label": "M2 FR",
+      "subtitle": "2207 1950KV · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 150.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "6S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The front-right motor spins CCW.",
+      "engineer_detail": "M1 Front-Right CCW: ~38 A peak, tau ~26 ms."
+    },
+    {
+      "id": "m2",
+      "label": "M3 RL",
+      "subtitle": "2207 1950KV · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 270.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "6S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The rear-left motor spins CCW.",
+      "engineer_detail": "M2 Rear-Left CCW: ~38 A peak, tau ~26 ms."
+    },
+    {
+      "id": "m0",
+      "label": "M1 RR",
+      "subtitle": "2207 1950KV · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "6S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The rear-right motor spins CW.",
+      "engineer_detail": "M0 Rear-Right CW: ~38 A peak, tau ~26 ms."
+    }
+  ],
+  "wiring_edges": [
+    {
+      "id": "e_bat_esc",
+      "source": "bat",
+      "target": "esc",
+      "source_pin": "BAT+",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "XT60 main power",
+      "max_current_a": 150.0,
+      "notes": "12 AWG leads; keep under 8 cm."
+    },
+    {
+      "id": "e_bat_cap",
+      "source": "bat",
+      "target": "cap",
+      "source_pin": "BAT+",
+      "target_pin": "+",
+      "bus_type": "power_vbat",
+      "label": "Spike filter",
+      "max_current_a": null,
+      "notes": "Solder on the ESC pads, cap leads short."
+    },
+    {
+      "id": "e_esc_fc",
+      "source": "esc",
+      "target": "fc",
+      "source_pin": "8P",
+      "target_pin": "ESC 8P",
+      "bus_type": "power_vbat",
+      "label": "8-pin harness: VBAT, GND, CUR, TLM",
+      "max_current_a": 3.0,
+      "notes": "Current sensor scale = 386 for this ESC."
+    },
+    {
+      "id": "e_fc_esc",
+      "source": "fc",
+      "target": "esc",
+      "source_pin": "ESC 8P",
+      "target_pin": "8P",
+      "bus_type": "signal_dshot",
+      "label": "Bidir DShot600 x4",
+      "max_current_a": null,
+      "notes": "Same harness carries all four motor signals."
+    },
+    {
+      "id": "e_rx_fc",
+      "source": "rx",
+      "target": "fc",
+      "source_pin": "TX/RX",
+      "target_pin": "UART2",
+      "bus_type": "bus_uart",
+      "label": "CRSF 420k",
+      "max_current_a": null,
+      "notes": "Cross TX/RX."
+    },
+    {
+      "id": "e_fc_rx_pwr",
+      "source": "fc",
+      "target": "rx",
+      "source_pin": "5V",
+      "target_pin": "5V",
+      "bus_type": "power_5v",
+      "label": "RX 5 V",
+      "max_current_a": 0.1,
+      "notes": "From FC 5 V BEC."
+    },
+    {
+      "id": "e_fc_vtx",
+      "source": "fc",
+      "target": "vtx",
+      "source_pin": "UART1",
+      "target_pin": "TX/RX",
+      "bus_type": "bus_uart",
+      "label": "MSP DisplayPort",
+      "max_current_a": null,
+      "notes": "OSD elements rendered by the goggles."
+    },
+    {
+      "id": "e_fc_vtx_pwr",
+      "source": "fc",
+      "target": "vtx",
+      "source_pin": "10V",
+      "target_pin": "10V",
+      "bus_type": "power_vbat",
+      "label": "O3 10 V",
+      "max_current_a": 2.0,
+      "notes": "Never run the O3 without an antenna."
+    },
+    {
+      "id": "e_fc_buzzer",
+      "source": "fc",
+      "target": "buzzer",
+      "source_pin": "BZ",
+      "target_pin": "BZ-",
+      "bus_type": "signal_pwm",
+      "label": "Buzzer",
+      "max_current_a": 0.05,
+      "notes": "Beeps on RX loss and BEEPER switch."
+    },
+    {
+      "id": "e_fc_led",
+      "source": "fc",
+      "target": "led",
+      "source_pin": "LED",
+      "target_pin": "DIN",
+      "bus_type": "signal_pwm",
+      "label": "LED data",
+      "max_current_a": 0.6,
+      "notes": "800 kHz WS2812 protocol from a timer DMA channel."
+    },
+    {
+      "id": "e_esc_m0",
+      "source": "esc",
+      "target": "m0",
+      "source_pin": "M1 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M1 (Rear-Right CW)",
+      "max_current_a": 55.0,
+      "notes": "Solder 3 motor wires per corner; reverse in BLHeli_32 Suite if needed."
+    },
+    {
+      "id": "e_esc_m1",
+      "source": "esc",
+      "target": "m1",
+      "source_pin": "M2 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M2 (Front-Right CCW)",
+      "max_current_a": 55.0,
+      "notes": "Solder 3 motor wires per corner; reverse in BLHeli_32 Suite if needed."
+    },
+    {
+      "id": "e_esc_m2",
+      "source": "esc",
+      "target": "m2",
+      "source_pin": "M3 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M3 (Rear-Left CCW)",
+      "max_current_a": 55.0,
+      "notes": "Solder 3 motor wires per corner; reverse in BLHeli_32 Suite if needed."
+    },
+    {
+      "id": "e_esc_m3",
+      "source": "esc",
+      "target": "m3",
+      "source_pin": "M4 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M4 (Front-Left CW)",
+      "max_current_a": 55.0,
+      "notes": "Solder 3 motor wires per corner; reverse in BLHeli_32 Suite if needed."
+    }
+  ],
+  "assembly_steps": [
+    {
+      "step": 1,
+      "title": "Frame & motors",
+      "summary": "Build the frame and mount the 2207s.",
+      "details": [
+        "Thread-lock arm bolts; M3x6 motor screws for 5 mm arms.",
+        "Route motor wires through arm channels, heat-shrink protect."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "2.0/2.5 mm hex",
+        "Thread-lock"
+      ],
+      "verify_check": "No screw touches a winding; motors spin freely."
+    },
+    {
+      "step": 2,
+      "title": "ESC & power",
+      "summary": "Install the 4-in-1 on grommets, solder XT60 and cap.",
+      "details": [
+        "Arrow forward; ESC at the bottom of the stack.",
+        "12 AWG XT60 pigtail + 1000 uF cap on the main pads.",
+        "Smoke-stopper on first power-up."
+      ],
+      "safety_warning": "6S LiPos store enough energy to start fires. Solder on a heat-proof mat and never leave a charging pack unattended.",
+      "tools_needed": [
+        "Soldering iron (420 C, chisel tip)",
+        "Smoke stopper"
+      ],
+      "verify_check": "Smoke stopper stays dim; ESC beeps cell count (6)."
+    },
+    {
+      "step": 3,
+      "title": "FC stack & harness",
+      "summary": "Mount the F722 on top with the 8-pin harness.",
+      "details": [
+        "Use the 8-pin harness — check pinout order matches on both ends.",
+        "Soft-mount grommets, not over-tightened."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "M3 nylon nuts"
+      ],
+      "verify_check": "Configurator connects; ESC telemetry shows 4 motors."
+    },
+    {
+      "step": 4,
+      "title": "Receiver, O3 & buzzer",
+      "summary": "Wire ELRS to UART2, O3 to UART1 + 10 V, buzzer to BZ.",
+      "details": [
+        "O3: TX->R1, RX->T1, 10V, GND.",
+        "ELRS: TX->R2, RX->T2, 5V, GND.",
+        "Buzzer: + to 5V, - to BZ-."
+      ],
+      "safety_warning": "Never power the O3 without its antenna attached — the RF stage can be damaged within seconds.",
+      "tools_needed": [
+        "DJI goggles",
+        "ELRS radio"
+      ],
+      "verify_check": "Goggles show OSD; Receiver tab shows live sticks."
+    },
+    {
+      "step": 5,
+      "title": "Configure",
+      "summary": "Paste the AeroForge diff, set rates, check motors props-off.",
+      "details": [
+        "CLI: paste freestyle_5_bf45.txt, save.",
+        "Motors tab: props-in directions, check order M1..M4.",
+        "Set failsafe stage 2 to DROP for freestyle."
+      ],
+      "safety_warning": "Props OFF whenever the battery is plugged in on the bench.",
+      "tools_needed": [
+        "Betaflight Configurator"
+      ],
+      "verify_check": "Arm on AUX1 works only with throttle low; failsafe disarms."
+    },
+    {
+      "step": 6,
+      "title": "Maiden & blackbox",
+      "summary": "Fly a pack, record blackbox, check noise.",
+      "details": [
+        "Expect ~21 % hover throttle.",
+        "Record blackbox at 2 kHz; check gyro noise floor < -20 dB above 100 Hz.",
+        "Feel motors after a hard pack: warm is fine, too hot to touch means D is too high."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Blackbox Explorer",
+        "PIDtoolbox"
+      ],
+      "verify_check": "Clean, quiet motors; no mid-throttle oscillation."
+    }
+  ],
+  "patterns": [
+    {
+      "title": "10:1 thrust-to-weight changes everything",
+      "takeaway": "At ~21 % hover there is 4x reserve for punch-outs and flips — the quad is power-limited only by battery sag.",
+      "why_it_matters": "Freestyle moves (dives, power loops) need that reserve to recover from 0 m/s pointing at the ground."
+    },
+    {
+      "title": "RPM filtering is why modern quads fly clean",
+      "takeaway": "Bidirectional DShot reports each motor's RPM so notch filters track motor noise exactly.",
+      "why_it_matters": "Less filtering delay = higher D gains without hot motors = less propwash."
+    },
+    {
+      "title": "Voltage sag sets your real power",
+      "takeaway": "A 6S 1300 pack sags ~0.9 V/cell at 120 A — power drops ~20 % on a hard punch late in the pack.",
+      "why_it_matters": "The sim's battery model reproduces late-pack sluggishness."
+    },
+    {
+      "title": "True-X symmetry simplifies tuning",
+      "takeaway": "Equal roll and pitch inertia means near-identical PIDs on both axes.",
+      "why_it_matters": "Stretched-X frames need ~5-10 % more pitch P/D to feel the same."
+    }
+  ],
+  "resources": [
+    {
+      "title": "Betaflight 4.5 tuning",
+      "kind": "docs",
+      "url": "https://betaflight.com/docs/wiki",
+      "description": "Official tuning notes and filter docs."
+    },
+    {
+      "title": "Betaflight Configurator",
+      "kind": "firmware",
+      "url": "https://github.com/betaflight/betaflight-configurator/releases",
+      "description": "Download the configurator."
+    },
+    {
+      "title": "PIDtoolbox",
+      "kind": "firmware",
+      "url": "https://github.com/bw1129/PIDtoolbox",
+      "description": "Step response and noise analysis from blackbox logs."
+    },
+    {
+      "title": "Oscar Liang — FPV drone build guide",
+      "kind": "guide",
+      "url": "https://oscarliang.com/?s=build+fpv+drone",
+      "description": "Step-by-step 5\" builds."
+    },
+    {
+      "title": "DJI O3 Air Unit",
+      "kind": "parts",
+      "url": "https://www.dji.com/o3-air-unit",
+      "description": "Specs and wiring for the O3."
+    }
+  ],
+  "firmware_filename": "freestyle_5_bf45.txt",
+  "firmware_language": "cli",
+  "design": {
+    "mass_kg": 0.645,
+    "twr": 10.6,
+    "wheelbase_mm": 225.0,
+    "prop_diam_in": 5.1,
+    "prop_pitch_in": 4.3,
+    "motor_kv": 1950.0,
+    "cells": 6,
+    "capacity_mah": 1300.0,
+    "internal_r_ohm": 0.045,
+    "load_factor": 0.72,
+    "idle_frac": 0.12,
+    "motor_tau_s": 0.026,
+    "motor_mass_frac": 0.24,
+    "max_speed_ms": 42.0,
+    "flight_time_min": 4.2,
+    "cq_ct": 0.1,
+    "ducted": false,
+    "ground_effect_strength": 1.0,
+    "propwash_sensitivity": 0.35,
+    "camera_tilt_deg": 30.0,
+    "gyro_noise_dps": 1.0,
+    "motor_efficiency": 0.78,
+    "angular_drag_coeffs": [
+      0.002,
+      0.001,
+      0.002
+    ]
+  },
+  "pcb": {
+    "generator": "betaflight_fc",
+    "board_name": "Generic F722 30.5 mm stack FC (illustrative)",
+    "size_mm": 36.0,
+    "hole_spacing_mm": 30.5,
+    "hole_d_mm": 3.2,
+    "mounting_label": "30.5x30.5mm",
+    "layers": 4,
+    "copper_oz": 1.0,
+    "summary": "Illustrative layout, not a real product. Four-layer 30.5x30.5 stack FC: STM32F722 with ICM-42688-P on its own SPI, DPS310 baro, 16 MB flash, 5 V and 10 V BECs and an 8-pin JST-SH harness to the 55 A 4-in-1 ESC below.",
+    "notes": [
+      "Layer stack: L1 signals, L2 solid GND, L3 power (5V/10V/VBAT sense), L4 signals.",
+      "Gyro on SPI1 with an isolated 3.3 V LDO; placed on the board centroid.",
+      "8-pin ESC harness: VBAT, GND, CUR, TLM, M1, M2, M3, M4.",
+      "10 V BEC (2 A) for the O3, 5 V BEC (2 A) for RX, buzzer, LEDs.",
+      "Two UARTs: UART1 = MSP DisplayPort (O3), UART2 = CRSF (ELRS)."
+    ],
+    "mcu": "STM32F722RET6 (216 MHz Cortex-M7)",
+    "gyro": "ICM-42688-P",
+    "esc_amps": null,
+    "esc_mcu": "",
+    "uart_pads": [
+      [
+        "T1",
+        "UART1_TX",
+        "UART1 TX -> O3 RX"
+      ],
+      [
+        "T2",
+        "UART2_TX",
+        "UART2 TX -> ELRS RX"
+      ],
+      [
+        "R1",
+        "UART1_RX",
+        "UART1 RX <- O3 TX"
+      ],
+      [
+        "R2",
+        "UART2_RX",
+        "UART2 RX <- ELRS TX"
+      ],
+      [
+        "10V",
+        "10V_BEC",
+        "10 V 2 A for O3"
+      ],
+      [
+        "5V",
+        "5V_BEC",
+        "5 V 2 A"
+      ],
+      [
+        "G1",
+        "GND",
+        "Ground"
+      ],
+      [
+        "G2",
+        "GND2",
+        "Ground"
+      ],
+      [
+        "BZ-",
+        "BZ-",
+        "Buzzer negative (open drain)"
+      ],
+      [
+        "LED",
+        "LED",
+        "WS2812 LED strip data"
+      ]
+    ],
+    "extra_ics": [
+      [
+        "U3",
+        "DPS310",
+        "I2C_BARO",
+        0.3,
+        0.25,
+        2.0,
+        "DPS310 barometer on I2C"
+      ],
+      [
+        "U4",
+        "Flash",
+        "SPI_FLASH",
+        0.7,
+        0.25,
+        2.6,
+        "16 MB blackbox flash"
+      ],
+      [
+        "U5",
+        "10V BEC",
+        "10V_BEC",
+        0.3,
+        0.74,
+        3.0,
+        "10 V 2 A buck for the O3"
+      ],
+      [
+        "U6",
+        "5V BEC",
+        "5V_BEC",
+        0.7,
+        0.74,
+        3.0,
+        "5 V 2 A buck"
+      ],
+      [
+        "J1",
+        "ESC 8P",
+        "ESC_HARNESS",
+        0.5,
+        0.84,
+        2.8,
+        "JST-SH 8-pin to the 4-in-1 ESC"
+      ]
+    ],
+    "open_source_url": "https://github.com/betaflight/config"
+  },
+  "firmware": {
+    "kind": "betaflight_cli",
+    "title": "5\" Freestyle: generated Betaflight 4.5 CLI diff (review before use)",
+    "cli": {
+      "mcu_line": "STM32F7X2 (S7X2)",
+      "board_name": "SPEEDYBEEF7V3",
+      "manufacturer_id": "SPBE",
+      "features": [
+        "TELEMETRY",
+        "OSD",
+        "AIRMODE",
+        "LED_STRIP"
+      ],
+      "serial": [
+        "serial 20 1 115200 57600 0 115200",
+        "serial 0 131073 115200 57600 0 115200",
+        "serial 1 64 115200 57600 0 115200"
+      ],
+      "aux": [
+        "aux 0 0 0 1700 2100 0 0",
+        "aux 1 1 1 1300 1700 0 0",
+        "aux 2 2 1 1700 2100 0 0",
+        "aux 3 13 2 1700 2100 0 0",
+        "aux 4 35 3 1700 2100 0 0"
+      ],
+      "master": [
+        "set serialrx_provider = CRSF",
+        "set motor_poles = 14",
+        "set motor_idle = 550",
+        "set osd_displayport_device = MSP",
+        "set displayport_msp_serial = 0",
+        "set vcd_video_system = HD",
+        "set ibata_scale = 386",
+        "set small_angle = 180",
+        "set failsafe_procedure = DROP",
+        "set rpm_filter_min_hz = 120"
+      ],
+      "profile_extra": [
+        "set dyn_idle_min_rpm = 35",
+        "set iterm_relax_cutoff = 15",
+        "set feedforward_jitter_factor = 7",
+        "set simplified_pids_mode = OFF"
+      ],
+      "rate_extra": [
+        "set throttle_limit_type = OFF"
+      ]
+    }
+  }
+}

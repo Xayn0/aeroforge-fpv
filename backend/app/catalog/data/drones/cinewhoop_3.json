@@ -1,0 +1,806 @@
+{
+  "id": "cinewhoop_3",
+  "name": "3\" Cinewhoop",
+  "tagline": "Representative 4S ducted HD camera platform (CineLog30 class)",
+  "category": "cinewhoop",
+  "difficulty": "intermediate",
+  "price_usd": 290.0,
+  "auw_g": 255.0,
+  "wheelbase_mm": 127.0,
+  "prop_size_label": "3\" 5-blade (ducted)",
+  "description": "A 255 g, 4S, fully ducted 3-inch cinewhoop with an F722 35 A AIO, 1404 3800KV motors, Walksnail HD video and a naked 4K action camera, built for smooth proximity shots.",
+  "flight_feel_summary": "Heavy, planted and smooth with moderate ~37 % hover. Strong propwash when descending through its own wake; rewards gentle, cinematic stick work.",
+  "visual_accent": "#f6a609",
+  "radar_scores": {
+    "speed": 45.0,
+    "agility": 52.0,
+    "stability": 80.0,
+    "efficiency": 46.0,
+    "cost_value": 62.0,
+    "simplicity": 66.0
+  },
+  "default_pid": {
+    "roll": {
+      "p": 52.0,
+      "i": 95.0,
+      "d": 46.0,
+      "ff": 80.0
+    },
+    "pitch": {
+      "p": 56.0,
+      "i": 100.0,
+      "d": 50.0,
+      "ff": 85.0
+    },
+    "yaw": {
+      "p": 50.0,
+      "i": 90.0,
+      "d": 0.0,
+      "ff": 80.0
+    },
+    "angle_gain": 5.5,
+    "angle_limit_deg": 50.0,
+    "d_lpf_hz": 100.0,
+    "tpa_rate": 0.45,
+    "tpa_breakpoint": 0.55
+  },
+  "default_rates": {
+    "center_dps": [
+      170.0,
+      170.0,
+      150.0
+    ],
+    "max_dps": [
+      560.0,
+      560.0,
+      420.0
+    ],
+    "expo": [
+      0.35,
+      0.35,
+      0.3
+    ]
+  },
+  "bom": [
+    {
+      "id": "frame",
+      "category": "frame",
+      "name": "CineLog30-class 3\" ducted frame",
+      "spec": "127 mm, 3 mm carbon base, PC ducts, TPU bumpers, hardware",
+      "qty": 1,
+      "unit_price_usd": 34.99,
+      "unit_weight_g": 64.0,
+      "purpose": "Rigid carbon core with full ducts — props are shielded for close-proximity cinematic shots.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=cinelog30+frame"
+    },
+    {
+      "id": "aio",
+      "category": "fc",
+      "name": "F722 AIO 35A (AM32)",
+      "spec": "STM32F722, ICM-42688-P, 4x 35 A AM32 ESC, 20x20 mm, 10 V BEC",
+      "qty": 1,
+      "unit_price_usd": 49.99,
+      "unit_weight_g": 7.0,
+      "purpose": "Flight controller and four ESCs on one board — simpler wiring in a cramped duct frame.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=f722+aio+35a"
+    },
+    {
+      "id": "motor",
+      "category": "motor",
+      "name": "1404 3800KV brushless",
+      "spec": "14x4 mm stator, 1.5 mm shaft, 4S, 9.8 g",
+      "qty": 4,
+      "unit_price_usd": 14.99,
+      "unit_weight_g": 9.8,
+      "purpose": "Torquey enough to spin 5-blade ducted props smoothly at low RPM.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=1404+3800kv"
+    },
+    {
+      "id": "prop",
+      "category": "prop",
+      "name": "3\" 5-blade ducted prop",
+      "spec": "76 mm, 3x1.8x5, 1.5 mm shaft (T-mount)",
+      "qty": 4,
+      "unit_price_usd": 0.6,
+      "unit_weight_g": 1.6,
+      "purpose": "Five blades load the small disc evenly — more thrust per diameter, less jello.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=3+inch+5+blade+prop"
+    },
+    {
+      "id": "rx",
+      "category": "rx",
+      "name": "ExpressLRS 2.4 GHz nano RX",
+      "spec": "EP2-class, 0.4 g + T-antenna, CRSF 420k baud",
+      "qty": 1,
+      "unit_price_usd": 11.99,
+      "unit_weight_g": 0.8,
+      "purpose": "Tiny long-range control link; telemetry back to the radio.",
+      "url": "https://www.expresslrs.org/hardware/receiver-selection/"
+    },
+    {
+      "id": "vtx",
+      "category": "vtx_cam",
+      "name": "Walksnail Avatar HD Mini kit",
+      "spec": "1080p/60, 22 ms latency, 1S-6S input (O3 alternative)",
+      "qty": 1,
+      "unit_price_usd": 59.99,
+      "unit_weight_g": 9.5,
+      "purpose": "Digital HD video link; DJI O3 also fits if you accept +27 g.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=walksnail+avatar+mini"
+    },
+    {
+      "id": "actioncam",
+      "category": "vtx_cam",
+      "name": "Naked action cam (4K)",
+      "spec": "RunCam Thumb 2 / naked GoPro class, 4K/60, gyroflow-ready",
+      "qty": 1,
+      "unit_price_usd": 49.99,
+      "unit_weight_g": 18.0,
+      "purpose": "Records stabilised 4K — the whole point of a cinewhoop.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=naked+action+camera"
+    },
+    {
+      "id": "battery",
+      "category": "battery",
+      "name": "4S 850 mAh 100C LiPo",
+      "spec": "14.8 V, XT30, 100 g",
+      "qty": 1,
+      "unit_price_usd": 22.99,
+      "unit_weight_g": 100.0,
+      "purpose": "Big enough for ~5 min of cruise with a camera on board.",
+      "url": "https://pyrodrone.com/search?q=4s+850mah"
+    },
+    {
+      "id": "misc",
+      "category": "misc",
+      "name": "Mounts, cap & hardware",
+      "spec": "TPU cam mount, 470 uF 35 V cap, XT30 pigtail, straps, screws",
+      "qty": 1,
+      "unit_price_usd": 6.0,
+      "unit_weight_g": 10.1,
+      "purpose": "Low-ESR cap is mandatory: 5-blade props on 4S create big voltage spikes.",
+      "url": "https://www.digikey.com/en/products/result?keywords=470uF+35V+low+ESR"
+    }
+  ],
+  "wiring_nodes": [
+    {
+      "id": "bat",
+      "label": "4S 850 mAh LiPo",
+      "subtitle": "14.8 V · XT30",
+      "category": "power",
+      "x": 20.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "13.2-16.8 V",
+      "pins": [
+        "BAT+",
+        "BAT-"
+      ],
+      "plain_explanation": "The battery feeding the whole quad.",
+      "engineer_detail": "~60 mOhm pack IR, ~38 A full-throttle peak, ~9 A cruise."
+    },
+    {
+      "id": "cap",
+      "label": "470 uF 35 V",
+      "subtitle": "Low-ESR cap",
+      "category": "misc",
+      "x": 200.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "35 V",
+      "pins": [
+        "+",
+        "-"
+      ],
+      "plain_explanation": "Shock absorber for the power wires.",
+      "engineer_detail": "Absorbs ESC regenerative spikes during braking; solder at the AIO pads."
+    },
+    {
+      "id": "rx",
+      "label": "ELRS 2.4 GHz RX",
+      "subtitle": "CRSF · UART1",
+      "category": "rx",
+      "x": 200.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "TX",
+        "RX",
+        "5V",
+        "GND"
+      ],
+      "plain_explanation": "Receives your stick commands.",
+      "engineer_detail": "CRSF 420 kbaud, 250 Hz packet rate, telemetry with LQ/RSSI."
+    },
+    {
+      "id": "vtx",
+      "label": "Walksnail Avatar Mini",
+      "subtitle": "1080p HD · MSP OSD",
+      "category": "vtx",
+      "x": 390.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "VBAT (1S-6S)",
+      "pins": [
+        "TX",
+        "RX",
+        "VBAT",
+        "GND"
+      ],
+      "plain_explanation": "The HD video link to your goggles.",
+      "engineer_detail": "MSP DisplayPort OSD over UART2; set osd_displayport_device = MSP."
+    },
+    {
+      "id": "fc",
+      "label": "F722 AIO — FC",
+      "subtitle": "STM32F722 · ICM-42688-P",
+      "category": "mcu",
+      "x": 390.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "3.3 V",
+      "pins": [
+        "UART1",
+        "UART2",
+        "DSHOT x4",
+        "10V",
+        "5V"
+      ],
+      "plain_explanation": "The flight controller section of the AIO board.",
+      "engineer_detail": "8 kHz gyro / 4 kHz PID, RPM filtering, 10 V BEC for HD video."
+    },
+    {
+      "id": "esc",
+      "label": "AIO — 4x 35A ESC",
+      "subtitle": "AM32 · AT32F421",
+      "category": "esc",
+      "x": 580.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "4S",
+      "pins": [
+        "M1-M4 A/B/C",
+        "VBAT"
+      ],
+      "plain_explanation": "Four motor drivers on the same board.",
+      "engineer_detail": "AM32 firmware, 48 kHz PWM, bidirectional DShot, variable PWM for smooth low-RPM cinematic flight."
+    },
+    {
+      "id": "actioncam",
+      "label": "Naked Action Cam",
+      "subtitle": "4K · gyroflow",
+      "category": "misc",
+      "x": 580.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "5V",
+        "GND"
+      ],
+      "plain_explanation": "Records the cinematic footage.",
+      "engineer_detail": "Powered from the FC 5 V BEC (2 A); soft-mounted on TPU to keep jello out."
+    },
+    {
+      "id": "m3",
+      "label": "M4 FL",
+      "subtitle": "1404 3800KV · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "4S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The front-left motor spins CW inside its duct.",
+      "engineer_detail": "M3 Front-Left CW: ~9 A peak, tau ~28 ms with heavy 5-blade prop."
+    },
+    {
+      "id": "m1",
+      "label": "M2 FR",
+      "subtitle": "1404 3800KV · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 150.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "4S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The front-right motor spins CCW inside its duct.",
+      "engineer_detail": "M1 Front-Right CCW: ~9 A peak, tau ~28 ms with heavy 5-blade prop."
+    },
+    {
+      "id": "m2",
+      "label": "M3 RL",
+      "subtitle": "1404 3800KV · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 270.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "4S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The rear-left motor spins CCW inside its duct.",
+      "engineer_detail": "M2 Rear-Left CCW: ~9 A peak, tau ~28 ms with heavy 5-blade prop."
+    },
+    {
+      "id": "m0",
+      "label": "M1 RR",
+      "subtitle": "1404 3800KV · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "4S 3-phase",
+      "pins": [
+        "A",
+        "B",
+        "C"
+      ],
+      "plain_explanation": "The rear-right motor spins CW inside its duct.",
+      "engineer_detail": "M0 Rear-Right CW: ~9 A peak, tau ~28 ms with heavy 5-blade prop."
+    }
+  ],
+  "wiring_edges": [
+    {
+      "id": "e_bat_esc",
+      "source": "bat",
+      "target": "esc",
+      "source_pin": "BAT+",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "XT30 main power",
+      "max_current_a": 38.0,
+      "notes": "16 AWG leads, shortest possible."
+    },
+    {
+      "id": "e_bat_cap",
+      "source": "bat",
+      "target": "cap",
+      "source_pin": "BAT+",
+      "target_pin": "+",
+      "bus_type": "power_vbat",
+      "label": "Spike filter",
+      "max_current_a": null,
+      "notes": "Cap leads under 2 cm."
+    },
+    {
+      "id": "e_esc_fc",
+      "source": "esc",
+      "target": "fc",
+      "source_pin": "VBAT",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "On-board VBAT + BECs",
+      "max_current_a": 3.0,
+      "notes": "AIO internal: current sensor + 5 V/10 V BECs."
+    },
+    {
+      "id": "e_fc_esc",
+      "source": "fc",
+      "target": "esc",
+      "source_pin": "DSHOT x4",
+      "target_pin": "M1-M4",
+      "bus_type": "signal_dshot",
+      "label": "Bidir DShot600",
+      "max_current_a": null,
+      "notes": "eRPM telemetry drives 3-harmonic RPM filter."
+    },
+    {
+      "id": "e_rx_fc",
+      "source": "rx",
+      "target": "fc",
+      "source_pin": "TX/RX",
+      "target_pin": "UART1",
+      "bus_type": "bus_uart",
+      "label": "CRSF 420k",
+      "max_current_a": null,
+      "notes": "RX TX -> FC RX1, RX RX -> FC TX1 (crossed)."
+    },
+    {
+      "id": "e_fc_rx_pwr",
+      "source": "fc",
+      "target": "rx",
+      "source_pin": "5V",
+      "target_pin": "5V",
+      "bus_type": "power_5v",
+      "label": "RX 5 V",
+      "max_current_a": 0.1,
+      "notes": "ELRS RX draws ~60 mA."
+    },
+    {
+      "id": "e_fc_vtx",
+      "source": "fc",
+      "target": "vtx",
+      "source_pin": "UART2",
+      "target_pin": "TX/RX",
+      "bus_type": "bus_uart",
+      "label": "MSP DisplayPort",
+      "max_current_a": null,
+      "notes": "OSD text sent over UART to the HD system."
+    },
+    {
+      "id": "e_bat_vtx",
+      "source": "esc",
+      "target": "vtx",
+      "source_pin": "VBAT",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "VTX power (VBAT)",
+      "max_current_a": 1.0,
+      "notes": "Avatar Mini accepts 1S-6S directly."
+    },
+    {
+      "id": "e_fc_cam",
+      "source": "fc",
+      "target": "actioncam",
+      "source_pin": "5V",
+      "target_pin": "5V",
+      "bus_type": "power_5v",
+      "label": "Action cam 5 V",
+      "max_current_a": 2.0,
+      "notes": "Saves carrying a GoPro battery (-25 g)."
+    },
+    {
+      "id": "e_esc_m0",
+      "source": "esc",
+      "target": "m0",
+      "source_pin": "M1 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M1 (Rear-Right CW)",
+      "max_current_a": 35.0,
+      "notes": "Tin pads first; keep motor wires short inside the ducts."
+    },
+    {
+      "id": "e_esc_m1",
+      "source": "esc",
+      "target": "m1",
+      "source_pin": "M2 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M2 (Front-Right CCW)",
+      "max_current_a": 35.0,
+      "notes": "Tin pads first; keep motor wires short inside the ducts."
+    },
+    {
+      "id": "e_esc_m2",
+      "source": "esc",
+      "target": "m2",
+      "source_pin": "M3 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M3 (Rear-Left CCW)",
+      "max_current_a": 35.0,
+      "notes": "Tin pads first; keep motor wires short inside the ducts."
+    },
+    {
+      "id": "e_esc_m3",
+      "source": "esc",
+      "target": "m3",
+      "source_pin": "M4 A/B/C",
+      "target_pin": "A/B/C",
+      "bus_type": "power_vbat",
+      "label": "3-phase M4 (Front-Left CW)",
+      "max_current_a": 35.0,
+      "notes": "Tin pads first; keep motor wires short inside the ducts."
+    }
+  ],
+  "assembly_steps": [
+    {
+      "step": 1,
+      "title": "Frame & ducts",
+      "summary": "Assemble the carbon base, duct ring and standoffs.",
+      "details": [
+        "Use blue thread-lock on motor screws only (never on plastic).",
+        "Check the screws do not touch motor windings: max 1.5 mm protrusion.",
+        "Fit TPU bumpers so ducts take impacts, not props."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "1.5/2.0 mm hex drivers",
+        "Thread-lock"
+      ],
+      "verify_check": "Each motor bell spins freely without touching a screw tip."
+    },
+    {
+      "step": 2,
+      "title": "Mount the AIO & power",
+      "summary": "Soft-mount the AIO on 20x20 grommets and solder the XT30 + cap.",
+      "details": [
+        "Arrow on the AIO faces forward.",
+        "Solder XT30 pigtail and 470 uF cap directly to the BAT pads.",
+        "Smoke-stopper on first power-up."
+      ],
+      "safety_warning": "Reverse polarity on the XT30 instantly destroys a 4S AIO. Check red = + twice.",
+      "tools_needed": [
+        "Soldering iron (400 C, big tip)",
+        "Smoke stopper"
+      ],
+      "verify_check": "Smoke-stopper LED stays dim; Configurator shows ~16.5 V on a full pack."
+    },
+    {
+      "step": 3,
+      "title": "Motors",
+      "summary": "Solder the 3 motor wires per corner, trim to length.",
+      "details": [
+        "Leave 5 mm slack for duct flex.",
+        "Pre-tin wires and pads for clean, fast joints.",
+        "Confirm directions with props off in the Motors tab."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Soldering iron",
+        "Flux"
+      ],
+      "verify_check": "All four motors spin the props-in direction at 5 %."
+    },
+    {
+      "step": 4,
+      "title": "Receiver & HD video",
+      "summary": "Wire ELRS on UART1 and Walksnail on UART2.",
+      "details": [
+        "RX TX -> R1, RX RX -> T1.",
+        "Walksnail: TX -> R2, RX -> T2, power from VBAT pad.",
+        "Ports tab: UART1 Serial RX; UART2 MSP + DisplayPort."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Goggles",
+        "ELRS radio"
+      ],
+      "verify_check": "Receiver tab shows live sticks; OSD visible in goggles."
+    },
+    {
+      "step": 5,
+      "title": "Action cam & balance",
+      "summary": "Soft-mount the naked cam and check CG.",
+      "details": [
+        "TPU mount with 10 deg uptilt relative to the FPV camera.",
+        "Place the battery so CG sits at the frame centre.",
+        "Enable gyro data logging on the action cam."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "TPU mount",
+        "Zip ties"
+      ],
+      "verify_check": "Quad balances on two fingers under the frame centre."
+    },
+    {
+      "step": 6,
+      "title": "Paste tune & test hover",
+      "summary": "Apply the AeroForge CLI diff and hover-test.",
+      "details": [
+        "Paste cinewhoop_3_bf45.txt into CLI and save.",
+        "Hover 30 s, land, touch-check motors for heat.",
+        "Record a blackbox log and check propwash."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Betaflight Configurator"
+      ],
+      "verify_check": "Motors warm, not hot; footage free of jello."
+    }
+  ],
+  "patterns": [
+    {
+      "title": "Propwash is the cinewhoop's enemy",
+      "takeaway": "Descending through its own turbulent ducted wake shakes the quad; higher D and RPM filtering tame it.",
+      "why_it_matters": "Smooth descents = usable footage. The sim's propwash_sensitivity (0.65) models this."
+    },
+    {
+      "title": "Ducts + 5 blades = thrust in a small disc",
+      "takeaway": "Ducted 5-blade props give more static thrust per diameter but cost efficiency at speed.",
+      "why_it_matters": "Great for slow, close-proximity shots; poor for long cruising flights."
+    },
+    {
+      "title": "Powering the action cam from the BEC saves 25 g",
+      "takeaway": "A naked camera on the FC's 5 V rail removes its internal battery.",
+      "why_it_matters": "Every 25 g saved on a 255 g quad is ~10 % more flight time."
+    }
+  ],
+  "resources": [
+    {
+      "title": "Betaflight 4.5 tuning guide",
+      "kind": "docs",
+      "url": "https://betaflight.com/docs/wiki",
+      "description": "PID tuning, filters and propwash handling."
+    },
+    {
+      "title": "Walksnail Avatar setup",
+      "kind": "guide",
+      "url": "https://oscarliang.com/?s=walksnail+avatar",
+      "description": "Oscar Liang's HD system setup guides."
+    },
+    {
+      "title": "AM32 ESC firmware",
+      "kind": "firmware",
+      "url": "https://github.com/am32-firmware/AM32",
+      "description": "Open-source ESC firmware used on the AIO."
+    },
+    {
+      "title": "Gyroflow stabilisation",
+      "kind": "guide",
+      "url": "https://gyroflow.xyz/",
+      "description": "Use gyro data for buttery cinematic footage."
+    },
+    {
+      "title": "ExpressLRS receiver wiring",
+      "kind": "guide",
+      "url": "https://www.expresslrs.org/quick-start/getting-started/",
+      "description": "UART wiring and CRSF setup."
+    }
+  ],
+  "firmware_filename": "cinewhoop_3_bf45.txt",
+  "firmware_language": "cli",
+  "design": {
+    "mass_kg": 0.255,
+    "twr": 4.8,
+    "wheelbase_mm": 127.0,
+    "prop_diam_in": 3.0,
+    "prop_pitch_in": 1.8,
+    "motor_kv": 3800.0,
+    "cells": 4,
+    "capacity_mah": 850.0,
+    "internal_r_ohm": 0.06,
+    "load_factor": 0.62,
+    "idle_frac": 0.1,
+    "motor_tau_s": 0.028,
+    "motor_mass_frac": 0.18,
+    "max_speed_ms": 24.0,
+    "flight_time_min": 5.0,
+    "cq_ct": 0.13,
+    "ducted": true,
+    "ground_effect_strength": 1.2,
+    "propwash_sensitivity": 0.65,
+    "camera_tilt_deg": 10.0,
+    "gyro_noise_dps": 1.4,
+    "motor_efficiency": 0.7,
+    "angular_drag_coeffs": [
+      0.0008,
+      0.0006,
+      0.0008
+    ]
+  },
+  "pcb": {
+    "generator": "betaflight_fc",
+    "board_name": "Generic F722 35 A HD AIO (illustrative)",
+    "size_mm": 26.0,
+    "hole_spacing_mm": 20.0,
+    "hole_d_mm": 2.2,
+    "mounting_label": "20x20mm",
+    "layers": 8,
+    "copper_oz": 2.0,
+    "summary": "Illustrative layout, not a real product. Eight-layer 2 oz AIO: STM32F722 + ICM-42688-P with four 35 A AM32 ESCs (AT32F421 + dual-N FET half-bridges), 5 V/10 V BECs for HD video and action cam.",
+    "notes": [
+      "Gyro is isolated from the FET thermal mass by a slotted ground pour.",
+      "10 V BEC (2 A) for HD video, 5 V BEC (2 A) for RX + action cam.",
+      "Current sensor shunt on the BAT- return feeds mAh consumption.",
+      "Motor pads at the board corners match ducted frames' short wire runs."
+    ],
+    "mcu": "STM32F722RET6 (216 MHz Cortex-M7)",
+    "gyro": "ICM-42688-P",
+    "esc_amps": 35.0,
+    "esc_mcu": "AT32F421",
+    "uart_pads": [
+      [
+        "T1",
+        "UART1_TX",
+        "UART1 TX -> ELRS RX"
+      ],
+      [
+        "R1",
+        "UART1_RX",
+        "UART1 RX <- ELRS TX"
+      ],
+      [
+        "T2",
+        "UART2_TX",
+        "UART2 TX -> Walksnail RX"
+      ],
+      [
+        "R2",
+        "UART2_RX",
+        "UART2 RX <- Walksnail TX"
+      ]
+    ],
+    "extra_ics": [
+      [
+        "U3",
+        "5V BEC",
+        "5V_BEC",
+        0.3,
+        0.5,
+        2.6,
+        "5 V 2 A synchronous buck"
+      ],
+      [
+        "U4",
+        "10V BEC",
+        "10V_BEC",
+        0.7,
+        0.5,
+        2.6,
+        "10 V 2 A buck for HD video"
+      ],
+      [
+        "U5",
+        "Flash",
+        "SPI_FLASH",
+        0.5,
+        0.76,
+        2.2,
+        "16 MB blackbox flash"
+      ]
+    ],
+    "open_source_url": "https://github.com/betaflight/config"
+  },
+  "firmware": {
+    "kind": "betaflight_cli",
+    "title": "3\" Cinewhoop: generated Betaflight 4.5 CLI diff (review before use)",
+    "cli": {
+      "mcu_line": "STM32F7X2 (S7X2)",
+      "board_name": "IFLIGHT_BLITZ_F7_AIO",
+      "manufacturer_id": "IFRC",
+      "features": [
+        "TELEMETRY",
+        "OSD",
+        "AIRMODE"
+      ],
+      "serial": [
+        "serial 20 1 115200 57600 0 115200",
+        "serial 0 64 115200 57600 0 115200",
+        "serial 1 131073 115200 57600 0 115200"
+      ],
+      "aux": [
+        "aux 0 0 0 1700 2100 0 0",
+        "aux 1 1 1 1300 1700 0 0",
+        "aux 2 2 1 1700 2100 0 0",
+        "aux 3 13 2 1700 2100 0 0",
+        "aux 4 35 3 1700 2100 0 0"
+      ],
+      "master": [
+        "set serialrx_provider = CRSF",
+        "set motor_poles = 12",
+        "set motor_idle = 450",
+        "set osd_displayport_device = MSP",
+        "set displayport_msp_serial = 1",
+        "set vcd_video_system = HD",
+        "set small_angle = 180",
+        "set pinio_box = 40,255,255,255"
+      ],
+      "profile_extra": [
+        "set dyn_idle_min_rpm = 30",
+        "set iterm_relax_cutoff = 10",
+        "set feedforward_smooth_factor = 45",
+        "set simplified_pids_mode = OFF"
+      ],
+      "rate_extra": [
+        "set throttle_limit_type = SCALE",
+        "set throttle_limit_percent = 90"
+      ]
+    }
+  }
+}

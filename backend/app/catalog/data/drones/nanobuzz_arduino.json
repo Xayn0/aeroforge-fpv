@@ -1,0 +1,782 @@
+{
+  "id": "nanobuzz_arduino",
+  "name": "NanoBuzz DIY (concept)",
+  "tagline": "Design concept for an Arduino Nano brushed micro-quad",
+  "category": "diy_arduino",
+  "difficulty": "beginner",
+  "price_usd": 39.0,
+  "auw_g": 68.0,
+  "wheelbase_mm": 110.0,
+  "prop_size_label": "55 mm 2-blade",
+  "description": "A 110 mm brushed micro-quad design around an ATmega328P Arduino Nano, an MPU-6050 IMU and four SI2302 MOSFETs driving 8520 coreless motors. The flight controller is a single readable Arduino sketch. This build is a paper design: the sketch compiles, but the board and the airframe have not been built or flown.",
+  "flight_feel_summary": "Floaty and forgiving but under-powered: ~75 % hover throttle, slow 55 ms motor response and a noisy, slightly drifting gyro. Angle mode is comfortable indoors; acro flips are possible but sink a lot.",
+  "visual_accent": "#00a3e0",
+  "radar_scores": {
+    "speed": 15.0,
+    "agility": 28.0,
+    "stability": 58.0,
+    "efficiency": 42.0,
+    "cost_value": 96.0,
+    "simplicity": 70.0
+  },
+  "default_pid": {
+    "roll": {
+      "p": 36.0,
+      "i": 45.0,
+      "d": 24.0,
+      "ff": 0.0
+    },
+    "pitch": {
+      "p": 38.0,
+      "i": 48.0,
+      "d": 26.0,
+      "ff": 0.0
+    },
+    "yaw": {
+      "p": 55.0,
+      "i": 40.0,
+      "d": 0.0,
+      "ff": 0.0
+    },
+    "angle_gain": 4.0,
+    "angle_limit_deg": 40.0,
+    "d_lpf_hz": 60.0,
+    "tpa_rate": 0.2,
+    "tpa_breakpoint": 0.75
+  },
+  "default_rates": {
+    "center_dps": [
+      150.0,
+      150.0,
+      120.0
+    ],
+    "max_dps": [
+      420.0,
+      420.0,
+      300.0
+    ],
+    "expo": [
+      0.3,
+      0.3,
+      0.2
+    ]
+  },
+  "bom": [
+    {
+      "id": "frame",
+      "category": "frame",
+      "name": "NanoBuzz 110 mm DIY frame",
+      "spec": "110 mm diagonal, 1.5 mm carbon plate or PETG 3D-print, 8.5 mm motor clips",
+      "qty": 1,
+      "unit_price_usd": 3.5,
+      "unit_weight_g": 9.0,
+      "purpose": "Holds the 30.5 mm shield and 8.5 mm motors; arms flex slightly to soak brushed-motor buzz.",
+      "url": "https://www.printables.com/search/models?q=brushed%20quadcopter%20frame"
+    },
+    {
+      "id": "nano",
+      "category": "fc",
+      "name": "Arduino Nano (ATmega328P)",
+      "spec": "16 MHz AVR, 32 KB flash, 2 KB SRAM, 5 V logic, CH340/FT232 USB",
+      "qty": 1,
+      "unit_price_usd": 6.0,
+      "unit_weight_g": 7.0,
+      "purpose": "The flight computer: reads the IMU, runs PID at 250 Hz, drives four PWM outputs.",
+      "url": "https://store.arduino.cc/products/arduino-nano"
+    },
+    {
+      "id": "imu",
+      "category": "fc",
+      "name": "MPU-6050 GY-521 breakout",
+      "spec": "6-axis gyro+accel, I2C 400 kHz, onboard 3.3 V LDO + 4.7 k pull-ups",
+      "qty": 1,
+      "unit_price_usd": 2.5,
+      "unit_weight_g": 2.2,
+      "purpose": "Measures rotation rate and gravity direction so the Nano knows how the quad is tilted.",
+      "url": "https://www.digikey.com/en/products/result?keywords=MPU-6050"
+    },
+    {
+      "id": "motor",
+      "category": "motor",
+      "name": "8520 coreless brushed motor",
+      "spec": "8.5x20 mm, 3.7 V, ~46k RPM no-load, 2 CW + 2 CCW, 1 mm shaft",
+      "qty": 4,
+      "unit_price_usd": 2.2,
+      "unit_weight_g": 5.4,
+      "purpose": "Brushed motors spin when DC is applied — speed is set purely by PWM duty from the MOSFET.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=8520+motor"
+    },
+    {
+      "id": "prop",
+      "category": "prop",
+      "name": "55 mm 2-blade micro prop",
+      "spec": "55 mm, 1 mm press-fit hub, 2 CW + 2 CCW",
+      "qty": 4,
+      "unit_price_usd": 0.4,
+      "unit_weight_g": 0.55,
+      "purpose": "Light props so the small motors spin up fast enough for control.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=55mm+propeller"
+    },
+    {
+      "id": "mosfet",
+      "category": "esc_mosfet",
+      "name": "SI2302 N-channel MOSFET",
+      "spec": "SOT-23, 20 V, 2.8 A, Vgs(th) 0.65-1.2 V logic-level",
+      "qty": 4,
+      "unit_price_usd": 0.25,
+      "unit_weight_g": 0.01,
+      "purpose": "Electronic switch: the 5 V Arduino pin turns it on and it connects the motor to ground.",
+      "url": "https://www.mouser.com/c/?q=SI2302"
+    },
+    {
+      "id": "diode",
+      "category": "esc_mosfet",
+      "name": "1N5819 Schottky diode",
+      "spec": "SOD-123F, 40 V, 1 A, Vf 0.45 V",
+      "qty": 4,
+      "unit_price_usd": 0.15,
+      "unit_weight_g": 0.02,
+      "purpose": "Flyback diode: gives the motor's stored current a safe path when the MOSFET switches off.",
+      "url": "https://www.digikey.com/en/products/result?keywords=1N5819"
+    },
+    {
+      "id": "resistor",
+      "category": "esc_mosfet",
+      "name": "0603 resistor set",
+      "spec": "4x 100 R gate, 5x 10 k (pull-down + divider), 1x 20 k divider",
+      "qty": 10,
+      "unit_price_usd": 0.02,
+      "unit_weight_g": 0.002,
+      "purpose": "Gate resistors tame switching ringing; pull-downs keep motors off at boot.",
+      "url": "https://www.digikey.com/en/products/result?keywords=0603+resistor+kit"
+    },
+    {
+      "id": "cap",
+      "category": "misc",
+      "name": "470 uF 6.3 V low-ESR capacitor",
+      "spec": "6.3x7 mm electrolytic, ESR < 0.1 Ohm",
+      "qty": 1,
+      "unit_price_usd": 0.35,
+      "unit_weight_g": 1.1,
+      "purpose": "Smooths the battery rail so motor current spikes don't reset the Arduino.",
+      "url": "https://www.mouser.com/c/?q=470uF+6.3V+low+ESR"
+    },
+    {
+      "id": "battery",
+      "category": "battery",
+      "name": "1S 500 mAh LiPo",
+      "spec": "3.7 V nominal, 35C, JST-PH 2.0, 13 g",
+      "qty": 1,
+      "unit_price_usd": 6.5,
+      "unit_weight_g": 12.8,
+      "purpose": "The fuel tank: ~5 minutes of hovering.",
+      "url": "https://www.getfpv.com/catalogsearch/result/?q=1s+500mah"
+    },
+    {
+      "id": "rx",
+      "category": "rx",
+      "name": "nRF24L01+ PPM receiver",
+      "spec": "2.4 GHz nRF24 + Pro Mini 3.3 V bridge, 8-ch PPM out (or FlySky FS-A8S)",
+      "qty": 1,
+      "unit_price_usd": 4.5,
+      "unit_weight_g": 3.6,
+      "purpose": "Turns your transmitter's radio signal into one PPM pulse train on pin D2.",
+      "url": "https://www.digikey.com/en/products/result?keywords=nRF24L01"
+    },
+    {
+      "id": "boost",
+      "category": "misc",
+      "name": "MT3608 boost converter",
+      "spec": "2 A, 2-24 V in, trimmed to 5.0 V out, 1.2 MHz",
+      "qty": 1,
+      "unit_price_usd": 0.8,
+      "unit_weight_g": 1.3,
+      "purpose": "Boosts 3.7 V up to a steady 5 V so the ATmega328P runs in-spec at 16 MHz.",
+      "url": "https://www.digikey.com/en/products/result?keywords=MT3608"
+    },
+    {
+      "id": "pcb",
+      "category": "esc_mosfet",
+      "name": "NanoBuzz MOSFET carrier PCB (concept, never fabricated)",
+      "spec": "45x45 mm, 2-layer; estimated cost for a small prototype run",
+      "qty": 1,
+      "unit_price_usd": 1.2,
+      "unit_weight_g": 4.2,
+      "purpose": "Carrier board for the MOSFETs, diodes, cap and the Nano/IMU/RX headers.",
+      "url": "https://jlcpcb.com/"
+    },
+    {
+      "id": "misc",
+      "category": "misc",
+      "name": "Headers, pigtail & hardware",
+      "spec": "2x15 female headers, JST-PH pigtail, 26 AWG silicone wire, M3 nylon set",
+      "qty": 1,
+      "unit_price_usd": 2.0,
+      "unit_weight_g": 2.9,
+      "purpose": "Everything that plugs, holds and connects the parts together.",
+      "url": "https://www.digikey.com/en/products/result?keywords=female+header+2.54+15+pin"
+    }
+  ],
+  "wiring_nodes": [
+    {
+      "id": "rx",
+      "label": "PPM Receiver",
+      "subtitle": "nRF24L01+ → PPM",
+      "category": "rx",
+      "x": 200.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V",
+      "pins": [
+        "PPM",
+        "5V",
+        "GND"
+      ],
+      "plain_explanation": "Listens to your radio and sends all stick positions down one wire as a chain of pulses.",
+      "engineer_detail": "8-channel PPM sum, 22.5 ms frame, 1000-2000 us per channel, >3 ms sync gap decoded by INT0 rising-edge ISR."
+    },
+    {
+      "id": "imu",
+      "label": "MPU-6050",
+      "subtitle": "GY-521 · I2C 0x68",
+      "category": "imu",
+      "x": 390.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "5 V (3.3 V LDO)",
+      "pins": [
+        "VCC",
+        "GND",
+        "SCL",
+        "SDA",
+        "INT"
+      ],
+      "plain_explanation": "The quad's inner ear: feels rotation and which way is down.",
+      "engineer_detail": "+/-500 dps (65.5 LSB/dps), +/-8 g, DLPF 44 Hz, burst-read 14 bytes from 0x3B at 400 kHz (~0.4 ms of the 4 ms loop)."
+    },
+    {
+      "id": "boost",
+      "label": "MT3608 Boost",
+      "subtitle": "1S → 5.0 V",
+      "category": "power",
+      "x": 200.0,
+      "y": 150.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "3.0-4.35 V in / 5.0 V out",
+      "pins": [
+        "IN+",
+        "IN-",
+        "OUT+",
+        "OUT-"
+      ],
+      "plain_explanation": "Steps the battery's 3.7 V up to the 5 V the Arduino wants.",
+      "engineer_detail": "1.2 MHz boost, ~88 % efficient at 150 mA. Feed the Nano 5V pin directly — VIN needs >6.5 V through the onboard LDO."
+    },
+    {
+      "id": "bat",
+      "label": "1S 500 mAh LiPo",
+      "subtitle": "3.7 V · 35C",
+      "category": "power",
+      "x": 20.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "3.0-4.35 V",
+      "pins": [
+        "BAT+",
+        "BAT-"
+      ],
+      "plain_explanation": "Stores the energy. One cell means simple wiring but voltage drops a lot under load.",
+      "engineer_detail": "~65 mOhm pack IR: a 9 A full-throttle punch sags 0.6 V, which is why the firmware scales throttle by 4.0/Vbat."
+    },
+    {
+      "id": "cap",
+      "label": "C1 470 uF",
+      "subtitle": "Low-ESR bulk cap",
+      "category": "misc",
+      "x": 200.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "6.3 V",
+      "pins": [
+        "+",
+        "-"
+      ],
+      "plain_explanation": "A tiny reservoir that smooths voltage spikes from the motors.",
+      "engineer_detail": "Supplies di/dt during 7.8 kHz switching edges; without it 1S sag + brushed noise brown-out the 328P (BOD 2.7 V)."
+    },
+    {
+      "id": "nano",
+      "label": "Arduino Nano",
+      "subtitle": "ATmega328P · 16 MHz",
+      "category": "mcu",
+      "x": 390.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "5 V",
+      "pins": [
+        "D2",
+        "D3",
+        "D9",
+        "D10",
+        "D11",
+        "A4",
+        "A5",
+        "A0",
+        "5V",
+        "GND"
+      ],
+      "plain_explanation": "The brain: reads sticks and sensors 250 times a second and decides how hard each motor spins.",
+      "engineer_detail": "Timer1 (D9/D10) + Timer2 (D3/D11) in 8-bit fast PWM at 7.8 kHz; Timer0 kept for micros(). Loop budget 4000 us, ~2300 us used."
+    },
+    {
+      "id": "fets",
+      "label": "MOSFET Shield",
+      "subtitle": "4x SI2302 + 1N5819",
+      "category": "esc",
+      "x": 580.0,
+      "y": 230.0,
+      "width": 150.0,
+      "height": 88.0,
+      "voltage": "VBAT",
+      "pins": [
+        "G1-G4",
+        "D1-D4",
+        "VBAT",
+        "GND"
+      ],
+      "plain_explanation": "Four electronic switches that let the weak Arduino pins control big motor currents.",
+      "engineer_detail": "Low-side switching: Rds(on) 85 mOhm @ Vgs 2.5 V -> 0.4 W per FET at 2.2 A. 100 R gate + 10 k pull-down per channel."
+    },
+    {
+      "id": "m3",
+      "label": "M4 FL",
+      "subtitle": "8520 brushed · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 30.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "VBAT (PWM low-side)",
+      "pins": [
+        "+ (red)",
+        "- (black)"
+      ],
+      "plain_explanation": "The front-left motor spins CW. Faster PWM duty = more thrust.",
+      "engineer_detail": "M3 Front-Left CW: ~2.2 A at full duty, tau ~55 ms (slow!), reverse leads to reverse spin."
+    },
+    {
+      "id": "m1",
+      "label": "M2 FR",
+      "subtitle": "8520 brushed · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 150.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "VBAT (PWM low-side)",
+      "pins": [
+        "+ (red)",
+        "- (black)"
+      ],
+      "plain_explanation": "The front-right motor spins CCW. Faster PWM duty = more thrust.",
+      "engineer_detail": "M1 Front-Right CCW: ~2.2 A at full duty, tau ~55 ms (slow!), reverse leads to reverse spin."
+    },
+    {
+      "id": "m2",
+      "label": "M3 RL",
+      "subtitle": "8520 brushed · CCW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 270.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "VBAT (PWM low-side)",
+      "pins": [
+        "+ (red)",
+        "- (black)"
+      ],
+      "plain_explanation": "The rear-left motor spins CCW. Faster PWM duty = more thrust.",
+      "engineer_detail": "M2 Rear-Left CCW: ~2.2 A at full duty, tau ~55 ms (slow!), reverse leads to reverse spin."
+    },
+    {
+      "id": "m0",
+      "label": "M1 RR",
+      "subtitle": "8520 brushed · CW",
+      "category": "motor",
+      "x": 760.0,
+      "y": 390.0,
+      "width": 150.0,
+      "height": 68.0,
+      "voltage": "VBAT (PWM low-side)",
+      "pins": [
+        "+ (red)",
+        "- (black)"
+      ],
+      "plain_explanation": "The rear-right motor spins CW. Faster PWM duty = more thrust.",
+      "engineer_detail": "M0 Rear-Right CW: ~2.2 A at full duty, tau ~55 ms (slow!), reverse leads to reverse spin."
+    }
+  ],
+  "wiring_edges": [
+    {
+      "id": "e_bat_cap",
+      "source": "bat",
+      "target": "cap",
+      "source_pin": "BAT+",
+      "target_pin": "+",
+      "bus_type": "power_vbat",
+      "label": "VBAT filter",
+      "max_current_a": null,
+      "notes": "Solder C1 right at the battery pads — short leads = low inductance."
+    },
+    {
+      "id": "e_bat_fets",
+      "source": "bat",
+      "target": "fets",
+      "source_pin": "BAT+",
+      "target_pin": "VBAT",
+      "bus_type": "power_vbat",
+      "label": "Motor rail",
+      "max_current_a": 9.0,
+      "notes": "Common + for all four motors; FETs switch the - side."
+    },
+    {
+      "id": "e_bat_boost",
+      "source": "bat",
+      "target": "boost",
+      "source_pin": "BAT+",
+      "target_pin": "IN+",
+      "bus_type": "power_vbat",
+      "label": "Logic supply in",
+      "max_current_a": 0.4,
+      "notes": "Separate branch from the motor rail keeps logic cleaner."
+    },
+    {
+      "id": "e_boost_nano",
+      "source": "boost",
+      "target": "nano",
+      "source_pin": "OUT+",
+      "target_pin": "5V",
+      "bus_type": "power_5v",
+      "label": "5.0 V logic",
+      "max_current_a": 0.25,
+      "notes": "Trim the MT3608 to 5.0 V BEFORE connecting the Nano."
+    },
+    {
+      "id": "e_boost_rx",
+      "source": "boost",
+      "target": "rx",
+      "source_pin": "OUT+",
+      "target_pin": "5V",
+      "bus_type": "power_5v",
+      "label": "RX power",
+      "max_current_a": 0.05,
+      "notes": "Receiver runs from the clean 5 V rail."
+    },
+    {
+      "id": "e_nano_imu",
+      "source": "nano",
+      "target": "imu",
+      "source_pin": "A4/A5",
+      "target_pin": "SDA/SCL",
+      "bus_type": "bus_i2c",
+      "label": "I2C 400 kHz",
+      "max_current_a": null,
+      "notes": "Keep these wires short and twisted with GND; long I2C runs pick up motor noise."
+    },
+    {
+      "id": "e_nano_imu_pwr",
+      "source": "nano",
+      "target": "imu",
+      "source_pin": "5V",
+      "target_pin": "VCC",
+      "bus_type": "power_5v",
+      "label": "IMU power",
+      "max_current_a": 0.01,
+      "notes": "GY-521 has its own 3.3 V LDO."
+    },
+    {
+      "id": "e_rx_nano",
+      "source": "rx",
+      "target": "nano",
+      "source_pin": "PPM",
+      "target_pin": "D2",
+      "bus_type": "signal_pwm",
+      "label": "PPM sum → INT0",
+      "max_current_a": null,
+      "notes": "D2 is a hardware interrupt pin; D11 can't be used for SPI because it's a motor PWM output."
+    },
+    {
+      "id": "e_nano_fets",
+      "source": "nano",
+      "target": "fets",
+      "source_pin": "D3/D9/D10/D11",
+      "target_pin": "G1-G4",
+      "bus_type": "signal_pwm",
+      "label": "4x PWM 7.8 kHz",
+      "max_current_a": null,
+      "notes": "Timer-driven hardware PWM: no CPU time spent on motor output."
+    },
+    {
+      "id": "e_bat_sense",
+      "source": "bat",
+      "target": "nano",
+      "source_pin": "BAT+",
+      "target_pin": "A0",
+      "bus_type": "power_vbat",
+      "label": "VBAT sense 10k/20k",
+      "max_current_a": null,
+      "notes": "Divider brings 4.35 V max down to 2.9 V for the ADC."
+    },
+    {
+      "id": "e_fets_m0",
+      "source": "fets",
+      "target": "m0",
+      "source_pin": "D1",
+      "target_pin": "- (black)",
+      "bus_type": "power_vbat",
+      "label": "Q1 drain → M1-",
+      "max_current_a": 2.5,
+      "notes": "Low-side switched return; flyback diode across the motor."
+    },
+    {
+      "id": "e_fets_m1",
+      "source": "fets",
+      "target": "m1",
+      "source_pin": "D2",
+      "target_pin": "- (black)",
+      "bus_type": "power_vbat",
+      "label": "Q2 drain → M2-",
+      "max_current_a": 2.5,
+      "notes": "Low-side switched return; flyback diode across the motor."
+    },
+    {
+      "id": "e_fets_m2",
+      "source": "fets",
+      "target": "m2",
+      "source_pin": "D3",
+      "target_pin": "- (black)",
+      "bus_type": "power_vbat",
+      "label": "Q3 drain → M3-",
+      "max_current_a": 2.5,
+      "notes": "Low-side switched return; flyback diode across the motor."
+    },
+    {
+      "id": "e_fets_m3",
+      "source": "fets",
+      "target": "m3",
+      "source_pin": "D4",
+      "target_pin": "- (black)",
+      "bus_type": "power_vbat",
+      "label": "Q4 drain → M4-",
+      "max_current_a": 2.5,
+      "notes": "Low-side switched return; flyback diode across the motor."
+    }
+  ],
+  "assembly_steps": [
+    {
+      "step": 1,
+      "title": "Flash & bench-test the Nano",
+      "summary": "Upload nanobuzz_fc.ino and confirm the IMU talks before soldering anything.",
+      "details": [
+        "Install the Arduino IDE 2.x and select Board: Arduino Nano, Processor: ATmega328P (Old Bootloader for most clones).",
+        "Wire the GY-521 on a breadboard: VCC-5V, GND-GND, SCL-A5, SDA-A4.",
+        "Set DEBUG_TELEMETRY to 1, upload, open Serial Monitor at 115200 and tilt the board.",
+        "Roll right must give positive roll angle, nose up positive pitch — fix GYRO_*_SIGN if not."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "USB cable",
+        "Arduino IDE 2.x",
+        "Breadboard + jumpers"
+      ],
+      "verify_check": "Serial Monitor shows smooth roll/pitch angles that return to ~0 when level."
+    },
+    {
+      "step": 2,
+      "title": "Populate the MOSFET shield",
+      "summary": "Solder SMD parts first (R, Q, D), then the bulk cap and headers.",
+      "details": [
+        "Tin one pad per part, tack it with tweezers, then solder the remaining pins.",
+        "Check diode orientation: the cathode band of D1-D4 goes to the VBAT (motor +) side.",
+        "Solder C1 470 uF observing polarity (stripe = negative).",
+        "Fit the 2x15 female headers with the Nano plugged in so they stay perfectly aligned."
+      ],
+      "safety_warning": "Flux fumes are irritating — ventilate and never touch the iron tip. Electrolytic caps installed backwards can burst.",
+      "tools_needed": [
+        "Fine-tip iron (330 C)",
+        "Tweezers",
+        "Flux",
+        "Multimeter"
+      ],
+      "verify_check": "Continuity: each gate has ~10 k to GND; no short between VBAT and GND."
+    },
+    {
+      "step": 3,
+      "title": "Set the boost converter to 5.0 V",
+      "summary": "Adjust the MT3608 trimmer before it ever touches the Nano.",
+      "details": [
+        "Feed the boost input from the 1S battery (or a bench supply at 3.7 V).",
+        "Turn the trimmer counter-clockwise ~20 turns while measuring the output.",
+        "Set exactly 5.0 V, then solder output to the shield's BOOST 5V pad."
+      ],
+      "safety_warning": "Out-of-the-box MT3608 modules often output 12-28 V — connecting that to the Nano 5V pin destroys it instantly.",
+      "tools_needed": [
+        "Multimeter",
+        "Small screwdriver"
+      ],
+      "verify_check": "Output reads 4.95-5.05 V with the battery between 3.5 V and 4.2 V."
+    },
+    {
+      "step": 4,
+      "title": "Mount motors with correct spin direction",
+      "summary": "Press motors into the frame and solder leads to the corner pads.",
+      "details": [
+        "CW motors (red/blue leads) go to M1 RR and M4 FL; CCW motors (black/white leads) go to M2 FR and M3 RL.",
+        "The positive lead (red or white) always goes to the M+ (VBAT) pad.",
+        "Route the leads along the arms and secure with a drop of CA or a heat-shrink sleeve."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Soldering iron",
+        "Heat-shrink",
+        "CA glue"
+      ],
+      "verify_check": "With props off, gently spinning each motor by hand shows the correct direction marked on the frame."
+    },
+    {
+      "step": 5,
+      "title": "Wire the receiver & bind",
+      "summary": "Connect the PPM receiver to J3 and bind it to your transmitter.",
+      "details": [
+        "Plug the nRF24 PPM bridge (or FS-A8S) into J3: PPM, 5V, GND.",
+        "Set the transmitter model to PPM / AETR channel order, AUX1 = arm switch, AUX2 = mode switch.",
+        "Verify in Serial debug that the throttle channel reads ~1000 at the bottom."
+      ],
+      "safety_warning": null,
+      "tools_needed": [
+        "Transmitter",
+        "Binding plug / button"
+      ],
+      "verify_check": "Arm switch toggles the Nano LED solid only when throttle is at zero."
+    },
+    {
+      "step": 6,
+      "title": "Props-off motor test, then first hover",
+      "summary": "Confirm motor order and direction, then hover in angle mode.",
+      "details": [
+        "Props OFF: arm and raise throttle slightly; tilt the quad right — the right motors (M1, M2) must speed up.",
+        "Install props: leading edge in the direction of rotation (props-in).",
+        "First hover in AUX2-low (angle mode) over carpet; expect ~75 % throttle to hover.",
+        "Land when the LED fast-blinks (Vbat < 3.3 V) to protect the LiPo."
+      ],
+      "safety_warning": "Brushed motors start instantly at full current. Never arm with props on while holding the quad near your face.",
+      "tools_needed": [
+        "Safety glasses",
+        "Open indoor space"
+      ],
+      "verify_check": "Quad lifts off level at ~70-78 % throttle and holds attitude with sticks centred."
+    }
+  ],
+  "patterns": [
+    {
+      "title": "Low-side MOSFET + flyback = DIY ESC",
+      "takeaway": "A logic-level N-FET pulls the motor's negative lead to ground; a Schottky across the motor catches the inductive kick.",
+      "why_it_matters": "Without the diode every PWM edge produces a 20 V+ spike that kills the SI2302 and resets the Arduino."
+    },
+    {
+      "title": "75 % hover throttle means 25 % authority",
+      "takeaway": "TWR 1.85 leaves very little headroom: aggressive stick inputs saturate motors and the quad sinks while turning.",
+      "why_it_matters": "Every gram matters — a 13 g LiPo is ~19 % of AUW. This is why real micros moved to 1S brushless (TWR 4+)."
+    },
+    {
+      "title": "Timers decide the pins",
+      "takeaway": "Hardware PWM exists only on Timer1 (D9/D10) and Timer2 (D3/D11) if Timer0 stays free for micros().",
+      "why_it_matters": "D11 doubles as SPI MOSI — so an nRF24 can't share the Nano; a PPM receiver on INT0 (D2) avoids the conflict."
+    },
+    {
+      "title": "250 Hz + complementary filter vs. Betaflight 8 kHz",
+      "takeaway": "0.996 gyro / 0.004 accel blending gives a drift-free attitude at 250 Hz, enough for an 8520's 55 ms motor lag.",
+      "why_it_matters": "The control loop only needs to be ~10x faster than the slowest actuator; brushed motors are the bottleneck here."
+    }
+  ],
+  "resources": [
+    {
+      "title": "Arduino Nano hardware docs",
+      "kind": "docs",
+      "url": "https://docs.arduino.cc/hardware/nano/",
+      "description": "Pinout, schematics and ATmega328P datasheet links."
+    },
+    {
+      "title": "MPU-6050 product page (TDK InvenSense)",
+      "kind": "docs",
+      "url": "https://invensense.tdk.com/products/motion-tracking/6-axis/mpu-6050/",
+      "description": "Register map and datasheet for the IMU."
+    },
+    {
+      "title": "YMFC-AL — Arduino quadcopter flight controller",
+      "kind": "firmware",
+      "url": "http://www.brokking.net/ymfc-al_main.html",
+      "description": "Joop Brokking's classic Arduino auto-level FC that inspired this sketch."
+    },
+    {
+      "title": "MultiWii firmware (archive)",
+      "kind": "firmware",
+      "url": "https://github.com/multiwii/multiwii-firmware",
+      "description": "The original Arduino multirotor firmware — great for reading real AVR flight code."
+    },
+    {
+      "title": "ATmega328P datasheet",
+      "kind": "docs",
+      "url": "https://www.microchip.com/en-us/product/ATmega328P",
+      "description": "Timer1/Timer2 fast-PWM registers (TCCR1A/B, TCCR2A/B)."
+    }
+  ],
+  "firmware_filename": "nanobuzz_fc.ino",
+  "firmware_language": "cpp",
+  "design": {
+    "mass_kg": 0.068,
+    "twr": 1.85,
+    "wheelbase_mm": 110.0,
+    "prop_diam_in": 2.1653543307086616,
+    "prop_pitch_in": 1.4,
+    "motor_kv": 13500.0,
+    "cells": 1,
+    "capacity_mah": 500.0,
+    "internal_r_ohm": 0.065,
+    "load_factor": 0.64,
+    "idle_frac": 0.0,
+    "motor_tau_s": 0.055,
+    "motor_mass_frac": 0.35,
+    "max_speed_ms": 9.0,
+    "flight_time_min": 5.5,
+    "cq_ct": 0.08,
+    "controller_arch": "arduino_ymfc",
+    "loop_hz": 250.0,
+    "gyro_noise_dps": 3.8,
+    "gyro_bias_dps": 1.4,
+    "mosfet_deadband": 0.05,
+    "ducted": false,
+    "ground_effect_strength": 1.15,
+    "propwash_sensitivity": 0.5,
+    "camera_tilt_deg": 5.0,
+    "motor_efficiency": 0.55,
+    "angular_drag_coeffs": [
+      0.0004,
+      0.0003,
+      0.0004
+    ]
+  },
+  "pcb": {
+    "generator": "nanobuzz_shield"
+  },
+  "firmware": {
+    "kind": "arduino_ino",
+    "title": "NanoBuzz Arduino sketch (compiles for arduino:avr:nano, not flight-tested)"
+  }
+}

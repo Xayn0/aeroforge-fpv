@@ -6,20 +6,22 @@ immediately so the reply carries that message's ``seq`` / ``echo_ts_ms`` for liv
 measurement. The background loop only steps when no input-driven step happened within the
 last tick, so the effective rate is ``max(input rate, 90 Hz)`` without double-stepping.
 """
+
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 import math
 import time
-from typing import Any, Optional
+from typing import Any
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from pydantic import ValidationError
 
 from app import db
-from app.catalog_data import get_drone
+from app.catalog import get_drone
 from app.environments_data import ENVIRONMENTS
 from app.models import (
     BlackboxSessionCreate,
@@ -57,7 +59,7 @@ class SimConnection:
         self.last_step = time.perf_counter()
         self.last_input_time = time.monotonic()
         self.paused = False
-        self.last_saved_session_id: Optional[str] = None
+        self.last_saved_session_id: str | None = None
         self._send_lock = asyncio.Lock()
         self._closed = False
 
@@ -128,11 +130,7 @@ class SimConnection:
         return self.session.step(self.control, dt)
 
     def _apply_rx_failsafe_if_needed(self) -> None:
-        if (
-            self.control.arm
-            and not self.paused
-            and (time.monotonic() - self.last_input_time) > RX_FAILSAFE_TIMEOUT_S
-        ):
+        if self.control.arm and not self.paused and (time.monotonic() - self.last_input_time) > RX_FAILSAFE_TIMEOUT_S:
             self.control = self.control.model_copy(
                 update={
                     "arm": False,
@@ -272,7 +270,9 @@ class SimConnection:
         elif action == "stop":
             label, samples = self.session.stop_recording()
             if len(samples) < MIN_RECORD_SAMPLES:
-                await self.send_error(f"Recording too short ({len(samples)} samples); fly a little longer before stopping")
+                await self.send_error(
+                    f"Recording too short ({len(samples)} samples); fly a little longer before stopping"
+                )
                 return
             span = samples[-1].t_s - samples[0].t_s
             rate = (len(samples) - 1) / span if span > 0 else BLACKBOX_SAMPLE_HZ
@@ -333,7 +333,5 @@ async def sim_ws(ws: WebSocket, drone_id: str = DEFAULT_DRONE_ID, env_id: str = 
     finally:
         conn._closed = True
         loop_task.cancel()
-        try:
+        with contextlib.suppress(asyncio.CancelledError, WebSocketDisconnect, RuntimeError):
             await loop_task
-        except (asyncio.CancelledError, WebSocketDisconnect, RuntimeError):
-            pass

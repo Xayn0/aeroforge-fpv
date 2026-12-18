@@ -12,13 +12,7 @@ export type BusType =
   | 'video_analog'
   | 'video_digital';
 
-export type DroneCategory =
-  | 'diy_arduino'
-  | 'tinywhoop'
-  | 'cinewhoop'
-  | 'toothpick'
-  | 'freestyle'
-  | 'longrange';
+export type DroneCategory = 'diy_arduino' | 'tinywhoop' | 'cinewhoop' | 'toothpick' | 'freestyle' | 'longrange';
 
 export type DifficultyTier = 'beginner' | 'intermediate' | 'advanced';
 export type CameraMode = 'fpv' | 'chase' | 'los' | 'vectors';

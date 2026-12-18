@@ -124,8 +124,7 @@ export class DroneAudioEngine {
     if (typeof window === 'undefined') return false;
 
     const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return false;
 
     try {
@@ -216,11 +215,7 @@ export class DroneAudioEngine {
     }
   }
 
-  public update(
-    state: SimState,
-    droneCategory: DroneCategory = 'freestyle',
-    arch?: ControllerArch,
-  ): void {
+  public update(state: SimState, droneCategory: DroneCategory = 'freestyle', arch?: ControllerArch): void {
     if (!this.initialized || !this.ctx || this.ctx.state !== 'running') return;
 
     const category: DroneCategory = arch === 'arduino_ymfc' ? 'diy_arduino' : droneCategory;

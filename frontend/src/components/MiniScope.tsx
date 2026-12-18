@@ -118,8 +118,14 @@ export default function MiniScope({ ref, className = '' }: { ref?: Ref<MiniScope
       <div className="flex items-center justify-between px-2.5 pt-1.5">
         <div className="flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-wider text-[#94a3b8]">
           Gyro scope
-          <span className="inline-flex items-center gap-1 normal-case tracking-normal"><i className="inline-block h-[2px] w-3" style={{ background: '#f59e0b' }} />SP</span>
-          <span className="inline-flex items-center gap-1 normal-case tracking-normal"><i className="inline-block h-[2px] w-3" style={{ background: '#22d3ee' }} />Gyro</span>
+          <span className="inline-flex items-center gap-1 normal-case tracking-normal">
+            <i className="inline-block h-[2px] w-3" style={{ background: '#f59e0b' }} />
+            SP
+          </span>
+          <span className="inline-flex items-center gap-1 normal-case tracking-normal">
+            <i className="inline-block h-[2px] w-3" style={{ background: '#22d3ee' }} />
+            Gyro
+          </span>
         </div>
         <div className="flex gap-0.5">
           {AXES.map((n, i) => (
@@ -128,7 +134,10 @@ export default function MiniScope({ ref, className = '' }: { ref?: Ref<MiniScope
               type="button"
               onClick={() => setAxis(i)}
               className="rounded px-1.5 text-[10.5px] font-semibold"
-              style={{ color: axis === i ? '#22d3ee' : '#94a3b8', background: axis === i ? 'rgba(34,211,238,0.12)' : 'transparent' }}
+              style={{
+                color: axis === i ? '#22d3ee' : '#94a3b8',
+                background: axis === i ? 'rgba(34,211,238,0.12)' : 'transparent',
+              }}
             >
               {n[0]}
             </button>

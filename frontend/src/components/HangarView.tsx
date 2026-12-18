@@ -32,7 +32,12 @@ function RadarChart({ drones }: { drones: DroneSpec[] }) {
     return [c + Math.cos(a) * r, c + Math.sin(a) * r];
   };
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto block w-full max-w-[380px]" role="img" aria-label="Fleet radar comparison">
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      className="mx-auto block w-full max-w-[380px]"
+      role="img"
+      aria-label="Fleet radar comparison"
+    >
       {[20, 40, 60, 80, 100].map((ring) => (
         <polygon
           key={ring}
@@ -65,7 +70,14 @@ function RadarChart({ drones }: { drones: DroneSpec[] }) {
         const pts = RADAR_AXES.map((a, i) => pt(i, radarValue(d, a.key, a.alt)));
         return (
           <g key={d.id}>
-            <polygon points={pts.map((p) => p.join(',')).join(' ')} fill={color} fillOpacity="0.14" stroke={color} strokeWidth="2" strokeLinejoin="round" />
+            <polygon
+              points={pts.map((p) => p.join(',')).join(' ')}
+              fill={color}
+              fillOpacity="0.14"
+              stroke={color}
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
             {pts.map((p, i) => (
               <circle key={i} cx={p[0]} cy={p[1]} r="3" fill={color} stroke="#080b12" strokeWidth="1.5" />
             ))}
@@ -119,7 +131,12 @@ function DroneCard({
             <h3 className="truncate text-[15px] font-semibold text-[#f1f5f9]">{d.name}</h3>
             <p className="mt-0.5 line-clamp-2 text-[12.5px] text-[#94a3b8]">{d.tagline}</p>
           </div>
-          <div className="num mono shrink-0 text-right text-[18px] font-semibold text-[#f1f5f9]">{usd(d.price_usd)}</div>
+          <div
+            className="num mono shrink-0 text-right text-[18px] font-semibold text-[#f1f5f9]"
+            title="Estimated parts cost"
+          >
+            ≈{usd(d.price_usd)}
+          </div>
         </header>
 
         <div className="flex flex-wrap gap-1.5">
@@ -139,20 +156,33 @@ function DroneCard({
           <Spec icon={<Scale size={13} />} label="AUW" value={`${d.auw_g} g`} />
           <Spec icon={<Ruler size={13} />} label="Wheelbase" value={`${d.wheelbase_mm} mm`} />
           <Spec icon={<Zap size={13} />} label="Thrust / Weight" value={`${d.physics.twr.toFixed(1)} : 1`} />
-          <Spec icon={<Timer size={13} />} label="Typical mixed flight" value={`${d.physics.est_flight_time_min.toFixed(1)} min`} />
+          <Spec
+            icon={<Timer size={13} />}
+            label="Typical mixed flight"
+            value={`${d.physics.est_flight_time_min.toFixed(1)} min`}
+          />
         </div>
 
         <p className="text-[12.5px] leading-relaxed text-[#94a3b8]">{d.flight_feel_summary}</p>
 
-        <button type="button" className="btn btn-ghost btn-sm self-start" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        <button
+          type="button"
+          className="btn btn-ghost btn-sm self-start"
+          onClick={() => setOpen((o) => !o)}
+          aria-expanded={open}
+        >
           <Lightbulb size={13} className="text-[#f59e0b]" />
-          30-second Pattern Insights
+          Design notes
           {open ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
         </button>
         {open && (
           <ul className="slide-in -mt-1 space-y-2">
             {d.patterns.map((p) => (
-              <li key={p.title} className="rounded-lg border p-2.5" style={{ borderColor: COLORS.line, background: 'rgba(245,158,11,0.04)' }}>
+              <li
+                key={p.title}
+                className="rounded-lg border p-2.5"
+                style={{ borderColor: COLORS.line, background: 'rgba(245,158,11,0.04)' }}
+              >
                 <div className="text-[12.5px] font-semibold text-[#fbbf24]">{p.title}</div>
                 <div className="mt-0.5 text-[12.5px] text-[#e2e8f0]">{p.takeaway}</div>
                 <div className="mt-0.5 text-[11.5px] text-[#94a3b8]">Why it matters: {p.why_it_matters}</div>
@@ -162,7 +192,11 @@ function DroneCard({
         )}
 
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
-          <button type="button" className="btn btn-primary" onClick={() => requestFlight({ droneId: d.id, label: `Fly ${d.name}` })}>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => requestFlight({ droneId: d.id, label: `Fly ${d.name}` })}
+          >
             <Plane size={14} />
             Fly This Drone
           </button>
@@ -181,7 +215,12 @@ function DroneCard({
             className={`ml-auto inline-flex items-center gap-1.5 text-[12px] ${compareDisabled && !compared ? 'opacity-40' : 'cursor-pointer text-[#cbd5e1]'}`}
             title={compareDisabled && !compared ? 'Compare up to 3 drones' : 'Add to comparator'}
           >
-            <input type="checkbox" checked={compared} disabled={compareDisabled && !compared} onChange={onToggleCompare} />
+            <input
+              type="checkbox"
+              checked={compared}
+              disabled={compareDisabled && !compared}
+              onChange={onToggleCompare}
+            />
             Compare
           </label>
         </div>
@@ -202,13 +241,41 @@ const CMP_ROWS: CmpRow[] = [
   { label: 'All-up weight', get: (d) => d.auw_g, fmt: (v) => `${v} g`, better: 'low' },
   { label: 'Wheelbase', get: (d) => d.wheelbase_mm, fmt: (v) => `${v} mm`, better: 'none' },
   { label: 'Thrust-to-weight', get: (d) => d.physics.twr, fmt: (v) => `${v.toFixed(1)} : 1`, better: 'high' },
-  { label: 'Typical mixed flight', get: (d) => d.physics.est_flight_time_min, fmt: (v) => `${v.toFixed(1)} min`, better: 'high' },
-  { label: 'Max speed', get: (d) => d.physics.max_speed_ms, fmt: (v) => `${v.toFixed(0)} m/s · ${(v * 3.6).toFixed(0)} km/h`, better: 'high' },
-  { label: 'Hover throttle', get: (d) => d.physics.hover_throttle_est * 100, fmt: (v) => `${v.toFixed(0)} %`, better: 'low' },
-  { label: 'Battery', get: (d) => d.physics.battery_capacity_mah * d.physics.battery_cells, fmt: (v) => `${(v / 1000).toFixed(1)} Ah·S`, better: 'high' },
+  {
+    label: 'Typical mixed flight',
+    get: (d) => d.physics.est_flight_time_min,
+    fmt: (v) => `${v.toFixed(1)} min`,
+    better: 'high',
+  },
+  {
+    label: 'Max speed',
+    get: (d) => d.physics.max_speed_ms,
+    fmt: (v) => `${v.toFixed(0)} m/s · ${(v * 3.6).toFixed(0)} km/h`,
+    better: 'high',
+  },
+  {
+    label: 'Hover throttle',
+    get: (d) => d.physics.hover_throttle_est * 100,
+    fmt: (v) => `${v.toFixed(0)} %`,
+    better: 'low',
+  },
+  {
+    label: 'Battery',
+    get: (d) => d.physics.battery_capacity_mah * d.physics.battery_cells,
+    fmt: (v) => `${(v / 1000).toFixed(1)} Ah·S`,
+    better: 'high',
+  },
 ];
 
-function Comparator({ picks, drones, setPicks }: { picks: string[]; drones: DroneSpec[]; setPicks: (ids: string[]) => void }) {
+function Comparator({
+  picks,
+  drones,
+  setPicks,
+}: {
+  picks: string[];
+  drones: DroneSpec[];
+  setPicks: (ids: string[]) => void;
+}) {
   const chosen = picks.map((id) => drones.find((d) => d.id === id)).filter((d): d is DroneSpec => !!d);
   return (
     <Panel
@@ -226,7 +293,15 @@ function Comparator({ picks, drones, setPicks }: { picks: string[]; drones: Dron
               type="button"
               className="chip"
               data-active={on}
-              style={on ? { borderColor: CMP_COLORS[idx % 3], color: CMP_COLORS[idx % 3], background: 'rgba(148,163,184,0.06)' } : undefined}
+              style={
+                on
+                  ? {
+                      borderColor: CMP_COLORS[idx % 3],
+                      color: CMP_COLORS[idx % 3],
+                      background: 'rgba(148,163,184,0.06)',
+                    }
+                  : undefined
+              }
               onClick={() => {
                 if (on) setPicks(picks.filter((p) => p !== d.id));
                 else if (picks.length < 3) setPicks([...picks, d.id]);
@@ -241,9 +316,11 @@ function Comparator({ picks, drones, setPicks }: { picks: string[]; drones: Dron
       </div>
 
       {chosen.length < 2 ? (
-        <div className="py-10 text-center text-[13px] text-[#94a3b8]">Select at least two drones to see the side-by-side comparison.</div>
+        <div className="py-10 text-center text-[13px] text-[#94a3b8]">
+          Select at least two drones to see the side-by-side comparison.
+        </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(280px,380px)_1fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(280px,380px)_1fr]">
           <div>
             <RadarChart drones={chosen} />
             <div className="mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1">
@@ -275,7 +352,14 @@ function Comparator({ picks, drones, setPicks }: { picks: string[]; drones: Dron
                     <tr key={r.label}>
                       <td className="text-[#94a3b8]">{r.label}</td>
                       {vals.map((v, i) => (
-                        <td key={chosen[i].id} className="num mono" style={{ color: v === best ? COLORS.emerald : COLORS.ink, fontWeight: v === best ? 600 : 400 }}>
+                        <td
+                          key={chosen[i].id}
+                          className="num mono"
+                          style={{
+                            color: v === best ? COLORS.emerald : COLORS.ink,
+                            fontWeight: v === best ? 600 : 400,
+                          }}
+                        >
                           {r.fmt(v)}
                         </td>
                       ))}
@@ -286,7 +370,11 @@ function Comparator({ picks, drones, setPicks }: { picks: string[]; drones: Dron
                   <td className="text-[#94a3b8]">Firmware</td>
                   {chosen.map((d) => (
                     <td key={d.id}>
-                      <span className={`badge ${d.physics.controller_arch === 'arduino_ymfc' ? 'badge-amber' : 'badge-cyan'}`}>{archLabel(d)}</span>
+                      <span
+                        className={`badge ${d.physics.controller_arch === 'arduino_ymfc' ? 'badge-amber' : 'badge-cyan'}`}
+                      >
+                        {archLabel(d)}
+                      </span>
                     </td>
                   ))}
                 </tr>
@@ -307,10 +395,19 @@ function Comparator({ picks, drones, setPicks }: { picks: string[]; drones: Dron
                       {vals.map((v, i) => (
                         <td key={chosen[i].id}>
                           <div className="flex items-center gap-2">
-                            <div className="h-1.5 w-20 overflow-hidden rounded-full" style={{ background: 'rgba(148,163,184,0.15)' }}>
-                              <div className="h-full rounded-full" style={{ width: `${v}%`, background: CMP_COLORS[i % 3] }} />
+                            <div
+                              className="h-1.5 w-20 overflow-hidden rounded-full"
+                              style={{ background: 'rgba(148,163,184,0.15)' }}
+                            >
+                              <div
+                                className="h-full rounded-full"
+                                style={{ width: `${v}%`, background: CMP_COLORS[i % 3] }}
+                              />
                             </div>
-                            <span className="num mono text-[12px]" style={{ color: v === best ? COLORS.emerald : COLORS.muted }}>
+                            <span
+                              className="num mono text-[12px]"
+                              style={{ color: v === best ? COLORS.emerald : COLORS.muted }}
+                            >
                               {v.toFixed(0)}
                             </span>
                           </div>
@@ -336,7 +433,9 @@ export default function HangarView() {
   if (drones.length === 0) {
     return (
       <div className="p-8 text-center text-[13px] text-[#94a3b8]">
-        {catalogState === 'loading' ? 'Loading fleet…' : 'Fleet data unavailable — start the backend to load the six drones.'}
+        {catalogState === 'loading'
+          ? 'Loading fleet…'
+          : 'Fleet data unavailable — start the backend to load the six drones.'}
       </div>
     );
   }
@@ -347,12 +446,12 @@ export default function HangarView() {
         <header>
           <h1 className="text-[20px] font-semibold tracking-tight">Drone Hangar</h1>
           <p className="mt-1 max-w-3xl text-[13px] text-[#94a3b8]">
-            Six real, buildable aircraft — from a ${drones.reduce((m, d) => Math.min(m, d.price_usd), Infinity)} Arduino brushed micro to a 7&Prime; Li-Ion cruiser.
-            Every number here feeds the physics engine, so what you read is what you fly.
+            Six representative builds, from an Arduino brushed micro to a 7&Prime; Li-Ion cruiser. Specs and prices are
+            estimates for each class, not measurements of a specific product; the simulator uses exactly these numbers.
           </p>
         </header>
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {drones.map((d) => (
             <DroneCard
               key={d.id}

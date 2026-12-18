@@ -82,7 +82,8 @@ export const ACADEMY_MISSIONS: AcademyMission[] = [
     index: 6,
     title: 'Propwash Dive Control',
     subtitle: 'High-altitude dive & clean pullout',
-    objective: 'Climb above 11m AGL, enter a fast dive (descent > 4.5 m/s), and recover cleanly above 1.2m AGL without ground impact.',
+    objective:
+      'Climb above 11m AGL, enter a fast dive (descent > 4.5 m/s), and recover cleanly above 1.2m AGL without ground impact.',
     recommendedDroneId: 'longrange_7',
     recommendedEnvId: 'alpine_ridge',
     recommendedFlightMode: 'acro',
@@ -319,21 +320,13 @@ export class GameManager {
       const iy = p0[1] + (p1[1] - p0[1]) * t;
       const iz = p0[2] + (p1[2] - p0[2]) * t;
 
-      const dist = Math.hypot(
-        ix - gate.position[0],
-        iy - gate.position[1],
-        iz - gate.position[2],
-      );
+      const dist = Math.hypot(ix - gate.position[0], iy - gate.position[1], iz - gate.position[2]);
       return dist <= gate.radius_m * 1.18;
     }
     return false;
   }
 
-  private evaluateActiveMission(
-    dt: number,
-    state: SimState,
-    mission: AcademyMission,
-  ): MissionCompletionEvent | null {
+  private evaluateActiveMission(dt: number, state: SimState, mission: AcademyMission): MissionCompletionEvent | null {
     if (state.armed) {
       this.missionElapsedS += dt;
     }
@@ -341,11 +334,7 @@ export class GameManager {
     let done = false;
     switch (mission.id) {
       case 'hover_mastery': {
-        const inZone =
-          state.armed &&
-          state.altitude_agl >= 1.2 &&
-          state.altitude_agl <= 3.8 &&
-          state.speed_ms < 1.4;
+        const inZone = state.armed && state.altitude_agl >= 1.2 && state.altitude_agl <= 3.8 && state.speed_ms < 1.4;
         if (inZone) {
           this.hoverAccumS += dt;
         } else {

@@ -1,8 +1,9 @@
 """AeroForge FPV FastAPI application: REST catalog/analysis/gameplay API + live /ws/sim."""
+
 from __future__ import annotations
 
-from contextlib import asynccontextmanager
 import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
